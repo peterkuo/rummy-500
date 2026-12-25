@@ -59,3 +59,9 @@ node tools/test-e2e-edge.mjs
 1. 冷卻期結束後執行上方一鍵補發布指令，驗收正式站 HTTPS、兩份清單、Sitemap、GoatCounter 與手機 QR Code。
 2. 實機確認 iPhone Safari 主畫面頂端安全區、Android Chrome 四色花色、跨網 WebRTC P2P 連線與 90 秒斷線重連視窗。
 3. 尚未進行 Persona QA 黑盒假人驗貨（轉正式版移除 `Beta` 標記前執行）。
+
+## 補推與公開上架紀錄（2026-12-26）
+- **GitHub 儲存庫**：[peterkuo/rummy-500](https://github.com/peterkuo/rummy-500)（public，`main`）
+- **正式網址 / Pages**：[https://peterkuo.github.io/rummy-500/](https://peterkuo.github.io/rummy-500/)（`main` / `/` 已啟用）
+- **交付版本**：`v001`（程式提交 `88e01ede89791c4c18a0df58c28704130c77e7c6`，純交接紀錄不升版）
+- **公開目錄佇列**：已投遞進 `webapp-kit` `directory-queue`，待全批補推完成後合批同步至 `webApps`。
