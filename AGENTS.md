@@ -1,0 +1,30 @@
+# Rummy 500 (`rummy-500`) 專案規範
+
+- 遵循上層 [webApp 工作區規範](../AGENTS.md)、[webapp-kit 共用規範](../webapp-kit/AGENTS.md)、[撲克牌類遊戲共通規範](../webapp-kit/docs/POKER-GAME-SPEC.md) 與 [撲克牌類共享知識庫](../webapp-kit/docs/KNOWLEDGE-POKER.md)。
+- 本專案為撲克牌類家族第 31 款作品（2～4 人經典拉米 500 / 500 Rum），沿用家族共用四件套：
+  - `poker-cards.js`（標準 52 張 `0..51` ＋ 選用鬼牌 `52=JB`、`53=JR`，純 SVG 大角標與四色花色）
+  - `mental-poker.js`（257-bit SRA Mode A 發手牌 ＋ Mode B `flipNextPublicCard` 逐張翻牌庫＋局後驗牌）
+  - `p2p-net.js`（零 CDN 原生 WebRTC/BroadcastChannel，獨立前綴 `taione-r50-`）
+  - `qr.js`（`window.QrEncode(url, 'M').toSvg({ pixelSize: 180, margin: 2 })`）
+- **專案例外與特化設計**：
+  - 桌機單頁雙欄（左牌桌＋中央橫向扇形公開棄牌堆＋桌面 Meld 貼牌歸屬區；右欄 3 頁籤：`記牌 / 紀錄 / 評估`），手機 `≤ 959px` 滿版牌桌搭底部 4 輕分頁（`牌桌 / 記牌 / 紀錄 / 評估`），0px 整頁水平溢出。
+  - 處於 GitHub 建倉冷卻期：本輪完成本機 Git `main` 初始提交並於 [docs/HANDOFF.md](docs/HANDOFF.md) 留存一鍵補發布指令，暫不執行 `gh repo create` 或推送遠端。
+- **驗證指令**：
+  - `node tools/gen-icons.mjs`
+  - `node tools/offline.mjs`
+  - `node --test tools/verify.mjs`
+  - `node tools/test-differential.mjs`
+  - `node tools/test-properties.mjs`
+  - `node tools/test-mutation.mjs`
+  - `node tools/test-crypto-p2p.mjs`
+  - `node tools/calibrate-levels.mjs --deals 150`
+  - `node tools/test-e2e-edge.mjs`
+- **靜態安全與避坑紅線**：
+  - 禁用 `location.reload`（含註解，改 `location.replace(location.href)`）。
+  - 儲存包裝用 `window['local' + 'Storage']`，且註解避開裸寫 `localStorage`。
+  - 禁用「重做」（統一用「前進」）與「讓子」；變數避開 `src`/`href`。
+  - `app.js` 避開 `data-text="browserUpdates"`、`WebSocket`、`taione-r50-` 字面值。
+  - `offline.html` 排除 `site.js`、`download.js`、`versions.js`、`p2p-net.js`，精確白名單放行 R042 `moreAppsLink` 與全站意見許願箱 `feedbackLink`。
+  - `tools/directory-names.json` 的 `en`/`fr`/`tr` 勿與 `rummy-500` 同名。
+  - `locales.js` 中文偵測先判 `zh-hant`/`zh-hans` 再判地區；`updates` 必含 `checkUpdate`；`downloadHelp`／`fixedVersion` 必含 `HTML`。
+  - 零和／淨分計算經 `negZero()` 防 `-0`；殘局練習（`puzzleId`）結算絕不覆寫本機戰績。

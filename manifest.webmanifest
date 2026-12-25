@@ -1,0 +1,23 @@
+{
+  "name": "Rummy 500 Classic",
+  "short_name": "Rummy 500",
+  "description": "Classic 2–4 player Rummy 500 with fan-spread deep discard pickup, layoff scoring attribution, optional jokers, Lv.1–6 AI, card tracker, 10 puzzles, and zero-trust Mental Poker P2P.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#38574a",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./icons/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
