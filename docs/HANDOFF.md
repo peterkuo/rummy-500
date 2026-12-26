@@ -4,7 +4,7 @@
 撲克牌類家族第 31 款作品「拉米 500（Rummy 500 Classic / 500 Rum）」，提供歐美家庭最受歡迎 2～4 人公開棄牌堆湊組拉米對戰（單人對電腦 Lv.1–6 / 同機傳玩防偷窺 / 線上零信任 P2P 加密對戰＋最多 8 人唯讀觀戰）。
 
 ## 當前進度與 Git 狀態
-- **版本**：`v001`（本機獨立 Git 儲存庫，分支 `main`）
+- **版本**：`v002`（本機獨立 Git 儲存庫，分支 `main`）
 - **狀態**：完成全部核心實作、`icons/`、`offline.html`、6 道品質驗收、`stability-lint`、`AUDIT_REPORT.md` 與本機 Git 初始提交（工作區乾淨）。
 - **暫緩事項（GitHub 建倉冷卻策略）**：依指示**暫未執行 `gh repo create`**、未推送遠端、未登錄 `webApps` 與 `catalog.local`。
 
@@ -83,3 +83,19 @@ node tools/test-e2e-edge.mjs
   - `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs C:\projects\webApp\rummy-500`：`0 error(s), 0 warn(s)`
   - 回歸測試：`test-differential.mjs`（8000 checks PASS）、`test-properties.mjs`（100 games PASS）、`test-mutation.mjs`（12/12 KILLED）、`test-crypto-p2p.mjs`（PASS）、`test-e2e-edge.mjs`（`p2p-dual-tab=H99B`, `offline-file=OK`, `errors=0`）。
 - `[KNOWN_BUGS_CANDIDATE] [變體規則與 AI 預檢寬度錯位] 啟用「最後必棄牌」類變體（mustDiscardLast）時，AI 僅以最小組合張數（如 3）預檢 hand.length - 3 >= 1，卻未對實際選出的更長組合（如 4 張順子）複檢 hand.length - meld.length >= minRem，導致 AI 送出違法 0 餘牌動作而死鎖 -> AI 候選組合入列前必依實際移除張數檢查餘牌下限，並以千局壓測覆蓋該變體旗標。`
+
+## 評審團意見修繕紀錄（2026-12-26，`v002`）
+- **修繕依據**：[docs/REVIEW.md](REVIEW.md)（原評分 76）關鍵 Bug 與 Top 3 高槓桿升級。
+- **核心變更**：
+  1. **P2P `?room=` 邀請連結落地修復與防呆**：`applyUrlParamsOnBoot()` 偵測到 `?room=ABCD` 時自動開啟 `#modeDialog` 並切換至線上 P2P、帶入房號與聚焦加入鍵；非房主於局中禁用 `#newRoundBtn`／`#mNewBtn`，結算點擊「下一局」改送 `request_new_round` 給房主而非退回單機。
+  2. **誠實對齊 P2P SRA 洗牌文案**：移除過度宣稱的「零信任 Mental Poker」與「交出金鑰」字眼，於 `index.html`、`locales.js`（18 語系）改標示為「房主可驗算 SRA 洗牌證明／由 AI 接手」。
+  3. **破壞性操作防誤觸（R099）**：新增 `#confirmDialog`，當對局進行中或已有累計戰績時，點擊「↺ 新一局」或「歸零」跳出確認框防誤清。
+  4. **手機 44px 觸控熱區與介面減肥（R100）**：將 `--tap-min: 44px` 全面套用至按鈕／下拉／分頁／行動快捷列；移除冗餘 `#mEvalBtn` 使 `.mobile-quick-bar` 成為 4 格寬敞 44px 列；放寬手機 `.fan-card-btn` 露邊至 34px；`.hand-actions` 收斂為動態單一主強調色（`--accent`）並明確動詞文案（`抽牌庫`、`理牌：花色`）；非 Solo 模式隱藏頂列 `#levelSelect`，移除 `#modeDialog` 重複外觀區（統一收於 `?` 說明）。
+  5. **10 題殘局即時判讀、復盤步進與快捷鍵**：接通 `PUZZLES[i].bestMoveHint` 第一步即時正誤回饋與結算「下一題」按鈕、補齊 `Play` 多語系；`Record` 分頁新增 `◀ 上一步 / 下一步 ▶` 盤面復盤條；桌機新增 `Space` 抽牌、`Enter` 出牌／貼牌／棄牌、`Z` 悔棋、`S` 理牌快捷鍵。
+- **建置與驗收（`v002`，全過 0 error）**：
+  - `node tools/offline.mjs`：已重建 `offline.html`（`v002`）
+  - `node --test tools/verify.mjs`：16/16 PASS
+  - `node tools/test-differential.mjs` / `test-properties.mjs` / `test-crypto-p2p.mjs`：ALL PASS
+  - `node tools/test-e2e-edge.mjs`：`PASS (desk=0px, mob=0px, de/ar-rtl=0px, p2p-dual-tab=RHNC, offline-file=OK, errors=0)`
+  - `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs rummy-500`：`0 error(s), 0 warn(s)`
+  - `node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs rummy-500`：`5/5 gates PASS`

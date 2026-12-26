@@ -119,6 +119,8 @@
   let matchScoresCarry = null;
   let roundNumberCarry = 1;
   let pendingUndoReq = null;
+  let pendingConfirmFn = null;
+  let puzzleHitBest = false;
 
   // P2P state
   let p2p = null;
@@ -288,10 +290,43 @@
     return Loc.detectLanguage(navigator.languages, navigator.language);
   }
 
+  function openConfirmDialog(title, desc, onConfirm) {
+    const dlg = document.getElementById('confirmDialog');
+    if (!dlg) { onConfirm(); return; }
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmDesc').textContent = desc;
+    pendingConfirmFn = onConfirm;
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function matchesPuzzleBestMove(pz, action) {
+    if (!pz || !pz.bestMoveHint || !action) return false;
+    const parts = String(pz.bestMoveHint).split(':');
+    const kind = parts[0];
+    const arg = parts[1] || '';
+    if (kind === 'drawStock') return action.type === 'drawStock';
+    if (kind === 'pickupDiscard') return action.type === 'pickupDiscard' && action.index === Number(arg);
+    if (kind === 'layoff') return action.type === 'layoff' && action.card === PC.parseCard(arg);
+    if (kind === 'discard') return action.type === 'discard' && action.card === PC.parseCard(arg);
+    if (kind === 'meld' && action.type === 'meld' && Array.isArray(action.cards)) {
+      const want = arg.split(',').map(c => PC.parseCard(c.trim())).sort((a, b) => a - b);
+      const got = action.cards.slice().sort((a, b) => a - b);
+      return want.length === got.length && want.every((v, i) => v === got[i]);
+    }
+    return false;
+  }
+
+  function nextPuzzleAfter(puzzleId) {
+    if (!puzzleId) return null;
+    const idx = Core.PUZZLES.findIndex(x => x.id === puzzleId);
+    if (idx < 0 || idx + 1 >= Core.PUZZLES.length) return null;
+    return Core.PUZZLES[idx + 1];
+  }
+
   function updateFeedbackLink() {
     const fl = document.getElementById('feedbackLink');
     if (!fl) return;
-    const ver = typeof RELEASE === 'string' ? RELEASE : 'v001';
+    const ver = typeof RELEASE === 'string' ? RELEASE : 'v002';
     fl.setAttribute('href', FEEDBACK_BASE + '?app=rummy-500&v=' + encodeURIComponent(ver) + '&lang=' + encodeURIComponent(lang));
   }
 
@@ -328,14 +363,10 @@
 
   function applyAppearance() {
     document.documentElement.setAttribute('data-felt', prefs.felt || 'pine');
-    for (const id of ['feltSelect', 'helpFeltSelect']) {
-      const el = document.getElementById(id);
-      if (el) el.value = prefs.felt || 'pine';
-    }
-    for (const id of ['fourColorToggle', 'helpFourColor']) {
-      const el = document.getElementById(id);
-      if (el) el.checked = Boolean(prefs.fourColor);
-    }
+    const feltEl = document.getElementById('helpFeltSelect');
+    if (feltEl) feltEl.value = prefs.felt || 'pine';
+    const fcEl = document.getElementById('helpFourColor');
+    if (fcEl) fcEl.checked = Boolean(prefs.fourColor);
   }
 
   // --- Populate static controls ---
@@ -393,6 +424,7 @@
     ensureSeatArrays(rules.playerCount);
     roundResultDismissed = false;
     scoreRecordedForRound = false;
+    puzzleHitBest = false;
     selectedCards = [];
     hintedCards = [];
     undoStack = [];
@@ -514,12 +546,25 @@
       selectedCards = [];
     }
 
+    // Real-time puzzle bestMoveHint evaluation on first move
+    if (prevState.moves.length === 0 && gameState.puzzleId && taggedAction.seat === 0) {
+      const pz = Core.PUZZLES.find(x => x.id === gameState.puzzleId);
+      if (pz && pz.bestMoveHint) {
+        if (matchesPuzzleBestMove(pz, taggedAction)) {
+          puzzleHitBest = true;
+          toast(t('puzzleBestHit'));
+        } else {
+          toast(t('puzzleSuboptimal'));
+        }
+      }
+    }
+
     // Detect round end
     if (gameState.phase === 'over') {
       matchScoresCarry = gameState.matchScores.slice();
       roundNumberCarry = gameState.roundNumber + 1;
       recordLocalScoreIfNeeded();
-      if (gameState.puzzleId && taggedAction.seat === 0) {
+      if (gameState.puzzleId && taggedAction.seat === 0 && !puzzleHitBest) {
         toast(t('puzzleSolved'));
       }
     }
@@ -884,6 +929,10 @@
             broadcastP2PState();
             maybeScheduleAI();
           }
+        } else if (msg.type === 'request_new_round' && p2pIsHost) {
+          if (gameState && gameState.phase === 'over') {
+            startP2PRound();
+          }
         }
       }
     });
@@ -966,11 +1015,17 @@
       hb.hidden = !(appMode === 'p2p' && hasAi);
       hb.textContent = t('hostAiBadge');
     }
+    const lvSel = document.getElementById('levelSelect');
+    if (lvSel) lvSel.hidden = appMode !== 'solo';
+
     const pzB = document.getElementById('puzzleBanner');
     if (pzB) {
       const pz = gameState.puzzleId ? Core.PUZZLES.find(x => x.id === gameState.puzzleId) : null;
       pzB.hidden = !pz;
-      if (pz) document.getElementById('puzzleTitle').textContent = t('puzzleBannerPrefix') + ' · ' + t(pz.titleKey) + ' — ' + t(pz.descKey);
+      if (pz) {
+        const hitPrefix = puzzleHitBest ? t('puzzleBestHit') + ' · ' : '';
+        document.getElementById('puzzleTitle').textContent = hitPrefix + t('puzzleBannerPrefix') + ' · ' + t(pz.titleKey) + ' — ' + t(pz.descKey);
+      }
     }
     const banner = document.getElementById('turnBanner');
     if (banner) {
@@ -1247,6 +1302,19 @@
     const evalBtn = document.getElementById('evalToggleBtn');
     if (evalBtn) evalBtn.setAttribute('aria-pressed', String(evalEnabled));
 
+    const isP2PGuest = appMode === 'p2p' && Boolean(p2p) && !p2pIsHost;
+    for (const id of ['newRoundBtn', 'mNewBtn']) {
+      const el = document.getElementById(id);
+      if (el) el.disabled = isP2PGuest;
+    }
+
+    const repPrev = document.getElementById('replayPrevBtn');
+    const repNext = document.getElementById('replayNextBtn');
+    const repLbl = document.getElementById('replayStepLabel');
+    if (repPrev) repPrev.disabled = !canUndo;
+    if (repNext) repNext.disabled = !canRedo;
+    if (repLbl) repLbl.textContent = undoStack.length + ' / ' + (undoStack.length + redoStack.length);
+
     if (!gameState) return;
 
     const myTurn = isHumanTurn();
@@ -1263,24 +1331,30 @@
     const sortBtn = document.getElementById('sortBtn');
     const clearBtn = document.getElementById('clearSelBtn');
 
+    const validMeld = isPlay && selectedCards.length >= 3 && Boolean(Core.analyzeMeld(selectedCards, gameState.rules));
+    const validLay = isPlay && selectedCards.length === 1 &&
+      gameState.tableMelds.some(m => Core.getLayoffOptions(selectedCards[0], m, gameState.rules).length > 0);
+    const validDisc = isPlay && !hasMust && selectedCards.length === 1;
+
     if (drawBtn) {
       drawBtn.hidden = !isDraw;
       drawBtn.disabled = !isDraw;
+      drawBtn.classList.toggle('primary', isDraw);
     }
     if (meldBtn) {
       meldBtn.hidden = !isPlay;
-      const validMeld = isPlay && selectedCards.length >= 3 && Boolean(Core.analyzeMeld(selectedCards, gameState.rules));
       meldBtn.disabled = !validMeld;
+      meldBtn.classList.toggle('primary', validMeld);
     }
     if (layBtn) {
       layBtn.hidden = !isPlay;
-      const validLay = isPlay && selectedCards.length === 1 &&
-        gameState.tableMelds.some(m => Core.getLayoffOptions(selectedCards[0], m, gameState.rules).length > 0);
       layBtn.disabled = !validLay;
+      layBtn.classList.toggle('primary', !validMeld && validLay);
     }
     if (discBtn) {
       discBtn.hidden = !isPlay;
-      discBtn.disabled = !isPlay || hasMust || selectedCards.length !== 1;
+      discBtn.disabled = !validDisc;
+      discBtn.classList.toggle('primary', !validMeld && !validLay && validDisc);
     }
     if (cancelPickBtn) {
       cancelPickBtn.hidden = !hasMust;
@@ -1497,12 +1571,13 @@
     const sc = document.getElementById('resultScores');
     const nextBtn = document.getElementById('resultNextBtn');
 
+    const nextPz = nextPuzzleAfter(gameState.puzzleId);
     if (res.matchWinner >= 0) {
       head.textContent = t('matchChampion', { p: seatName(res.matchWinner), t: gameState.rules.targetScore });
-      if (nextBtn) nextBtn.textContent = t('newMatch');
+      if (nextBtn) nextBtn.textContent = nextPz ? t('nextPuzzle') : t('newMatch');
     } else {
       head.textContent = t('roundComplete');
-      if (nextBtn) nextBtn.textContent = t('nextRound');
+      if (nextBtn) nextBtn.textContent = nextPz ? t('nextPuzzle') : t('nextRound');
     }
     sub.textContent = res.endReason === 'go_out' && res.goOutSeat >= 0
       ? t('goOutEnd', { p: seatName(res.goOutSeat) })
@@ -1713,7 +1788,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'act-btn primary';
-      btn.textContent = 'Play';
+      btn.textContent = t('playPuzzle');
       btn.onclick = () => {
         dlg.close();
         appMode = 'solo';
@@ -1800,9 +1875,22 @@
 
     // Result overlay
     document.getElementById('resultNextBtn').onclick = () => {
+      const nextPz = nextPuzzleAfter(gameState.puzzleId);
+      if (nextPz) {
+        appMode = 'solo';
+        startNewRound({ puzzleDeal: nextPz.deal, keepMatch: false });
+        return;
+      }
       const matchEnded = gameState.result && gameState.result.matchWinner >= 0;
-      if (appMode === 'p2p' && p2pIsHost) startP2PRound();
-      else startNewRound({ keepMatch: !matchEnded && !gameState.puzzleId });
+      if (appMode === 'p2p' && p2p) {
+        if (p2pIsHost) startP2PRound();
+        else {
+          p2p.sendTo(p2p.hostPeerId, { type: 'request_new_round' });
+          toast(t('p2pNextRequested'));
+        }
+        return;
+      }
+      startNewRound({ keepMatch: !matchEnded && !gameState.puzzleId });
     };
     document.getElementById('resultReplayBtn').onclick = () => {
       roundResultDismissed = true;
@@ -1812,33 +1900,75 @@
     };
     document.getElementById('resultShareBtn').onclick = openShareDialog;
 
+    // Replay stepper in Record panel
+    const repPrevBtn = document.getElementById('replayPrevBtn');
+    const repNextBtn = document.getElementById('replayNextBtn');
+    if (repPrevBtn) repPrevBtn.onclick = () => { if (undoStack.length > 0) commitUndoOne(); };
+    if (repNextBtn) repNextBtn.onclick = performRedo;
+
+    // Confirmation modal OK
+    const confirmOkBtn = document.getElementById('confirmOkBtn');
+    if (confirmOkBtn) {
+      confirmOkBtn.onclick = () => {
+        document.getElementById('confirmDialog')?.close();
+        const fn = pendingConfirmFn;
+        pendingConfirmFn = null;
+        if (typeof fn === 'function') fn();
+      };
+    }
+
     // Desktop & Mobile toolbar controls
-    for (const id of ['undoBtn', 'mUndoBtn']) document.getElementById(id).onclick = performUndo;
-    for (const id of ['redoBtn', 'mRedoBtn']) document.getElementById(id).onclick = performRedo;
-    for (const id of ['evalToggleBtn', 'mEvalBtn']) document.getElementById(id).onclick = toggleEval;
+    for (const id of ['undoBtn', 'mUndoBtn']) {
+      const el = document.getElementById(id);
+      if (el) el.onclick = performUndo;
+    }
+    for (const id of ['redoBtn', 'mRedoBtn']) {
+      const el = document.getElementById(id);
+      if (el) el.onclick = performRedo;
+    }
+    const evalToggleEl = document.getElementById('evalToggleBtn');
+    if (evalToggleEl) evalToggleEl.onclick = toggleEval;
     for (const id of ['newRoundBtn', 'mNewBtn']) {
-      document.getElementById(id).onclick = () => {
-        if (appMode === 'p2p' && p2pIsHost) startP2PRound();
-        else startNewRound({ keepMatch: false });
+      const el = document.getElementById(id);
+      if (!el) continue;
+      el.onclick = () => {
+        if (appMode === 'p2p' && p2p && !p2pIsHost) {
+          toast(t('p2pHostOnlyNew'));
+          return;
+        }
+        const doNew = () => {
+          if (appMode === 'p2p' && p2pIsHost) startP2PRound();
+          else startNewRound({ keepMatch: false });
+        };
+        const hasProgress = gameState && gameState.phase !== 'over' &&
+          (gameState.moves.length > 0 || gameState.matchScores.some(v => v !== 0));
+        if (hasProgress) openConfirmDialog(t('confirmNewTitle'), t('confirmNewDesc'), doNew);
+        else doNew();
       };
     }
     for (const id of ['modeBtn', 'mModeBtn']) {
-      document.getElementById(id).onclick = () => {
+      const el = document.getElementById(id);
+      if (el) el.onclick = () => {
         syncModeDialogFromPrefs();
         document.getElementById('modeDialog').showModal();
       };
     }
 
-    // Score reset
+    // Score reset (with confirmation when scores exist)
     document.getElementById('resetScoreBtn').onclick = () => {
       const bucket = appMode === 'solo' ? savedScores.solo : savedScores.multi;
-      bucket.rounds = 0; bucket.wins = 0; bucket.bestRound = 0; bucket.totalNet = 0;
-      saveScores();
-      matchScoresCarry = null;
-      roundNumberCarry = 1;
-      if (gameState) gameState.matchScores = new Array(gameState.playerCount).fill(0);
-      renderScoreboard();
-      toast(t('scoreResetDone'));
+      const hasScores = bucket.rounds > 0 || (gameState && gameState.matchScores.some(v => v !== 0));
+      const doReset = () => {
+        bucket.rounds = 0; bucket.wins = 0; bucket.bestRound = 0; bucket.totalNet = 0;
+        saveScores();
+        matchScoresCarry = null;
+        roundNumberCarry = 1;
+        if (gameState) gameState.matchScores = new Array(gameState.playerCount).fill(0);
+        renderScoreboard();
+        toast(t('scoreResetDone'));
+      };
+      if (hasScores) openConfirmDialog(t('confirmResetTitle'), t('confirmResetDesc'), doReset);
+      else doReset();
     };
 
     // Side tabs & mobile tabs
@@ -1950,8 +2080,6 @@
         mustDiscardLast: document.getElementById('rMustDiscard').checked
       });
       prefs.assistPolicy = document.getElementById('assistPolicySelect').value;
-      prefs.felt = document.getElementById('feltSelect').value;
-      prefs.fourColor = document.getElementById('fourColorToggle').checked;
       savePrefs();
       applyAppearance();
       document.getElementById('modeDialog').close();
@@ -2029,16 +2157,18 @@
       } catch { /* cancelled */ }
     };
 
-    // Help & Mode appearance sync
-    for (const id of ['feltSelect', 'helpFeltSelect']) {
-      document.getElementById(id).onchange = ev => {
+    // Help appearance sync (single source of truth in Help dialog)
+    const helpFelt = document.getElementById('helpFeltSelect');
+    if (helpFelt) {
+      helpFelt.onchange = ev => {
         prefs.felt = ev.target.value;
         savePrefs();
         applyAppearance();
       };
     }
-    for (const id of ['fourColorToggle', 'helpFourColor']) {
-      document.getElementById(id).onchange = ev => {
+    const helpFC = document.getElementById('helpFourColor');
+    if (helpFC) {
+      helpFC.onchange = ev => {
         prefs.fourColor = ev.target.checked;
         savePrefs();
         applyAppearance();
@@ -2057,12 +2187,27 @@
       location.replace(location.href);
     };
 
-    // Keyboard shortcuts: '?' opens Help, ignore while any <dialog open> is shown
+    // Keyboard shortcuts: '?' Help, Space draw, Enter meld/layoff/discard, Z undo, S sort
     document.addEventListener('keydown', ev => {
       if (document.querySelector('dialog[open]')) return;
       if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
-      if (ev.key === '?' && !ev.ctrlKey && !ev.metaKey) {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      if (ev.key === '?') {
         document.getElementById('helpDialog')?.showModal();
+      } else if (ev.key === ' ' && isHumanTurn() && gameState && gameState.phase === 'draw') {
+        ev.preventDefault();
+        applyAndAdvance({ type: 'drawStock', seat: gameState.currentPlayer }, false);
+      } else if (ev.key === 'Enter' && isHumanTurn() && gameState && gameState.phase === 'play') {
+        const meldBtn = document.getElementById('meldBtn');
+        const layBtn = document.getElementById('layoffBtn');
+        const discBtn = document.getElementById('discardBtn');
+        if (meldBtn && !meldBtn.disabled) meldBtn.click();
+        else if (layBtn && !layBtn.disabled) layBtn.click();
+        else if (discBtn && !discBtn.disabled) discBtn.click();
+      } else if (ev.key === 'z' || ev.key === 'Z') {
+        performUndo();
+      } else if (ev.key === 's' || ev.key === 'S') {
+        document.getElementById('sortBtn')?.click();
       }
     });
   }
@@ -2077,17 +2222,20 @@
     const pzId = sp.get('puzzle');
     if (pzId) {
       const pz = Core.PUZZLES.find(x => x.id === pzId);
-      if (pz) { startNewRound({ puzzleDeal: pz.deal, keepMatch: false }); return true; }
+      if (pz) { startNewRound({ puzzleDeal: pz.deal, keepMatch: false }); return { startedPuzzle: true, pendingRoom: '' }; }
     }
+    let pendingRoom = '';
     const roomParam = new URLSearchParams(location.search).get('room');
     if (roomParam && P2P) {
       const code = P2P.normalizeRoomCode(roomParam);
       if (code.length === 4) {
-        document.getElementById('joinRoomInput').value = code;
+        const inp = document.getElementById('joinRoomInput');
+        if (inp) inp.value = code;
         appMode = 'p2p';
+        pendingRoom = code;
       }
     }
-    return false;
+    return { startedPuzzle: false, pendingRoom };
   }
 
   // --- Boot ---
@@ -2097,9 +2245,17 @@
     applyAppearance();
     const initialLang = resolveInitialLang();
     applyLanguage(initialLang);
-    const startedPuzzle = applyUrlParamsOnBoot();
-    if (!startedPuzzle) {
+    const bootParams = applyUrlParamsOnBoot();
+    if (!bootParams.startedPuzzle) {
       startNewRound({ rules: prefs.rules, keepMatch: false });
+    }
+    if (bootParams.pendingRoom) {
+      syncModeDialogFromPrefs();
+      const dlg = document.getElementById('modeDialog');
+      if (dlg && !dlg.open) dlg.showModal();
+      const joinBtn = document.getElementById('joinRoomBtn');
+      if (joinBtn) joinBtn.focus();
+      toast(t('roomInviteReady', { r: bootParams.pendingRoom }));
     }
     // Expose lightweight debug hook for automated E2E verification (read-only view + no cheat)
     window.rummy500App = {

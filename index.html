@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
-  <meta name="description" content="Rummy 500 Classic — 2–4 player family card game featuring the iconic fan-spread deep discard pickup, layoff scoring attribution, optional 54-card jokers, Lv.1–6 AI, live card tracker, 10 puzzles, zero-trust Mental Poker P2P, and offline HTML.">
+  <meta name="description" content="Rummy 500 Classic — 2–4 player family card game featuring the iconic fan-spread deep discard pickup, layoff scoring attribution, optional 54-card jokers, Lv.1–6 AI, live card tracker, 10 puzzles, verifiable SRA shuffle P2P, and offline HTML.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rummy 500 Classic">
-  <meta property="og:description" content="Classic 2–4 player Rummy 500 with fan-spread deep discard pickup, layoff owner scoring, Lv.1–6 AI, card tracker, 10 puzzles, and zero-trust Mental Poker P2P.">
+  <meta property="og:description" content="Classic 2–4 player Rummy 500 with fan-spread deep discard pickup, layoff owner scoring, Lv.1–6 AI, card tracker, 10 puzzles, and verifiable SRA shuffle P2P.">
   <title>Rummy 500 Classic</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
@@ -36,7 +36,7 @@
       <div class="brand-row">
         <h1 id="appTitle" class="app-title" data-text="appTitle">Rummy 500 Classic</h1>
         <span id="modeBadge" class="mode-badge" data-text="modeSolo">Solo vs AI</span>
-        <span id="version" class="version-tag" dir="ltr">v001 by TaiOne</span>
+        <span id="version" class="version-tag" dir="ltr">v002 by TaiOne</span>
       </div>
       <div class="top-controls">
         <select id="levelSelect" class="ctrl-select level-select" aria-label="AI Difficulty"></select>
@@ -117,22 +117,21 @@
             <div id="phaseStatusBar" class="phase-status-bar" aria-live="polite"></div>
             <div id="playerHand" class="player-hand" role="group" aria-label="Your hand"></div>
 
-            <!-- Context-sensitive Action Bar -->
+            <!-- Context-sensitive Action Bar (single dynamic primary accent) -->
             <div class="hand-actions" id="handActions">
-              <button id="drawStockBtn" type="button" class="act-btn primary" data-text="stockLabel">Stock</button>
-              <button id="meldBtn" type="button" class="act-btn meld-btn" data-text="meldBtn">Meld</button>
-              <button id="layoffBtn" type="button" class="act-btn layoff-btn" data-text="layoffBtn">Lay off</button>
-              <button id="discardBtn" type="button" class="act-btn primary" data-text="discardBtn">Discard</button>
+              <button id="drawStockBtn" type="button" class="act-btn primary" data-text="drawStockBtn">Draw Stock</button>
+              <button id="meldBtn" type="button" class="act-btn" data-text="meldBtn">Meld</button>
+              <button id="layoffBtn" type="button" class="act-btn" data-text="layoffBtn">Lay off</button>
+              <button id="discardBtn" type="button" class="act-btn" data-text="discardBtn">Discard</button>
               <button id="cancelPickupBtn" type="button" class="act-btn warn-btn" data-text="cancelPickup" hidden>Undo Pickup</button>
               <button id="hintBtn" type="button" class="act-btn" data-text="hint">Hint</button>
-              <button id="sortBtn" type="button" class="act-btn" data-text="sortSuit">Suit</button>
+              <button id="sortBtn" type="button" class="act-btn" data-text="sortSuit">Sort: Suit</button>
               <button id="clearSelBtn" type="button" class="act-btn subtle" data-text="deselect">Clear</button>
             </div>
-            <!-- Mobile compact quick toolbar (always accessible on Table tab without switching tabs) -->
+            <!-- Mobile 44px quick toolbar (Eval is in bottom tabs) -->
             <div class="mobile-quick-bar">
               <button id="mUndoBtn" type="button" class="q-btn" data-text="undo">↶ Undo</button>
               <button id="mRedoBtn" type="button" class="q-btn" data-text="forward">↷ Forward</button>
-              <button id="mEvalBtn" type="button" class="q-btn" data-text="evalBtn">◎ Eval</button>
               <button id="mNewBtn" type="button" class="q-btn" data-text="newRound">↺ New</button>
               <button id="mModeBtn" type="button" class="q-btn" data-text="modeMenu">☰ Mode</button>
             </div>
@@ -216,6 +215,11 @@
               <button id="puzzleBtn" type="button" class="mini-btn" aria-haspopup="dialog" data-text="puzzles">Puzzles</button>
             </div>
           </div>
+          <div class="replay-bar" aria-label="Replay controls">
+            <button id="replayPrevBtn" type="button" class="mini-btn" data-text="replayPrev">◀ Prev</button>
+            <span id="replayStepLabel" class="replay-step-label" dir="ltr">0 / 0</span>
+            <button id="replayNextBtn" type="button" class="mini-btn" data-text="replayNext">Next ▶</button>
+          </div>
           <ol id="moveLog" class="move-log" aria-live="off"></ol>
         </section>
 
@@ -260,6 +264,16 @@
     </div>
   </dialog>
 
+  <!-- Confirmation Modal for Destructive Actions (New Match / Reset Scores) -->
+  <dialog id="confirmDialog" class="modal-dialog" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Confirm</h2>
+    <p id="confirmDesc"></p>
+    <div class="modal-actions">
+      <button id="confirmOkBtn" type="button" class="act-btn primary" data-text="confirmAction">Confirm</button>
+      <button id="confirmCancelBtn" type="button" class="act-btn" data-close="confirmDialog" data-text="cancel">Cancel</button>
+    </div>
+  </dialog>
+
   <!-- Mode / Variants / Online P2P Dialog -->
   <dialog id="modeDialog" class="modal-dialog wide" aria-labelledby="modeDialogTitle">
     <div class="dialog-head">
@@ -292,7 +306,7 @@
           </select>
         </div>
         <div id="p2pLobbyBox" class="p2p-box" hidden>
-          <p class="hint-note" data-text="p2pCryptoNote">Zero-trust Mental Poker (SRA) Mode A hand deal + Mode B progressive stock flips. AI seats run transparently on the host device.</p>
+          <p class="hint-note" data-text="p2pCryptoNote">Host-dealt SRA shuffle with post-round proof verification. AI seats run transparently on the host device.</p>
           <div class="p2p-row">
             <button id="createRoomBtn" type="button" class="act-btn primary" data-text="createRoom">Create Room</button>
             <input id="joinRoomInput" class="text-input room-input" type="text" maxlength="4" placeholder="ABCD" aria-label="Room code">
@@ -308,7 +322,7 @@
           </div>
           <div id="p2pRoomInfo" class="p2p-room-info" hidden></div>
           <div class="p2p-leave-row" id="p2pLeaveRow" hidden>
-            <button id="leaveToAiBtn" type="button" class="mini-btn" data-text="leaveToAi">Leave (Handover Keys to AI)</button>
+            <button id="leaveToAiBtn" type="button" class="mini-btn" data-text="leaveToAi">Leave (AI Takeover)</button>
             <button id="disconnectBtn" type="button" class="mini-btn" data-text="disconnect">Close Room</button>
           </div>
         </div>
@@ -346,21 +360,6 @@
           <label class="switch-row"><input id="rAceHighLow" type="checkbox" checked><span data-text="ruleAceHighLow">Ace High &amp; Low (no K-A-2)</span></label>
           <label class="switch-row"><input id="rJokers" type="checkbox"><span data-text="ruleJokers">Include 2 Jokers (54 cards)</span></label>
           <label class="switch-row"><input id="rMustDiscard" type="checkbox"><span data-text="ruleMustDiscard">Must discard last card</span></label>
-        </div>
-      </div>
-
-      <div class="form-section">
-        <h3 data-text="appearance">Appearance</h3>
-        <div class="rules-grid">
-          <label class="field-check"><span data-text="feltTheme">Table felt</span>
-            <select id="feltSelect" class="ctrl-select">
-              <option value="pine" data-text="feltPine">Pine Green</option>
-              <option value="linen" data-text="feltLinen">Warm Linen</option>
-              <option value="navy" data-text="feltNavy">Deep Navy</option>
-              <option value="dark" data-text="feltDark">Low-Glare Dark</option>
-            </select>
-          </label>
-          <label class="switch-row"><input id="fourColorToggle" type="checkbox"><span data-text="fourColor">4-Color suits (colorblind-friendly)</span></label>
         </div>
       </div>
     </div>
@@ -476,7 +475,7 @@
         <p data-text="author"></p>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
         <a id="moreAppsLink" class="more-apps-link" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Explore other apps by TaiOne ↗</a>
-        <a id="feedbackLink" class="feedback-link" href="https://peterkuo.github.io/webApps/feedback/?app=rummy-500&amp;v=v001&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedbackLink">Report a bug, suggest a feature, or wish for a tool ↗</a>
+        <a id="feedbackLink" class="feedback-link" href="https://peterkuo.github.io/webApps/feedback/?app=rummy-500&amp;v=v002&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedbackLink">Report a bug, suggest a feature, or wish for a tool ↗</a>
       </footer>
     </div>
   </dialog>

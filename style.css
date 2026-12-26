@@ -132,7 +132,7 @@ button, select, input, textarea {
 }
 
 .ctrl-select {
-  min-height: 38px;
+  min-height: var(--tap-min);
   padding: 4px 10px;
   border-radius: 8px;
   border: 1px solid var(--line);
@@ -151,8 +151,8 @@ button, select, input, textarea {
 }
 
 .icon-btn {
-  min-width: 40px;
-  min-height: 38px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   padding: 0;
   display: inline-flex;
   align-items: center;
@@ -691,7 +691,7 @@ html[data-felt="linen"] .player-hand {
 }
 
 .act-btn {
-  min-height: 40px;
+  min-height: var(--tap-min);
   min-width: 0;
   padding: 6px 12px;
   border-radius: 9px;
@@ -711,16 +711,6 @@ html[data-felt="linen"] .player-hand {
   border-color: var(--accent-strong);
 }
 .act-btn.primary:hover:not(:disabled) { background: var(--accent-strong); }
-.act-btn.meld-btn {
-  background: #2f6d4a;
-  color: #fff;
-  border-color: #215237;
-}
-.act-btn.layoff-btn {
-  background: #2d5a88;
-  color: #fff;
-  border-color: #1f4163;
-}
 .act-btn.warn-btn {
   background: #fcf1df;
   color: #8c4a0d;
@@ -845,7 +835,7 @@ html[data-felt="linen"] .player-hand {
 .undo-sep { color: var(--line); font-size: 0.8rem; user-select: none; }
 
 .tool-btn {
-  min-height: 38px;
+  min-height: var(--tap-min);
   padding: 4px 10px;
   border-radius: 9px;
   border: 1px solid var(--line);
@@ -1057,7 +1047,24 @@ html[data-felt="linen"] .player-hand {
   flex-wrap: wrap;
 }
 
-/* Move Log */
+/* Replay Stepper & Move Log */
+.replay-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: var(--bg);
+}
+.replay-step-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
 .move-log {
   margin: 0;
   padding-left: 20px;
@@ -1172,7 +1179,7 @@ html[data-felt="linen"] .player-hand {
   gap: 5px;
 }
 .seg-btn {
-  min-height: 38px;
+  min-height: var(--tap-min);
   border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--bg);
@@ -1453,25 +1460,26 @@ html[data-felt="linen"] .player-hand {
   .draw-arena { grid-template-columns: 64px minmax(0, 1fr); gap: 6px; }
   .stock-slot { min-height: 82px; padding: 4px; }
   .stock-card-wrap { width: 42px; height: 60px; }
-  .fan-card-btn { width: 44px; height: 64px; margin-right: -19px; }
+  .fan-card-btn { width: 50px; height: 72px; margin-right: -16px; }
   .hand-card-btn { width: 48px; height: 69px; }
   .player-hand { gap: 3px; min-height: 78px; padding: 5px 2px; }
-  .act-btn { min-height: 38px; padding: 5px 9px; font-size: 0.78rem; }
+  .act-btn { min-height: var(--tap-min); padding: 6px 10px; font-size: 0.8rem; }
+  .mini-btn { min-height: var(--tap-min); padding: 4px 10px; }
 
   .mobile-quick-bar {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 4px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
     margin-top: 2px;
   }
   .q-btn {
-    min-height: 34px;
-    padding: 2px 3px;
-    border-radius: 7px;
+    min-height: var(--tap-min);
+    padding: 4px 6px;
+    border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.9);
     color: var(--ink);
-    font-size: 0.68rem;
+    font-size: 0.76rem;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
-  <meta name="description" content="Rummy 500 Classic — 2–4 player family card game featuring the iconic fan-spread deep discard pickup, layoff scoring attribution, optional 54-card jokers, Lv.1–6 AI, live card tracker, 10 puzzles, zero-trust Mental Poker P2P, and offline HTML.">
+  <meta name="description" content="Rummy 500 Classic — 2–4 player family card game featuring the iconic fan-spread deep discard pickup, layoff scoring attribution, optional 54-card jokers, Lv.1–6 AI, live card tracker, 10 puzzles, verifiable SRA shuffle P2P, and offline HTML.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rummy 500 Classic">
-  <meta property="og:description" content="Classic 2–4 player Rummy 500 with fan-spread deep discard pickup, layoff owner scoring, Lv.1–6 AI, card tracker, 10 puzzles, and zero-trust Mental Poker P2P.">
+  <meta property="og:description" content="Classic 2–4 player Rummy 500 with fan-spread deep discard pickup, layoff owner scoring, Lv.1–6 AI, card tracker, 10 puzzles, and verifiable SRA shuffle P2P.">
   <title>Rummy 500 Classic</title>
   <meta name="robots" content="noindex">
   <style>
@@ -146,7 +146,7 @@ button, select, input, textarea {
 }
 
 .ctrl-select {
-  min-height: 38px;
+  min-height: var(--tap-min);
   padding: 4px 10px;
   border-radius: 8px;
   border: 1px solid var(--line);
@@ -165,8 +165,8 @@ button, select, input, textarea {
 }
 
 .icon-btn {
-  min-width: 40px;
-  min-height: 38px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   padding: 0;
   display: inline-flex;
   align-items: center;
@@ -705,7 +705,7 @@ html[data-felt="linen"] .player-hand {
 }
 
 .act-btn {
-  min-height: 40px;
+  min-height: var(--tap-min);
   min-width: 0;
   padding: 6px 12px;
   border-radius: 9px;
@@ -725,16 +725,6 @@ html[data-felt="linen"] .player-hand {
   border-color: var(--accent-strong);
 }
 .act-btn.primary:hover:not(:disabled) { background: var(--accent-strong); }
-.act-btn.meld-btn {
-  background: #2f6d4a;
-  color: #fff;
-  border-color: #215237;
-}
-.act-btn.layoff-btn {
-  background: #2d5a88;
-  color: #fff;
-  border-color: #1f4163;
-}
 .act-btn.warn-btn {
   background: #fcf1df;
   color: #8c4a0d;
@@ -859,7 +849,7 @@ html[data-felt="linen"] .player-hand {
 .undo-sep { color: var(--line); font-size: 0.8rem; user-select: none; }
 
 .tool-btn {
-  min-height: 38px;
+  min-height: var(--tap-min);
   padding: 4px 10px;
   border-radius: 9px;
   border: 1px solid var(--line);
@@ -1071,7 +1061,24 @@ html[data-felt="linen"] .player-hand {
   flex-wrap: wrap;
 }
 
-/* Move Log */
+/* Replay Stepper & Move Log */
+.replay-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: var(--bg);
+}
+.replay-step-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
 .move-log {
   margin: 0;
   padding-left: 20px;
@@ -1186,7 +1193,7 @@ html[data-felt="linen"] .player-hand {
   gap: 5px;
 }
 .seg-btn {
-  min-height: 38px;
+  min-height: var(--tap-min);
   border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--bg);
@@ -1467,25 +1474,26 @@ html[data-felt="linen"] .player-hand {
   .draw-arena { grid-template-columns: 64px minmax(0, 1fr); gap: 6px; }
   .stock-slot { min-height: 82px; padding: 4px; }
   .stock-card-wrap { width: 42px; height: 60px; }
-  .fan-card-btn { width: 44px; height: 64px; margin-right: -19px; }
+  .fan-card-btn { width: 50px; height: 72px; margin-right: -16px; }
   .hand-card-btn { width: 48px; height: 69px; }
   .player-hand { gap: 3px; min-height: 78px; padding: 5px 2px; }
-  .act-btn { min-height: 38px; padding: 5px 9px; font-size: 0.78rem; }
+  .act-btn { min-height: var(--tap-min); padding: 6px 10px; font-size: 0.8rem; }
+  .mini-btn { min-height: var(--tap-min); padding: 4px 10px; }
 
   .mobile-quick-bar {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 4px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
     margin-top: 2px;
   }
   .q-btn {
-    min-height: 34px;
-    padding: 2px 3px;
-    border-radius: 7px;
+    min-height: var(--tap-min);
+    padding: 4px 6px;
+    border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.9);
     color: var(--ink);
-    font-size: 0.68rem;
+    font-size: 0.76rem;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
@@ -1535,7 +1543,7 @@ html[data-felt="linen"] .player-hand {
       <div class="brand-row">
         <h1 id="appTitle" class="app-title" data-text="appTitle">Rummy 500 Classic</h1>
         <span id="modeBadge" class="mode-badge" data-text="modeSolo">Solo vs AI</span>
-        <span id="version" class="version-tag" dir="ltr">v001 by TaiOne</span>
+        <span id="version" class="version-tag" dir="ltr">v002 by TaiOne</span>
       </div>
       <div class="top-controls">
         <select id="levelSelect" class="ctrl-select level-select" aria-label="AI Difficulty"></select>
@@ -1616,22 +1624,21 @@ html[data-felt="linen"] .player-hand {
             <div id="phaseStatusBar" class="phase-status-bar" aria-live="polite"></div>
             <div id="playerHand" class="player-hand" role="group" aria-label="Your hand"></div>
 
-            <!-- Context-sensitive Action Bar -->
+            <!-- Context-sensitive Action Bar (single dynamic primary accent) -->
             <div class="hand-actions" id="handActions">
-              <button id="drawStockBtn" type="button" class="act-btn primary" data-text="stockLabel">Stock</button>
-              <button id="meldBtn" type="button" class="act-btn meld-btn" data-text="meldBtn">Meld</button>
-              <button id="layoffBtn" type="button" class="act-btn layoff-btn" data-text="layoffBtn">Lay off</button>
-              <button id="discardBtn" type="button" class="act-btn primary" data-text="discardBtn">Discard</button>
+              <button id="drawStockBtn" type="button" class="act-btn primary" data-text="drawStockBtn">Draw Stock</button>
+              <button id="meldBtn" type="button" class="act-btn" data-text="meldBtn">Meld</button>
+              <button id="layoffBtn" type="button" class="act-btn" data-text="layoffBtn">Lay off</button>
+              <button id="discardBtn" type="button" class="act-btn" data-text="discardBtn">Discard</button>
               <button id="cancelPickupBtn" type="button" class="act-btn warn-btn" data-text="cancelPickup" hidden>Undo Pickup</button>
               <button id="hintBtn" type="button" class="act-btn" data-text="hint">Hint</button>
-              <button id="sortBtn" type="button" class="act-btn" data-text="sortSuit">Suit</button>
+              <button id="sortBtn" type="button" class="act-btn" data-text="sortSuit">Sort: Suit</button>
               <button id="clearSelBtn" type="button" class="act-btn subtle" data-text="deselect">Clear</button>
             </div>
-            <!-- Mobile compact quick toolbar (always accessible on Table tab without switching tabs) -->
+            <!-- Mobile 44px quick toolbar (Eval is in bottom tabs) -->
             <div class="mobile-quick-bar">
               <button id="mUndoBtn" type="button" class="q-btn" data-text="undo">↶ Undo</button>
               <button id="mRedoBtn" type="button" class="q-btn" data-text="forward">↷ Forward</button>
-              <button id="mEvalBtn" type="button" class="q-btn" data-text="evalBtn">◎ Eval</button>
               <button id="mNewBtn" type="button" class="q-btn" data-text="newRound">↺ New</button>
               <button id="mModeBtn" type="button" class="q-btn" data-text="modeMenu">☰ Mode</button>
             </div>
@@ -1715,6 +1722,11 @@ html[data-felt="linen"] .player-hand {
               <button id="puzzleBtn" type="button" class="mini-btn" aria-haspopup="dialog" data-text="puzzles">Puzzles</button>
             </div>
           </div>
+          <div class="replay-bar" aria-label="Replay controls">
+            <button id="replayPrevBtn" type="button" class="mini-btn" data-text="replayPrev">◀ Prev</button>
+            <span id="replayStepLabel" class="replay-step-label" dir="ltr">0 / 0</span>
+            <button id="replayNextBtn" type="button" class="mini-btn" data-text="replayNext">Next ▶</button>
+          </div>
           <ol id="moveLog" class="move-log" aria-live="off"></ol>
         </section>
 
@@ -1759,6 +1771,16 @@ html[data-felt="linen"] .player-hand {
     </div>
   </dialog>
 
+  <!-- Confirmation Modal for Destructive Actions (New Match / Reset Scores) -->
+  <dialog id="confirmDialog" class="modal-dialog" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Confirm</h2>
+    <p id="confirmDesc"></p>
+    <div class="modal-actions">
+      <button id="confirmOkBtn" type="button" class="act-btn primary" data-text="confirmAction">Confirm</button>
+      <button id="confirmCancelBtn" type="button" class="act-btn" data-close="confirmDialog" data-text="cancel">Cancel</button>
+    </div>
+  </dialog>
+
   <!-- Mode / Variants / Online P2P Dialog -->
   <dialog id="modeDialog" class="modal-dialog wide" aria-labelledby="modeDialogTitle">
     <div class="dialog-head">
@@ -1791,7 +1813,7 @@ html[data-felt="linen"] .player-hand {
           </select>
         </div>
         <div id="p2pLobbyBox" class="p2p-box" hidden>
-          <p class="hint-note" data-text="p2pCryptoNote">Zero-trust Mental Poker (SRA) Mode A hand deal + Mode B progressive stock flips. AI seats run transparently on the host device.</p>
+          <p class="hint-note" data-text="p2pCryptoNote">Host-dealt SRA shuffle with post-round proof verification. AI seats run transparently on the host device.</p>
           <div class="p2p-row">
             <button id="createRoomBtn" type="button" class="act-btn primary" data-text="createRoom">Create Room</button>
             <input id="joinRoomInput" class="text-input room-input" type="text" maxlength="4" placeholder="ABCD" aria-label="Room code">
@@ -1807,7 +1829,7 @@ html[data-felt="linen"] .player-hand {
           </div>
           <div id="p2pRoomInfo" class="p2p-room-info" hidden></div>
           <div class="p2p-leave-row" id="p2pLeaveRow" hidden>
-            <button id="leaveToAiBtn" type="button" class="mini-btn" data-text="leaveToAi">Leave (Handover Keys to AI)</button>
+            <button id="leaveToAiBtn" type="button" class="mini-btn" data-text="leaveToAi">Leave (AI Takeover)</button>
             <button id="disconnectBtn" type="button" class="mini-btn" data-text="disconnect">Close Room</button>
           </div>
         </div>
@@ -1845,21 +1867,6 @@ html[data-felt="linen"] .player-hand {
           <label class="switch-row"><input id="rAceHighLow" type="checkbox" checked><span data-text="ruleAceHighLow">Ace High &amp; Low (no K-A-2)</span></label>
           <label class="switch-row"><input id="rJokers" type="checkbox"><span data-text="ruleJokers">Include 2 Jokers (54 cards)</span></label>
           <label class="switch-row"><input id="rMustDiscard" type="checkbox"><span data-text="ruleMustDiscard">Must discard last card</span></label>
-        </div>
-      </div>
-
-      <div class="form-section">
-        <h3 data-text="appearance">Appearance</h3>
-        <div class="rules-grid">
-          <label class="field-check"><span data-text="feltTheme">Table felt</span>
-            <select id="feltSelect" class="ctrl-select">
-              <option value="pine" data-text="feltPine">Pine Green</option>
-              <option value="linen" data-text="feltLinen">Warm Linen</option>
-              <option value="navy" data-text="feltNavy">Deep Navy</option>
-              <option value="dark" data-text="feltDark">Low-Glare Dark</option>
-            </select>
-          </label>
-          <label class="switch-row"><input id="fourColorToggle" type="checkbox"><span data-text="fourColor">4-Color suits (colorblind-friendly)</span></label>
         </div>
       </div>
     </div>
@@ -1973,7 +1980,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
         <a id="moreAppsLink" class="more-apps-link" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Explore other apps by TaiOne ↗</a>
-        <a id="feedbackLink" class="feedback-link" href="https://peterkuo.github.io/webApps/feedback/?app=rummy-500&amp;v=v001&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedbackLink">Report a bug, suggest a feature, or wish for a tool ↗</a>
+        <a id="feedbackLink" class="feedback-link" href="https://peterkuo.github.io/webApps/feedback/?app=rummy-500&amp;v=v002&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedbackLink">Report a bug, suggest a feature, or wish for a tool ↗</a>
       </footer>
     </div>
   </dialog>
@@ -1993,7 +2000,7 @@ SOFTWARE.</pre></details>
   <!-- Non-shifting Top-Layer Manual Popover Toast -->
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 /*
@@ -2047,6 +2054,7 @@ const RELEASE = 'v001';
     copied: 'Copied',
     nativeShare: 'System Share',
     stockLabel: 'Stock',
+    drawStockBtn: 'Draw Stock',
     discardPileLabel: 'Discard Fan',
     discardEmpty: 'Empty',
     tableMeldsLabel: 'Table Melds',
@@ -2062,9 +2070,9 @@ const RELEASE = 'v001';
     layoffBtn: 'Lay off',
     discardBtn: 'Discard',
     hint: 'Hint',
-    sortRank: 'Rank',
-    sortSuit: 'Suit',
-    sortMelds: 'Melds',
+    sortRank: 'Sort: Rank',
+    sortSuit: 'Sort: Suit',
+    sortMelds: 'Sort: Melds',
     deselect: 'Clear',
     undo: '↶ Undo',
     forward: '↷ Forward',
@@ -2110,18 +2118,21 @@ const RELEASE = 'v001';
     assistOff: 'Off',
     assistAll: 'All players',
     assistSeat0: 'Seat 1 only',
-    p2pCryptoNote: 'Zero-trust Mental Poker (SRA) Mode A hand deal + Mode B progressive stock flips. AI seats run transparently on the host device.',
+    p2pCryptoNote: 'Host-dealt SRA shuffle with post-round proof verification. AI seats run transparently on the host device.',
     hostAiBadge: 'Host runs AI',
-    cryptoVerifiedBadge: 'SRA Verified',
+    cryptoVerifiedBadge: 'SRA Proof Ready',
     createRoom: 'Create Room',
     joinRoom: 'Join',
     spectate: 'Spectate',
     transportLabel: 'Transport',
     transportWebrtc: 'WebRTC (PeerJS Cloud)',
     transportLocal: 'Same-Browser Tabs',
-    leaveToAi: 'Leave (Handover Keys to AI)',
+    leaveToAi: 'Leave (AI Takeover)',
     disconnect: 'Close Room',
     roomLabel: 'Room',
+    roomInviteReady: 'Room {r} ready — tap Join or Spectate.',
+    p2pHostOnlyNew: 'Only the room host can start a new round.',
+    p2pNextRequested: 'Requested next round from host.',
     ruleVariants: 'Rule Variants',
     presetClassic: 'Classic 500',
     presetDuel: '2P Duel (13)',
@@ -2191,11 +2202,22 @@ const RELEASE = 'v001';
     scopeMulti: 'Multiplayer stats (saved locally)',
     puzzleBannerPrefix: 'Puzzle',
     puzzleSolved: 'Great move!',
+    playPuzzle: 'Play',
+    nextPuzzle: 'Next Puzzle',
+    puzzleBestHit: '✓ Best move!',
+    puzzleSuboptimal: 'Not the optimal first move — tap Undo or Hint to try again.',
+    confirmAction: 'Confirm',
+    confirmNewTitle: 'Start a new match?',
+    confirmNewDesc: 'Current round progress and table melds will be cleared.',
+    confirmResetTitle: 'Reset all scores?',
+    confirmResetDesc: 'This clears your saved local stats and current match totals.',
+    replayPrev: '◀ Prev',
+    replayNext: 'Next ▶',
     helpPlay: '<strong>How to play:</strong> Draw <strong>1 card from the stock</strong>, or click any card inside the <strong>face-up discard fan</strong> to scoop that card and every card above it. The deepest card you take <strong>must be used this turn</strong> in a new meld (Set of 3–4 or Run of 3+, never K-A-2 wrap) or a layoff.',
     helpScoring: '<strong>Layoff scoring:</strong> You may lay off onto <strong>your own or opponents’ melds</strong>. Points <strong>always belong to the player who laid off the card</strong> (marked by seat badge). A = 15 (or 1 in A-2-3), 10/J/Q/K = 10, 2–9 = 5 (or face value). Round score = melded − deadwood; highest score past the target (default 500) wins.',
     helpUndo: '<strong>Undo rule:</strong> Against AI, undo is always accepted immediately (including backing out of a pickup). Between humans (Pass & Play / P2P), undo requires opponent approval. Buttons use <strong>↶ Undo │ ↷ Forward</strong>.',
     helpEval: '<strong>Tracker & ◎ Eval:</strong> Use the <strong>Tracker</strong> matrix to track cards opponents publicly scooped from the discard fan. Turn on <strong>◎ Eval</strong> for zero-cheat expected-value comparisons and safe discard advice.',
-    helpCrypto: '<strong>Zero-trust P2P:</strong> Online rooms use 257-bit commutative <strong>Mental Poker (SRA)</strong> encryption for Mode A hands and Mode B progressive stock flips with post-round verification. AI seats run transparently on the host device.',
+    helpCrypto: '<strong>Verifiable P2P Shuffle:</strong> Online rooms generate a 257-bit commutative <strong>SRA shuffle proof</strong> on the host with post-round record verification. AI seats run transparently on the host device.',
     helpLeisure: '<strong>Pure casual play:</strong> Virtual points only — zero real money, wagering, deposits, or ads. Everything stays on your device.',
     author: 'I write under the pen name TaiOne, which sounds like Taiwan. Hope you enjoy these little tools.',
     moreApps: 'Explore other apps by TaiOne ↗',
@@ -2258,6 +2280,7 @@ const RELEASE = 'v001';
     copied: '已複製',
     nativeShare: '系統分享',
     stockLabel: '牌庫',
+    drawStockBtn: '抽牌庫',
     discardPileLabel: '扇形棄牌堆',
     discardEmpty: '空',
     tableMeldsLabel: '桌面已攤組合',
@@ -2273,9 +2296,9 @@ const RELEASE = 'v001';
     layoffBtn: '貼牌',
     discardBtn: '棄牌',
     hint: '提示',
-    sortRank: '點數',
-    sortSuit: '花色',
-    sortMelds: '組牌',
+    sortRank: '理牌：點數',
+    sortSuit: '理牌：花色',
+    sortMelds: '理牌：組牌',
     deselect: '清空',
     undo: '↶ 悔棋',
     forward: '↷ 前進',
@@ -2321,18 +2344,21 @@ const RELEASE = 'v001';
     assistOff: '關閉',
     assistAll: '全員可用',
     assistSeat0: '僅座位 1',
-    p2pCryptoNote: '線上採零信任 Mental Poker（SRA）加密發牌與逐張翻牌庫；AI 座位由房主端透明代跑。',
+    p2pCryptoNote: '由房主產生可驗算 SRA 洗牌承諾並支援局後牌譜驗算；AI 座位由房主端透明代跑。',
     hostAiBadge: '房主代跑 AI',
-    cryptoVerifiedBadge: '已加密驗牌',
+    cryptoVerifiedBadge: '已備洗牌證明',
     createRoom: '建立房間',
     joinRoom: '加入',
     spectate: '觀戰',
     transportLabel: '連線方式',
     transportWebrtc: 'WebRTC（PeerJS 雲端信令）',
     transportLocal: '同瀏覽器分頁測試',
-    leaveToAi: '離開（交出金鑰給 AI 接手）',
+    leaveToAi: '離開（由 AI 接手）',
     disconnect: '關閉房間',
     roomLabel: '房號',
+    roomInviteReady: '已帶入房號 {r} — 請點「加入」或「觀戰」。',
+    p2pHostOnlyNew: '僅房主可重新開局。',
+    p2pNextRequested: '已通知房主開下一局。',
     ruleVariants: '變體規則',
     presetClassic: '經典 500',
     presetDuel: '2 人單挑（13張）',
@@ -2402,11 +2428,22 @@ const RELEASE = 'v001';
     scopeMulti: '多人戰績（僅存本機）',
     puzzleBannerPrefix: '題庫',
     puzzleSolved: '漂亮！',
+    playPuzzle: '開始',
+    nextPuzzle: '下一題',
+    puzzleBestHit: '✓ 命中最佳解！',
+    puzzleSuboptimal: '非最佳第一步 — 可按「悔棋」或「提示」重試。',
+    confirmAction: '確定',
+    confirmNewTitle: '確定開新賽？',
+    confirmNewDesc: '目前的對局進度與桌面攤牌將被清空。',
+    confirmResetTitle: '確定歸零戰績？',
+    confirmResetDesc: '這將清除本機累計戰績與目前對戰總分。',
+    replayPrev: '◀ 上一步',
+    replayNext: '下一步 ▶',
     helpPlay: '<strong>基本玩法：</strong>每回合選擇<strong>抽牌庫頂 1 張</strong>，或點擊<strong>扇形公開棄牌堆</strong>任一張牌（含底層！）整疊全撿回手；但<strong>最底那張切點牌必須在本回合內立刻用來攤牌或貼牌</strong>。',
     helpScoring: '<strong>貼牌歸屬與計分：</strong>可將手牌貼到<strong>自己或他家已攤的組合</strong>上，<strong>貼牌分數永遠歸貼牌者自己所有</strong>（牌角標示座位徽章）。A=15（低順 A-2-3 可設 1 分）、10/J/Q/K=10、2–9=5（可改面額）。本局得分＝攤牌＋貼牌−死木，率先破目標分（預設 500）最高者勝。',
     helpUndo: '<strong>悔棋規則：</strong>打電腦<strong>隨時無條件同意悔棋</strong>（含取消剛撿的棄牌）；真人之間採請求 → 接受／拒絕。按鈕統一為 <strong>↶ 悔棋 │ ↷ 前進</strong>。',
     helpEval: '<strong>記牌與評估：</strong>「記牌」頁以 4×13 矩陣醒目標示對手從棄牌堆撿走的已知牌；「◎ 評估」嚴守公開資訊運算，協助權衡深抽賺分 vs 死木風險與安全棄牌。',
-    helpCrypto: '<strong>零信任加密連線：</strong>線上房間使用 257-bit 可交換 <strong>Mental Poker（SRA）</strong> 加密，支援發手牌與逐張翻牌庫並提供局後驗牌；AI 座位由房主端透明代跑。',
+    helpCrypto: '<strong>可驗算 P2P 洗牌：</strong>線上房間由房主產生 257-bit 可交換 <strong>SRA 洗牌證明</strong>並支援局後牌譜驗算；AI 座位由房主端透明代跑。',
     helpLeisure: '<strong>純休閒娛樂：</strong>本遊戲僅供虛擬計分娛樂，無任何真實金錢、儲值或賭博導流，資料僅存本機。',
     author: 'TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。',
     moreApps: '查看 TaiOne 的其他應用程式 ↗',
@@ -2469,6 +2506,7 @@ const RELEASE = 'v001';
     copied: '已复制',
     nativeShare: '系统分享',
     stockLabel: '牌库',
+    drawStockBtn: '抽牌库',
     discardPileLabel: '扇形弃牌堆',
     discardEmpty: '空',
     tableMeldsLabel: '桌面已摊组合',
@@ -2484,9 +2522,9 @@ const RELEASE = 'v001';
     layoffBtn: '贴牌',
     discardBtn: '弃牌',
     hint: '提示',
-    sortRank: '点数',
-    sortSuit: '花色',
-    sortMelds: '组牌',
+    sortRank: '理牌：点数',
+    sortSuit: '理牌：花色',
+    sortMelds: '理牌：组牌',
     deselect: '清空',
     undo: '↶ 悔棋',
     forward: '↷ 前进',
@@ -2532,18 +2570,21 @@ const RELEASE = 'v001';
     assistOff: '关闭',
     assistAll: '全员可用',
     assistSeat0: '仅座位 1',
-    p2pCryptoNote: '在线采用零信任 Mental Poker（SRA）加密发牌与逐张翻牌库；AI 座位由房主端透明代跑。',
+    p2pCryptoNote: '由房主生成可验算 SRA 洗牌承诺并支持局后牌谱验算；AI 座位由房主端透明代跑。',
     hostAiBadge: '房主代跑 AI',
-    cryptoVerifiedBadge: '已加密验牌',
+    cryptoVerifiedBadge: '已备洗牌证明',
     createRoom: '创建房间',
     joinRoom: '加入',
     spectate: '观战',
     transportLabel: '连接方式',
     transportWebrtc: 'WebRTC（PeerJS 云端信令）',
     transportLocal: '同浏览器标签页测试',
-    leaveToAi: '离开（交出密钥给 AI 接手）',
+    leaveToAi: '离开（由 AI 接手）',
     disconnect: '关闭房间',
     roomLabel: '房号',
+    roomInviteReady: '已带入房号 {r} — 请点“加入”或“观战”。',
+    p2pHostOnlyNew: '仅房主可重新开局。',
+    p2pNextRequested: '已通知房主开下一局。',
     ruleVariants: '变体规则',
     presetClassic: '经典 500',
     presetDuel: '2 人单挑（13张）',
@@ -2613,11 +2654,22 @@ const RELEASE = 'v001';
     scopeMulti: '多人战绩（仅存本机）',
     puzzleBannerPrefix: '题库',
     puzzleSolved: '漂亮！',
+    playPuzzle: '开始',
+    nextPuzzle: '下一题',
+    puzzleBestHit: '✓ 命中最佳解！',
+    puzzleSuboptimal: '非最佳第一步 — 可按“悔棋”或“提示”重试。',
+    confirmAction: '确定',
+    confirmNewTitle: '确定开新赛？',
+    confirmNewDesc: '目前的对局进度与桌面摊牌将被清空。',
+    confirmResetTitle: '确定归零战绩？',
+    confirmResetDesc: '这将清除本机累计战绩与当前对战总分。',
+    replayPrev: '◀ 上一步',
+    replayNext: '下一步 ▶',
     helpPlay: '<strong>基本玩法：</strong>每回合选择<strong>抽牌库顶 1 张</strong>，或点击<strong>扇形公开弃牌堆</strong>任一张牌（含底层！）整叠全捡回手；但<strong>最底那张切点牌必须在本回合内立刻用来摊牌或贴牌</strong>。',
     helpScoring: '<strong>贴牌归属与计分：</strong>可将手牌贴到<strong>自己或他家已摊的组合</strong>上，<strong>贴牌分数永远归贴牌者自己所有</strong>（牌角标示座位徽章）。A=15（低顺 A-2-3 可设 1 分）、10/J/Q/K=10、2–9=5（可改面额）。本局得分＝摊牌＋贴牌−死木，率先破目标分（默认 500）最高者胜。',
     helpUndo: '<strong>悔棋规则：</strong>打电脑<strong>随时无条件同意悔棋</strong>（含取消刚捡的弃牌）；真人之间采请求 → 接受／拒绝。按钮统一为 <strong>↶ 悔棋 │ ↷ 前进</strong>。',
     helpEval: '<strong>记牌与评估：</strong>“记牌”页以 4×13 矩阵醒目标示对手从弃牌堆捡走的已知牌；“◎ 评估”严守公开资讯运算，协助权衡深抽赚分 vs 死木风险与安全弃牌。',
-    helpCrypto: '<strong>零信任加密连接：</strong>在线房间使用 257-bit 可交换 <strong>Mental Poker（SRA）</strong> 加密，支持发手牌与逐张翻牌库并提供局后验牌；AI 座位由房主端透明代跑。',
+    helpCrypto: '<strong>可验算 P2P 洗牌：</strong>在线房间由房主生成 257-bit 可交换 <strong>SRA 洗牌证明</strong>并支持局后牌谱验算；AI 座位由房主端透明代跑。',
     helpLeisure: '<strong>纯休闲娱乐：</strong>本游戏仅供虚拟计分娱乐，无任何真实金钱、充值或赌博导流，资料仅存本机。',
     author: 'TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。',
     moreApps: '查看 TaiOne 的其他应用 ↗',
@@ -6508,6 +6560,8 @@ const RELEASE = 'v001';
   let matchScoresCarry = null;
   let roundNumberCarry = 1;
   let pendingUndoReq = null;
+  let pendingConfirmFn = null;
+  let puzzleHitBest = false;
 
   // P2P state
   let p2p = null;
@@ -6677,10 +6731,43 @@ const RELEASE = 'v001';
     return Loc.detectLanguage(navigator.languages, navigator.language);
   }
 
+  function openConfirmDialog(title, desc, onConfirm) {
+    const dlg = document.getElementById('confirmDialog');
+    if (!dlg) { onConfirm(); return; }
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmDesc').textContent = desc;
+    pendingConfirmFn = onConfirm;
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function matchesPuzzleBestMove(pz, action) {
+    if (!pz || !pz.bestMoveHint || !action) return false;
+    const parts = String(pz.bestMoveHint).split(':');
+    const kind = parts[0];
+    const arg = parts[1] || '';
+    if (kind === 'drawStock') return action.type === 'drawStock';
+    if (kind === 'pickupDiscard') return action.type === 'pickupDiscard' && action.index === Number(arg);
+    if (kind === 'layoff') return action.type === 'layoff' && action.card === PC.parseCard(arg);
+    if (kind === 'discard') return action.type === 'discard' && action.card === PC.parseCard(arg);
+    if (kind === 'meld' && action.type === 'meld' && Array.isArray(action.cards)) {
+      const want = arg.split(',').map(c => PC.parseCard(c.trim())).sort((a, b) => a - b);
+      const got = action.cards.slice().sort((a, b) => a - b);
+      return want.length === got.length && want.every((v, i) => v === got[i]);
+    }
+    return false;
+  }
+
+  function nextPuzzleAfter(puzzleId) {
+    if (!puzzleId) return null;
+    const idx = Core.PUZZLES.findIndex(x => x.id === puzzleId);
+    if (idx < 0 || idx + 1 >= Core.PUZZLES.length) return null;
+    return Core.PUZZLES[idx + 1];
+  }
+
   function updateFeedbackLink() {
     const fl = document.getElementById('feedbackLink');
     if (!fl) return;
-    const ver = typeof RELEASE === 'string' ? RELEASE : 'v001';
+    const ver = typeof RELEASE === 'string' ? RELEASE : 'v002';
     fl.setAttribute('href', FEEDBACK_BASE + '?app=rummy-500&v=' + encodeURIComponent(ver) + '&lang=' + encodeURIComponent(lang));
   }
 
@@ -6717,14 +6804,10 @@ const RELEASE = 'v001';
 
   function applyAppearance() {
     document.documentElement.setAttribute('data-felt', prefs.felt || 'pine');
-    for (const id of ['feltSelect', 'helpFeltSelect']) {
-      const el = document.getElementById(id);
-      if (el) el.value = prefs.felt || 'pine';
-    }
-    for (const id of ['fourColorToggle', 'helpFourColor']) {
-      const el = document.getElementById(id);
-      if (el) el.checked = Boolean(prefs.fourColor);
-    }
+    const feltEl = document.getElementById('helpFeltSelect');
+    if (feltEl) feltEl.value = prefs.felt || 'pine';
+    const fcEl = document.getElementById('helpFourColor');
+    if (fcEl) fcEl.checked = Boolean(prefs.fourColor);
   }
 
   // --- Populate static controls ---
@@ -6782,6 +6865,7 @@ const RELEASE = 'v001';
     ensureSeatArrays(rules.playerCount);
     roundResultDismissed = false;
     scoreRecordedForRound = false;
+    puzzleHitBest = false;
     selectedCards = [];
     hintedCards = [];
     undoStack = [];
@@ -6903,12 +6987,25 @@ const RELEASE = 'v001';
       selectedCards = [];
     }
 
+    // Real-time puzzle bestMoveHint evaluation on first move
+    if (prevState.moves.length === 0 && gameState.puzzleId && taggedAction.seat === 0) {
+      const pz = Core.PUZZLES.find(x => x.id === gameState.puzzleId);
+      if (pz && pz.bestMoveHint) {
+        if (matchesPuzzleBestMove(pz, taggedAction)) {
+          puzzleHitBest = true;
+          toast(t('puzzleBestHit'));
+        } else {
+          toast(t('puzzleSuboptimal'));
+        }
+      }
+    }
+
     // Detect round end
     if (gameState.phase === 'over') {
       matchScoresCarry = gameState.matchScores.slice();
       roundNumberCarry = gameState.roundNumber + 1;
       recordLocalScoreIfNeeded();
-      if (gameState.puzzleId && taggedAction.seat === 0) {
+      if (gameState.puzzleId && taggedAction.seat === 0 && !puzzleHitBest) {
         toast(t('puzzleSolved'));
       }
     }
@@ -7273,6 +7370,10 @@ const RELEASE = 'v001';
             broadcastP2PState();
             maybeScheduleAI();
           }
+        } else if (msg.type === 'request_new_round' && p2pIsHost) {
+          if (gameState && gameState.phase === 'over') {
+            startP2PRound();
+          }
         }
       }
     });
@@ -7355,11 +7456,17 @@ const RELEASE = 'v001';
       hb.hidden = !(appMode === 'p2p' && hasAi);
       hb.textContent = t('hostAiBadge');
     }
+    const lvSel = document.getElementById('levelSelect');
+    if (lvSel) lvSel.hidden = appMode !== 'solo';
+
     const pzB = document.getElementById('puzzleBanner');
     if (pzB) {
       const pz = gameState.puzzleId ? Core.PUZZLES.find(x => x.id === gameState.puzzleId) : null;
       pzB.hidden = !pz;
-      if (pz) document.getElementById('puzzleTitle').textContent = t('puzzleBannerPrefix') + ' · ' + t(pz.titleKey) + ' — ' + t(pz.descKey);
+      if (pz) {
+        const hitPrefix = puzzleHitBest ? t('puzzleBestHit') + ' · ' : '';
+        document.getElementById('puzzleTitle').textContent = hitPrefix + t('puzzleBannerPrefix') + ' · ' + t(pz.titleKey) + ' — ' + t(pz.descKey);
+      }
     }
     const banner = document.getElementById('turnBanner');
     if (banner) {
@@ -7636,6 +7743,19 @@ const RELEASE = 'v001';
     const evalBtn = document.getElementById('evalToggleBtn');
     if (evalBtn) evalBtn.setAttribute('aria-pressed', String(evalEnabled));
 
+    const isP2PGuest = appMode === 'p2p' && Boolean(p2p) && !p2pIsHost;
+    for (const id of ['newRoundBtn', 'mNewBtn']) {
+      const el = document.getElementById(id);
+      if (el) el.disabled = isP2PGuest;
+    }
+
+    const repPrev = document.getElementById('replayPrevBtn');
+    const repNext = document.getElementById('replayNextBtn');
+    const repLbl = document.getElementById('replayStepLabel');
+    if (repPrev) repPrev.disabled = !canUndo;
+    if (repNext) repNext.disabled = !canRedo;
+    if (repLbl) repLbl.textContent = undoStack.length + ' / ' + (undoStack.length + redoStack.length);
+
     if (!gameState) return;
 
     const myTurn = isHumanTurn();
@@ -7652,24 +7772,30 @@ const RELEASE = 'v001';
     const sortBtn = document.getElementById('sortBtn');
     const clearBtn = document.getElementById('clearSelBtn');
 
+    const validMeld = isPlay && selectedCards.length >= 3 && Boolean(Core.analyzeMeld(selectedCards, gameState.rules));
+    const validLay = isPlay && selectedCards.length === 1 &&
+      gameState.tableMelds.some(m => Core.getLayoffOptions(selectedCards[0], m, gameState.rules).length > 0);
+    const validDisc = isPlay && !hasMust && selectedCards.length === 1;
+
     if (drawBtn) {
       drawBtn.hidden = !isDraw;
       drawBtn.disabled = !isDraw;
+      drawBtn.classList.toggle('primary', isDraw);
     }
     if (meldBtn) {
       meldBtn.hidden = !isPlay;
-      const validMeld = isPlay && selectedCards.length >= 3 && Boolean(Core.analyzeMeld(selectedCards, gameState.rules));
       meldBtn.disabled = !validMeld;
+      meldBtn.classList.toggle('primary', validMeld);
     }
     if (layBtn) {
       layBtn.hidden = !isPlay;
-      const validLay = isPlay && selectedCards.length === 1 &&
-        gameState.tableMelds.some(m => Core.getLayoffOptions(selectedCards[0], m, gameState.rules).length > 0);
       layBtn.disabled = !validLay;
+      layBtn.classList.toggle('primary', !validMeld && validLay);
     }
     if (discBtn) {
       discBtn.hidden = !isPlay;
-      discBtn.disabled = !isPlay || hasMust || selectedCards.length !== 1;
+      discBtn.disabled = !validDisc;
+      discBtn.classList.toggle('primary', !validMeld && !validLay && validDisc);
     }
     if (cancelPickBtn) {
       cancelPickBtn.hidden = !hasMust;
@@ -7886,12 +8012,13 @@ const RELEASE = 'v001';
     const sc = document.getElementById('resultScores');
     const nextBtn = document.getElementById('resultNextBtn');
 
+    const nextPz = nextPuzzleAfter(gameState.puzzleId);
     if (res.matchWinner >= 0) {
       head.textContent = t('matchChampion', { p: seatName(res.matchWinner), t: gameState.rules.targetScore });
-      if (nextBtn) nextBtn.textContent = t('newMatch');
+      if (nextBtn) nextBtn.textContent = nextPz ? t('nextPuzzle') : t('newMatch');
     } else {
       head.textContent = t('roundComplete');
-      if (nextBtn) nextBtn.textContent = t('nextRound');
+      if (nextBtn) nextBtn.textContent = nextPz ? t('nextPuzzle') : t('nextRound');
     }
     sub.textContent = res.endReason === 'go_out' && res.goOutSeat >= 0
       ? t('goOutEnd', { p: seatName(res.goOutSeat) })
@@ -8102,7 +8229,7 @@ const RELEASE = 'v001';
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'act-btn primary';
-      btn.textContent = 'Play';
+      btn.textContent = t('playPuzzle');
       btn.onclick = () => {
         dlg.close();
         appMode = 'solo';
@@ -8189,9 +8316,22 @@ const RELEASE = 'v001';
 
     // Result overlay
     document.getElementById('resultNextBtn').onclick = () => {
+      const nextPz = nextPuzzleAfter(gameState.puzzleId);
+      if (nextPz) {
+        appMode = 'solo';
+        startNewRound({ puzzleDeal: nextPz.deal, keepMatch: false });
+        return;
+      }
       const matchEnded = gameState.result && gameState.result.matchWinner >= 0;
-      if (appMode === 'p2p' && p2pIsHost) startP2PRound();
-      else startNewRound({ keepMatch: !matchEnded && !gameState.puzzleId });
+      if (appMode === 'p2p' && p2p) {
+        if (p2pIsHost) startP2PRound();
+        else {
+          p2p.sendTo(p2p.hostPeerId, { type: 'request_new_round' });
+          toast(t('p2pNextRequested'));
+        }
+        return;
+      }
+      startNewRound({ keepMatch: !matchEnded && !gameState.puzzleId });
     };
     document.getElementById('resultReplayBtn').onclick = () => {
       roundResultDismissed = true;
@@ -8201,33 +8341,75 @@ const RELEASE = 'v001';
     };
     document.getElementById('resultShareBtn').onclick = openShareDialog;
 
+    // Replay stepper in Record panel
+    const repPrevBtn = document.getElementById('replayPrevBtn');
+    const repNextBtn = document.getElementById('replayNextBtn');
+    if (repPrevBtn) repPrevBtn.onclick = () => { if (undoStack.length > 0) commitUndoOne(); };
+    if (repNextBtn) repNextBtn.onclick = performRedo;
+
+    // Confirmation modal OK
+    const confirmOkBtn = document.getElementById('confirmOkBtn');
+    if (confirmOkBtn) {
+      confirmOkBtn.onclick = () => {
+        document.getElementById('confirmDialog')?.close();
+        const fn = pendingConfirmFn;
+        pendingConfirmFn = null;
+        if (typeof fn === 'function') fn();
+      };
+    }
+
     // Desktop & Mobile toolbar controls
-    for (const id of ['undoBtn', 'mUndoBtn']) document.getElementById(id).onclick = performUndo;
-    for (const id of ['redoBtn', 'mRedoBtn']) document.getElementById(id).onclick = performRedo;
-    for (const id of ['evalToggleBtn', 'mEvalBtn']) document.getElementById(id).onclick = toggleEval;
+    for (const id of ['undoBtn', 'mUndoBtn']) {
+      const el = document.getElementById(id);
+      if (el) el.onclick = performUndo;
+    }
+    for (const id of ['redoBtn', 'mRedoBtn']) {
+      const el = document.getElementById(id);
+      if (el) el.onclick = performRedo;
+    }
+    const evalToggleEl = document.getElementById('evalToggleBtn');
+    if (evalToggleEl) evalToggleEl.onclick = toggleEval;
     for (const id of ['newRoundBtn', 'mNewBtn']) {
-      document.getElementById(id).onclick = () => {
-        if (appMode === 'p2p' && p2pIsHost) startP2PRound();
-        else startNewRound({ keepMatch: false });
+      const el = document.getElementById(id);
+      if (!el) continue;
+      el.onclick = () => {
+        if (appMode === 'p2p' && p2p && !p2pIsHost) {
+          toast(t('p2pHostOnlyNew'));
+          return;
+        }
+        const doNew = () => {
+          if (appMode === 'p2p' && p2pIsHost) startP2PRound();
+          else startNewRound({ keepMatch: false });
+        };
+        const hasProgress = gameState && gameState.phase !== 'over' &&
+          (gameState.moves.length > 0 || gameState.matchScores.some(v => v !== 0));
+        if (hasProgress) openConfirmDialog(t('confirmNewTitle'), t('confirmNewDesc'), doNew);
+        else doNew();
       };
     }
     for (const id of ['modeBtn', 'mModeBtn']) {
-      document.getElementById(id).onclick = () => {
+      const el = document.getElementById(id);
+      if (el) el.onclick = () => {
         syncModeDialogFromPrefs();
         document.getElementById('modeDialog').showModal();
       };
     }
 
-    // Score reset
+    // Score reset (with confirmation when scores exist)
     document.getElementById('resetScoreBtn').onclick = () => {
       const bucket = appMode === 'solo' ? savedScores.solo : savedScores.multi;
-      bucket.rounds = 0; bucket.wins = 0; bucket.bestRound = 0; bucket.totalNet = 0;
-      saveScores();
-      matchScoresCarry = null;
-      roundNumberCarry = 1;
-      if (gameState) gameState.matchScores = new Array(gameState.playerCount).fill(0);
-      renderScoreboard();
-      toast(t('scoreResetDone'));
+      const hasScores = bucket.rounds > 0 || (gameState && gameState.matchScores.some(v => v !== 0));
+      const doReset = () => {
+        bucket.rounds = 0; bucket.wins = 0; bucket.bestRound = 0; bucket.totalNet = 0;
+        saveScores();
+        matchScoresCarry = null;
+        roundNumberCarry = 1;
+        if (gameState) gameState.matchScores = new Array(gameState.playerCount).fill(0);
+        renderScoreboard();
+        toast(t('scoreResetDone'));
+      };
+      if (hasScores) openConfirmDialog(t('confirmResetTitle'), t('confirmResetDesc'), doReset);
+      else doReset();
     };
 
     // Side tabs & mobile tabs
@@ -8339,8 +8521,6 @@ const RELEASE = 'v001';
         mustDiscardLast: document.getElementById('rMustDiscard').checked
       });
       prefs.assistPolicy = document.getElementById('assistPolicySelect').value;
-      prefs.felt = document.getElementById('feltSelect').value;
-      prefs.fourColor = document.getElementById('fourColorToggle').checked;
       savePrefs();
       applyAppearance();
       document.getElementById('modeDialog').close();
@@ -8418,16 +8598,18 @@ const RELEASE = 'v001';
       } catch { /* cancelled */ }
     };
 
-    // Help & Mode appearance sync
-    for (const id of ['feltSelect', 'helpFeltSelect']) {
-      document.getElementById(id).onchange = ev => {
+    // Help appearance sync (single source of truth in Help dialog)
+    const helpFelt = document.getElementById('helpFeltSelect');
+    if (helpFelt) {
+      helpFelt.onchange = ev => {
         prefs.felt = ev.target.value;
         savePrefs();
         applyAppearance();
       };
     }
-    for (const id of ['fourColorToggle', 'helpFourColor']) {
-      document.getElementById(id).onchange = ev => {
+    const helpFC = document.getElementById('helpFourColor');
+    if (helpFC) {
+      helpFC.onchange = ev => {
         prefs.fourColor = ev.target.checked;
         savePrefs();
         applyAppearance();
@@ -8446,12 +8628,27 @@ const RELEASE = 'v001';
       location.replace(location.href);
     };
 
-    // Keyboard shortcuts: '?' opens Help, ignore while any <dialog open> is shown
+    // Keyboard shortcuts: '?' Help, Space draw, Enter meld/layoff/discard, Z undo, S sort
     document.addEventListener('keydown', ev => {
       if (document.querySelector('dialog[open]')) return;
       if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
-      if (ev.key === '?' && !ev.ctrlKey && !ev.metaKey) {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      if (ev.key === '?') {
         document.getElementById('helpDialog')?.showModal();
+      } else if (ev.key === ' ' && isHumanTurn() && gameState && gameState.phase === 'draw') {
+        ev.preventDefault();
+        applyAndAdvance({ type: 'drawStock', seat: gameState.currentPlayer }, false);
+      } else if (ev.key === 'Enter' && isHumanTurn() && gameState && gameState.phase === 'play') {
+        const meldBtn = document.getElementById('meldBtn');
+        const layBtn = document.getElementById('layoffBtn');
+        const discBtn = document.getElementById('discardBtn');
+        if (meldBtn && !meldBtn.disabled) meldBtn.click();
+        else if (layBtn && !layBtn.disabled) layBtn.click();
+        else if (discBtn && !discBtn.disabled) discBtn.click();
+      } else if (ev.key === 'z' || ev.key === 'Z') {
+        performUndo();
+      } else if (ev.key === 's' || ev.key === 'S') {
+        document.getElementById('sortBtn')?.click();
       }
     });
   }
@@ -8466,17 +8663,20 @@ const RELEASE = 'v001';
     const pzId = sp.get('puzzle');
     if (pzId) {
       const pz = Core.PUZZLES.find(x => x.id === pzId);
-      if (pz) { startNewRound({ puzzleDeal: pz.deal, keepMatch: false }); return true; }
+      if (pz) { startNewRound({ puzzleDeal: pz.deal, keepMatch: false }); return { startedPuzzle: true, pendingRoom: '' }; }
     }
+    let pendingRoom = '';
     const roomParam = new URLSearchParams(location.search).get('room');
     if (roomParam && P2P) {
       const code = P2P.normalizeRoomCode(roomParam);
       if (code.length === 4) {
-        document.getElementById('joinRoomInput').value = code;
+        const inp = document.getElementById('joinRoomInput');
+        if (inp) inp.value = code;
         appMode = 'p2p';
+        pendingRoom = code;
       }
     }
-    return false;
+    return { startedPuzzle: false, pendingRoom };
   }
 
   // --- Boot ---
@@ -8486,9 +8686,17 @@ const RELEASE = 'v001';
     applyAppearance();
     const initialLang = resolveInitialLang();
     applyLanguage(initialLang);
-    const startedPuzzle = applyUrlParamsOnBoot();
-    if (!startedPuzzle) {
+    const bootParams = applyUrlParamsOnBoot();
+    if (!bootParams.startedPuzzle) {
       startNewRound({ rules: prefs.rules, keepMatch: false });
+    }
+    if (bootParams.pendingRoom) {
+      syncModeDialogFromPrefs();
+      const dlg = document.getElementById('modeDialog');
+      if (dlg && !dlg.open) dlg.showModal();
+      const joinBtn = document.getElementById('joinRoomBtn');
+      if (joinBtn) joinBtn.focus();
+      toast(t('roomInviteReady', { r: bootParams.pendingRoom }));
     }
     // Expose lightweight debug hook for automated E2E verification (read-only view + no cheat)
     window.rummy500App = {
