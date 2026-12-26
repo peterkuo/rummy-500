@@ -190,6 +190,157 @@ button, select, input, textarea {
   max-width: 100%;
 }
 
+/* Desktop >= 960px: Left 100% full-height felt table, topbar tucked cleanly at top of right sidebar */
+@media (min-width: 960px) {
+  .app-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(308px, 344px);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 10px;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) 10px 10px;
+  }
+  .workspace { display: contents; }
+  .pane-table {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    min-height: 0;
+    height: 100%;
+  }
+  .topbar {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 2px 2px 8px;
+    border-bottom: 1px solid var(--line);
+    min-width: 0;
+  }
+  .brand-row {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    align-items: baseline;
+  }
+  .app-title { font-size: 1.06rem; }
+  .top-controls {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  .level-select {
+    flex: 0 0 auto;
+    min-width: 68px;
+    padding: 4px 6px;
+  }
+  .lang-select {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .pane-side {
+    grid-column: 2;
+    grid-row: 2;
+    padding-top: 8px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .side-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .side-toolbar .undo-group {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .side-toolbar .undo-group .tool-btn {
+    width: 100%;
+    padding: 4px 6px;
+  }
+  .side-toolbar > .tool-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 4px 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .panel-tracker, .panel-record, .panel-eval {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+  }
+  .table-felt {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    padding: 12px 14px;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .table-center {
+    flex: 1;
+    min-height: 0;
+  }
+  .draw-arena {
+    grid-template-columns: clamp(96px, 8.2vw, 124px) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .stock-slot {
+    min-height: 132px;
+    padding: 8px;
+  }
+  .stock-card-wrap {
+    width: clamp(66px, 5.8vw, 86px);
+    height: auto;
+    aspect-ratio: 70 / 100;
+  }
+  .discard-fan {
+    min-height: 122px;
+    padding: 8px 8px 12px 6px;
+  }
+  .fan-card-btn {
+    width: clamp(68px, 6vw, 88px);
+    height: auto;
+    aspect-ratio: 70 / 100;
+    margin-right: -22px;
+  }
+  .table-melds-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100px;
+    padding: 8px 10px;
+  }
+  .table-melds {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    gap: 10px;
+  }
+  .meld-card-cell {
+    width: clamp(46px, 4.1vw, 60px);
+    height: auto;
+    aspect-ratio: 70 / 100;
+    margin-right: -16px;
+  }
+  .player-hand {
+    min-height: 124px;
+    padding: 8px 6px;
+    gap: 6px;
+  }
+  .hand-card-btn {
+    width: clamp(68px, 6vw, 94px);
+    height: auto;
+    aspect-ratio: 70 / 100;
+  }
+}
+
 .pane-table {
   min-width: 0;
   display: flex;
@@ -402,6 +553,7 @@ html[data-felt="linen"] .stock-slot { border-color: rgba(44, 42, 38, 0.35); }
   justify-content: center;
   width: 52px;
   height: 74px;
+  pointer-events: none;
 }
 
 .stock-back {
@@ -411,6 +563,7 @@ html[data-felt="linen"] .stock-slot { border-color: rgba(44, 42, 38, 0.35); }
   background: linear-gradient(135deg, #2d5142 0%, #234034 100%);
   border: 2px solid #ece6d8;
   box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.28);
+  pointer-events: none;
 }
 
 .stock-count {
@@ -420,6 +573,7 @@ html[data-felt="linen"] .stock-slot { border-color: rgba(44, 42, 38, 0.35); }
   color: #fff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
   font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
 
 /* Iconic Fan-Spread Face-Up Discard Pile (internal horizontal scroll -> 0px page overflow!) */
@@ -440,8 +594,8 @@ html[data-felt="linen"] .discard-fan-wrap { border-color: rgba(44, 42, 38, 0.16)
   gap: 0;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 6px 6px 6px 4px;
-  min-height: 86px;
+  padding: 6px 6px 12px 4px;
+  min-height: 92px;
   scrollbar-width: thin;
   max-width: 100%;
 }
@@ -450,6 +604,7 @@ html[data-felt="linen"] .discard-fan-wrap { border-color: rgba(44, 42, 38, 0.16)
   font-size: 0.78rem;
   opacity: 0.72;
   padding: 12px 6px;
+  pointer-events: none;
 }
 
 .fan-card-btn {
@@ -462,6 +617,7 @@ html[data-felt="linen"] .discard-fan-wrap { border-color: rgba(44, 42, 38, 0.16)
   border: 0;
   background: transparent;
   cursor: pointer;
+  pointer-events: auto;
   border-radius: 6px;
   transition: transform 0.12s ease, opacity 0.12s ease;
 }
@@ -483,18 +639,21 @@ html[data-felt="linen"] .discard-fan-wrap { border-color: rgba(44, 42, 38, 0.16)
   width: 100%;
   height: 100%;
   display: block;
+  pointer-events: none;
 }
 .fan-cut-badge {
   position: absolute;
-  bottom: -2px;
-  right: 2px;
-  font-size: 0.56rem;
+  bottom: -6px;
+  left: 2px;
+  font-size: 0.58rem;
   font-weight: 800;
-  padding: 0 3px;
+  padding: 0 4px;
   border-radius: 3px;
   background: #d49f28;
   color: #1f1a10;
-  line-height: 1.25;
+  line-height: 1.3;
+  pointer-events: none;
+  z-index: 2;
 }
 
 /* Table Melds Area */
@@ -522,6 +681,7 @@ html[data-felt="linen"] .table-melds-wrap { border-color: rgba(44, 42, 38, 0.16)
   font-size: 0.76rem;
   opacity: 0.78;
   padding: 10px 4px;
+  pointer-events: none;
 }
 
 .meld-group {
@@ -565,6 +725,7 @@ html[data-felt="linen"] .meld-group {
   width: 100%;
   height: 100%;
   display: block;
+  pointer-events: none;
 }
 
 .owner-pip {
@@ -578,6 +739,7 @@ html[data-felt="linen"] .meld-group {
   background: #38574a;
   color: #fff;
   line-height: 1.2;
+  pointer-events: none;
 }
 .owner-pip.s1 { background: #a0522d; }
 .owner-pip.s2 { background: #2d5a88; }
@@ -665,6 +827,7 @@ html[data-felt="linen"] .player-hand {
   border: 0;
   background: transparent;
   cursor: pointer;
+  pointer-events: auto;
   border-radius: 7px;
   transition: transform 0.12s ease;
 }
@@ -672,6 +835,7 @@ html[data-felt="linen"] .player-hand {
   width: 100%;
   height: 100%;
   display: block;
+  pointer-events: none;
 }
 .hand-card-btn.selected {
   transform: translateY(-10px);
@@ -695,6 +859,7 @@ html[data-felt="linen"] .player-hand {
   background: #b96d1a;
   color: #fff;
   white-space: nowrap;
+  pointer-events: none;
 }
 
 .hand-actions {
@@ -758,6 +923,7 @@ html[data-felt="linen"] .player-hand {
 .round-result[hidden] { display: none; }
 
 .result-card {
+  position: relative;
   width: min(520px, 100%);
   max-height: 92%;
   overflow-y: auto;
@@ -769,7 +935,18 @@ html[data-felt="linen"] .player-hand {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
 }
 
-.result-title { margin: 0 0 4px; font-size: 1.2rem; }
+.result-close-btn {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  font-size: 1.05rem;
+}
+
+.result-title { margin: 0 0 4px; font-size: 1.2rem; padding-inline-end: 36px; }
 .result-sub { margin: 0 0 10px; font-size: 0.86rem; color: var(--ink-soft); }
 .result-crypto {
   font-size: 0.78rem;
@@ -916,11 +1093,19 @@ html[data-felt="linen"] .player-hand {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.78rem;
+  gap: 4px;
+  font-size: 0.74rem;
   border: 1px solid transparent;
+  min-width: 0;
+}
+.score-cell span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .score-cell.active { border-color: var(--accent); }
-.score-cell strong { font-size: 0.92rem; }
+.score-cell strong { font-size: 0.9rem; flex-shrink: 0; }
 
 .match-target-bar {
   margin-top: 6px;
@@ -1090,15 +1275,22 @@ html[data-felt="linen"] .player-hand {
 
 /* Eval Panel */
 .status-pill {
-  font-size: 0.7rem;
+  appearance: none;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 2px 7px;
+  min-height: 28px;
+  padding: 2px 10px;
   border-radius: 999px;
+  border: 1px solid var(--line);
   background: var(--surface-alt);
   color: var(--ink-soft);
+  cursor: pointer;
+  white-space: nowrap;
 }
+.status-pill:hover { border-color: var(--accent); }
 .status-pill.on {
   background: var(--accent-soft);
+  border-color: rgba(56, 87, 74, 0.35);
   color: var(--accent-strong);
 }
 
@@ -1471,6 +1663,11 @@ html[data-felt="linen"] .player-hand {
   }
 
   .table-felt { padding: 8px; border-radius: 12px; gap: 6px; }
+  .opponents-row { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 4px; }
+  .opp-seat { padding: 4px 6px; gap: 2px; }
+  .opp-head { font-size: 0.68rem; }
+  .opp-head span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .opp-stats { font-size: 0.66rem; }
   .draw-arena { grid-template-columns: 64px minmax(0, 1fr); gap: 6px; }
   .stock-slot { min-height: 82px; padding: 4px; }
   .stock-card-wrap { width: 42px; height: 60px; }
@@ -1647,6 +1844,7 @@ html[data-felt="linen"] .player-hand {
           <!-- End-of-Round Showdown Overlay -->
           <div id="roundResult" class="round-result" hidden>
             <div class="result-card">
+              <button id="resultCloseBtn" type="button" class="icon-btn result-close-btn" aria-label="Close">×</button>
               <h2 id="resultHeadline" class="result-title">Round Complete</h2>
               <p id="resultSub" class="result-sub"></p>
               <div id="resultCrypto" class="result-crypto" hidden></div>
@@ -1734,7 +1932,7 @@ html[data-felt="linen"] .player-hand {
         <section class="side-card panel-eval" aria-label="Evaluation">
           <div class="card-head">
             <h2 data-text="evalTitle">◎ Evaluation</h2>
-            <span id="evalStatusTag" class="status-pill">Off</span>
+            <button id="evalStatusTag" type="button" class="status-pill" aria-pressed="false" data-text="evalOff">Off</button>
           </div>
           <div id="evalBody" class="eval-body">
             <p class="eval-empty" data-text="evalPrompt">Enable “◎ Eval” to compare stock draw vs deep discard cuts, optimal melds, layoffs, and safe discards without peeking at hidden cards.</p>
@@ -2186,6 +2384,8 @@ const RELEASE = 'v002';
     totalPts: 'Total',
     youLabel: 'You',
     playerShort: 'P{n}',
+    seatYouTag: '{seat} (You)',
+    aiSeatShort: '{seat} · AI Lv.{lv}',
     aiShort: 'AI Lv.{lv}',
     cardsLeft: '{n} cards',
     pickedBadge: 'Picked',
@@ -2412,6 +2612,8 @@ const RELEASE = 'v002';
     totalPts: '累計總分',
     youLabel: '你',
     playerShort: '玩家 {n}',
+    seatYouTag: '{seat}（你）',
+    aiSeatShort: '{seat} 電腦 Lv.{lv}',
     aiShort: '電腦 Lv.{lv}',
     cardsLeft: '剩 {n} 張',
     pickedBadge: '已撿',
@@ -2638,6 +2840,8 @@ const RELEASE = 'v002';
     totalPts: '累计总分',
     youLabel: '你',
     playerShort: '玩家 {n}',
+    seatYouTag: '{seat}（你）',
+    aiSeatShort: '{seat} 电脑 Lv.{lv}',
     aiShort: '电脑 Lv.{lv}',
     cardsLeft: '剩 {n} 张',
     pickedBadge: '已捡',
@@ -2727,6 +2931,7 @@ const RELEASE = 'v002';
     'zh-CN': zhCN,
     ja: makePack({
       appTitle: 'ラミー 500', autoDetect: '自動検出', share: '共有', help: 'ヘルプ',
+      seatYouTag: '{seat}（あなた）', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: '山札', discardPileLabel: '捨て札ファン', tableMeldsLabel: '場のメルド',
       meldBtn: 'メルド', layoffBtn: '付け札', discardBtn: '捨てる', hint: 'ヒント',
       undo: '↶ 待った', forward: '↷ 進む', evalBtn: '◎ 評価', newRound: '↺ 新局', modeMenu: '☰ モード',
@@ -2739,6 +2944,7 @@ const RELEASE = 'v002';
     }),
     ko: makePack({
       appTitle: '러미 500', autoDetect: '자동 감지', share: '공유', help: '도움말',
+      seatYouTag: '{seat} (나)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: '덱', discardPileLabel: '버린 패 부채', tableMeldsLabel: '바닥 멜드',
       meldBtn: '멜드', layoffBtn: '붙이기', discardBtn: '버리기', hint: '힌트',
       undo: '↶ 무르기', forward: '↷ 앞으로', evalBtn: '◎ 평가', newRound: '↺ 새 판', modeMenu: '☰ 모드',
@@ -2751,6 +2957,7 @@ const RELEASE = 'v002';
     }),
     es: makePack({
       appTitle: 'Rummy 500 Clásico', autoDetect: 'Automático', share: 'Compartir', help: 'Ayuda',
+      seatYouTag: '{seat} (Tú)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Mazo', discardPileLabel: 'Abanico de descartes', tableMeldsLabel: 'Juegos en mesa',
       meldBtn: 'Bajar', layoffBtn: 'Colocar', discardBtn: 'Descartar', hint: 'Pista',
       undo: '↶ Deshacer', forward: '↷ Avanzar', evalBtn: '◎ Eval', newRound: '↺ Nueva', modeMenu: '☰ Modo',
@@ -2763,6 +2970,7 @@ const RELEASE = 'v002';
     }),
     pt: makePack({
       appTitle: 'Rummy 500 Clássico', autoDetect: 'Automático', share: 'Compartilhar', help: 'Ajuda',
+      seatYouTag: '{seat} (Você)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Monte', discardPileLabel: 'Leque de descarte', tableMeldsLabel: 'Jogos na mesa',
       meldBtn: 'Baixar', layoffBtn: 'Encaixar', discardBtn: 'Descartar', hint: 'Dica',
       undo: '↶ Desfazer', forward: '↷ Avançar', evalBtn: '◎ Eval', newRound: '↺ Nova', modeMenu: '☰ Modo',
@@ -2775,6 +2983,7 @@ const RELEASE = 'v002';
     }),
     fr: makePack({
       appTitle: 'Rami 500 Classique', autoDetect: 'Détection auto', share: 'Partager', help: 'Aide',
+      seatYouTag: '{seat} (Vous)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Pioche', discardPileLabel: 'Éventail défausse', tableMeldsLabel: 'Combinaisons',
       meldBtn: 'Poser', layoffBtn: 'Compléter', discardBtn: 'Défausser', hint: 'Indice',
       undo: '↶ Annuler', forward: '↷ Avancer', evalBtn: '◎ Éval', newRound: '↺ Nouvelle', modeMenu: '☰ Mode',
@@ -2787,6 +2996,7 @@ const RELEASE = 'v002';
     }),
     de: makePack({
       appTitle: 'Rummy 500 Klassik', autoDetect: 'Automatisch', share: 'Teilen', help: 'Hilfe',
+      seatYouTag: '{seat} (Du)', aiSeatShort: '{seat} · KI Lv.{lv}',
       stockLabel: 'Stapel', discardPileLabel: 'Ablagefächer', tableMeldsLabel: 'Tischmeldungen',
       meldBtn: 'Ablegen', layoffBtn: 'Anlegen', discardBtn: 'Abwerfen', hint: 'Tipp',
       undo: '↶ Rückgängig', forward: '↷ Vorwärts', evalBtn: '◎ Bewert.', newRound: '↺ Neu', modeMenu: '☰ Modus',
@@ -2799,6 +3009,7 @@ const RELEASE = 'v002';
     }),
     it: makePack({
       appTitle: 'Ramino 500 Classico', autoDetect: 'Automatico', share: 'Condividi', help: 'Aiuto',
+      seatYouTag: '{seat} (Tu)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Mazzo', discardPileLabel: 'Ventaglio scarti', tableMeldsLabel: 'Giochi sul tavolo',
       meldBtn: 'Cala', layoffBtn: 'Attacca', discardBtn: 'Scarta', hint: 'Suggerimento',
       undo: '↶ Annulla', forward: '↷ Avanti', evalBtn: '◎ Valuta', newRound: '↺ Nuova', modeMenu: '☰ Modo',
@@ -2811,6 +3022,7 @@ const RELEASE = 'v002';
     }),
     ru: makePack({
       appTitle: 'Рамми 500', autoDetect: 'Автовыбор', share: 'Поделиться', help: 'Справка',
+      seatYouTag: '{seat} (Вы)', aiSeatShort: '{seat} · ИИ Lv.{lv}',
       stockLabel: 'Колода', discardPileLabel: 'Веер сброса', tableMeldsLabel: 'Комбинации на столе',
       meldBtn: 'Выложить', layoffBtn: 'Подложить', discardBtn: 'Сбросить', hint: 'Подсказка',
       undo: '↶ Отмена', forward: '↷ Вперёд', evalBtn: '◎ Оценка', newRound: '↺ Новая', modeMenu: '☰ Режим',
@@ -2823,6 +3035,7 @@ const RELEASE = 'v002';
     }),
     tr: makePack({
       appTitle: 'Klasik Rummy 500', autoDetect: 'Otomatik', share: 'Paylaş', help: 'Yardım',
+      seatYouTag: '{seat} (Sen)', aiSeatShort: '{seat} · YZ Lv.{lv}',
       stockLabel: 'Deste', discardPileLabel: 'Iskarta Yelpazesi', tableMeldsLabel: 'Masadaki Eller',
       meldBtn: 'Aç', layoffBtn: 'İşle', discardBtn: 'At', hint: 'İpucu',
       undo: '↶ Geri Al', forward: '↷ İleri', evalBtn: '◎ Değerl.', newRound: '↺ Yeni', modeMenu: '☰ Mod',
@@ -2835,6 +3048,7 @@ const RELEASE = 'v002';
     }),
     ar: makePack({
       appTitle: 'رامي 500', autoDetect: 'تلقائي', share: 'مشاركة', help: 'مساعدة',
+      seatYouTag: '{seat} (أنت)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'المجموعة', discardPileLabel: 'مروحة المهملات', tableMeldsLabel: 'التشكيلات على الطاولة',
       meldBtn: 'إنزال', layoffBtn: 'إضافة', discardBtn: 'رمي', hint: 'تلميح',
       undo: '↶ تراجع', forward: '↷ تقدم', evalBtn: '◎ تقييم', newRound: '↺ جولة جديدة', modeMenu: '☰ الوضع',
@@ -2847,6 +3061,7 @@ const RELEASE = 'v002';
     }),
     hi: makePack({
       appTitle: 'रमी 500', autoDetect: 'स्वचालित', share: 'साझा करें', help: 'सहायता',
+      seatYouTag: '{seat} (आप)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'स्टॉक', discardPileLabel: 'डिस्कार्ड फैन', tableMeldsLabel: 'टेबल मेल्ड',
       meldBtn: 'मेल्ड', layoffBtn: 'ले-ऑफ़', discardBtn: 'फेंकें', hint: 'संकेत',
       undo: '↶ पूर्ववत', forward: '↷ आगे', evalBtn: '◎ मूल्यांकन', newRound: '↺ नया', modeMenu: '☰ मोड',
@@ -2859,6 +3074,7 @@ const RELEASE = 'v002';
     }),
     bn: makePack({
       appTitle: 'রামি 500', autoDetect: 'স্বয়ংক্রিয়', share: 'শেয়ার', help: 'সাহায্য',
+      seatYouTag: '{seat} (আপনি)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'স্টক', discardPileLabel: 'ডিসকার্ড ফ্যান', tableMeldsLabel: 'টেবিল মেল্ড',
       meldBtn: 'মেল্ড', layoffBtn: 'লে-অফ', discardBtn: 'ফেলুন', hint: 'ইঙ্গিত',
       undo: '↶ পূর্বাবস্থা', forward: '↷ এগিয়ে', evalBtn: '◎ মূল্যায়ন', newRound: '↺ নতুন', modeMenu: '☰ মোড',
@@ -2871,6 +3087,7 @@ const RELEASE = 'v002';
     }),
     id: makePack({
       appTitle: 'Rummy 500 Klasik', autoDetect: 'Otomatis', share: 'Bagikan', help: 'Bantuan',
+      seatYouTag: '{seat} (Anda)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'Tumpukan', discardPileLabel: 'Kipas Buangan', tableMeldsLabel: 'Susunan Meja',
       meldBtn: 'Turun', layoffBtn: 'Tempel', discardBtn: 'Buang', hint: 'Petunjuk',
       undo: '↶ Urung', forward: '↷ Maju', evalBtn: '◎ Eval', newRound: '↺ Baru', modeMenu: '☰ Mode',
@@ -2883,6 +3100,7 @@ const RELEASE = 'v002';
     }),
     vi: makePack({
       appTitle: 'Rummy 500 Cổ Điển', autoDetect: 'Tự động', share: 'Chia sẻ', help: 'Trợ giúp',
+      seatYouTag: '{seat} (Bạn)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'Bộ bài', discardPileLabel: 'Quạt bài bỏ', tableMeldsLabel: 'Bộ trên bàn',
       meldBtn: 'Hạ phỏm', layoffBtn: 'Gửi bài', discardBtn: 'Đánh bỏ', hint: 'Gợi ý',
       undo: '↶ Hoàn tác', forward: '↷ Tiến', evalBtn: '◎ Đánh giá', newRound: '↺ Ván mới', modeMenu: '☰ Chế độ',
@@ -2895,6 +3113,7 @@ const RELEASE = 'v002';
     }),
     th: makePack({
       appTitle: 'รัมมี่ 500', autoDetect: 'อัตโนมัติ', share: 'แชร์', help: 'ช่วยเหลือ',
+      seatYouTag: '{seat} (คุณ)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'กองจั่ว', discardPileLabel: 'พัดกองทิ้ง', tableMeldsLabel: 'ชุดบนโต๊ะ',
       meldBtn: 'ลงชุด', layoffBtn: 'ฝากไพ่', discardBtn: 'ทิ้งไพ่', hint: 'คำใบ้',
       undo: '↶ ย้อนกลับ', forward: '↷ ไปข้างหน้า', evalBtn: '◎ ประเมิน', newRound: '↺ เกมใหม่', modeMenu: '☰ โหมด',
@@ -6661,9 +6880,11 @@ const RELEASE = 'v002';
   }
 
   function seatName(seat) {
-    if (appMode === 'solo' && seat === 0) return t('youLabel');
-    if (seatTypes[seat] === 'ai') return t('aiShort', { lv: seatLevels[seat] }) + ' ' + (seat + 1);
-    return t('playerShort', { n: seat + 1 });
+    const base = t('playerShort', { n: seat + 1 });
+    if (appMode === 'solo' && seat === 0) return t('seatYouTag', { seat: base });
+    if (appMode === 'p2p' && !p2pSpectatorView && seat === p2pMySeat) return t('seatYouTag', { seat: base });
+    if (seatTypes[seat] === 'ai') return t('aiSeatShort', { seat: base, lv: seatLevels[seat] });
+    return base;
   }
 
   function isHumanTurn() {
@@ -6797,6 +7018,8 @@ const RELEASE = 'v002';
     }
     const verEl = document.getElementById('version');
     if (verEl && typeof RELEASE === 'string') verEl.textContent = RELEASE + ' by TaiOne';
+    const rClose = document.getElementById('resultCloseBtn');
+    if (rClose) rClose.setAttribute('aria-label', t('close'));
 
     updateFeedbackLink();
     renderAll();
@@ -7471,7 +7694,6 @@ const RELEASE = 'v002';
     const banner = document.getElementById('turnBanner');
     if (banner) {
       if (gameState.phase === 'over') banner.textContent = t('roundComplete');
-      else if (isHumanTurn() && gameState.currentPlayer === 0 && appMode === 'solo') banner.textContent = t('yourTurn');
       else banner.textContent = t('seatTurn', { p: seatName(gameState.currentPlayer) });
     }
   }
@@ -7936,8 +8158,11 @@ const RELEASE = 'v002';
 
     const viewSeat = activeViewSeat();
     const allowed = viewSeat >= 0 && isEvalAllowedForSeat(viewSeat);
-    tag.textContent = evalEnabled && allowed ? t('evalOn') : t('evalOff');
-    tag.className = 'status-pill' + (evalEnabled && allowed ? ' on' : '');
+    const isOn = evalEnabled && allowed;
+    tag.textContent = isOn ? t('evalOn') : t('evalOff');
+    tag.className = 'status-pill' + (isOn ? ' on' : '');
+    tag.setAttribute('aria-pressed', String(isOn));
+    tag.title = t('evalBtn');
 
     if (!evalEnabled || !allowed || gameState.phase === 'over' || passCurtainPending) {
       body.innerHTML = '<p class="eval-empty">' + t('evalPrompt') + '</p>';
@@ -8315,6 +8540,13 @@ const RELEASE = 'v002';
     };
 
     // Result overlay
+    const resultCloseEl = document.getElementById('resultCloseBtn');
+    if (resultCloseEl) {
+      resultCloseEl.onclick = () => {
+        roundResultDismissed = true;
+        renderResultOverlay();
+      };
+    }
     document.getElementById('resultNextBtn').onclick = () => {
       const nextPz = nextPuzzleAfter(gameState.puzzleId);
       if (nextPz) {
@@ -8369,6 +8601,8 @@ const RELEASE = 'v002';
     }
     const evalToggleEl = document.getElementById('evalToggleBtn');
     if (evalToggleEl) evalToggleEl.onclick = toggleEval;
+    const evalStatusTagEl = document.getElementById('evalStatusTag');
+    if (evalStatusTagEl) evalStatusTagEl.onclick = toggleEval;
     for (const id of ['newRoundBtn', 'mNewBtn']) {
       const el = document.getElementById(id);
       if (!el) continue;

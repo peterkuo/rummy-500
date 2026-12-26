@@ -128,24 +128,53 @@ try {
   await desk.client.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
   await wait(700);
 
-  const dInfo = await desk.client.eval(`({
-    lang: document.documentElement.lang,
-    version: document.getElementById('version')?.textContent,
-    overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
-    hasSide: getComputedStyle(document.querySelector('.pane-side')).display !== 'none',
-    mobileTabsHidden: getComputedStyle(document.querySelector('.mobile-tabs')).display === 'none',
-    handSvgCount: document.querySelectorAll('#playerHand svg.pcard-svg').length,
-    fanCount: document.querySelectorAll('#discardFan .fan-card-btn').length,
-    undoText: document.getElementById('undoBtn')?.textContent,
-    fwdText: document.getElementById('redoBtn')?.textContent,
-    moreApps: document.getElementById('moreAppsLink')?.getAttribute('href'),
-    feedback: document.getElementById('feedbackLink')?.getAttribute('href')
-  })`);
+  const dInfo = await desk.client.eval(`(() => {
+    const pt = document.querySelector('.pane-table').getBoundingClientRect();
+    const tb = document.querySelector('.topbar').getBoundingClientRect();
+    const ps = document.querySelector('.pane-side').getBoundingClientRect();
+    const ha = document.getElementById('handActions').getBoundingClientRect();
+    const langSel = document.getElementById('language').getBoundingClientRect();
+    const topOverflow = document.querySelector('.topbar').scrollWidth > document.querySelector('.topbar').clientWidth + 1;
+    return {
+      lang: document.documentElement.lang,
+      version: document.getElementById('version')?.textContent,
+      overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+      topOverflow,
+      hasSide: getComputedStyle(document.querySelector('.pane-side')).display !== 'none',
+      mobileTabsHidden: getComputedStyle(document.querySelector('.mobile-tabs')).display === 'none',
+      tableTop: Math.round(pt.top),
+      tableBottom: Math.round(pt.bottom),
+      tableWidth: Math.round(pt.width),
+      tableHeight: Math.round(pt.height),
+      topbarLeft: Math.round(tb.left),
+      sideLeft: Math.round(ps.left),
+      handActionsBottom: Math.round(ha.bottom),
+      langWidth: Math.round(langSel.width),
+      handSvgCount: document.querySelectorAll('#playerHand svg.pcard-svg').length,
+      fanCount: document.querySelectorAll('#discardFan .fan-card-btn').length,
+      undoText: document.getElementById('undoBtn')?.textContent,
+      fwdText: document.getElementById('redoBtn')?.textContent,
+      selfSeatText: document.getElementById('seatSelf')?.textContent || '',
+      scoreFirstText: document.querySelector('#scoreboardGrid .score-cell')?.textContent || '',
+      evalTagName: document.getElementById('evalStatusTag')?.tagName,
+      moreApps: document.getElementById('moreAppsLink')?.getAttribute('href'),
+      feedback: document.getElementById('feedbackLink')?.getAttribute('href')
+    };
+  })()`);
   assert.equal(dInfo.lang, 'zh-TW');
   assert.match(dInfo.version, /^v\d{3,} by TaiOne$/);
   assert.equal(dInfo.overflow, false, 'Desktop horizontal overflow!');
+  assert.equal(dInfo.topOverflow, false, 'Desktop topbar overflow inside sidebar!');
   assert.equal(dInfo.hasSide, true, 'Desktop dual-pane side column missing!');
   assert.equal(dInfo.mobileTabsHidden, true, 'Mobile tabs must hide on desktop!');
+  assert.ok(dInfo.tableTop <= 16, `Desktop left table must align to top (got ${dInfo.tableTop}px)`);
+  assert.ok(dInfo.tableHeight >= 760, `Desktop left table must fill viewport height (got ${dInfo.tableHeight}px)`);
+  assert.ok(dInfo.topbarLeft >= dInfo.tableWidth, `Desktop topbar must be tucked into right sidebar (tb.left=${dInfo.topbarLeft}, tableW=${dInfo.tableWidth})`);
+  assert.ok(dInfo.handActionsBottom <= 800, `Desktop hand actions must stay within 800px height (got ${dInfo.handActionsBottom}px)`);
+  assert.ok(dInfo.langWidth >= 90, `Desktop lang select too narrow (${dInfo.langWidth}px)`);
+  assert.equal(dInfo.evalTagName, 'BUTTON', '#evalStatusTag must be a real <button>, not a fake span!');
+  assert.match(dInfo.selfSeatText, /玩家 1（你）/, 'Self seat must show explicit seat + (You): ' + dInfo.selfSeatText);
+  assert.match(dInfo.scoreFirstText, /玩家 1（你）/, 'Scoreboard must show explicit seat + (You): ' + dInfo.scoreFirstText);
   assert.equal(dInfo.handSvgCount, 7, '4-player default deal must show 7 pure SVG cards');
   assert.equal(dInfo.fanCount, 1, 'Initial discard fan must show 1 face-up card');
   assert.match(dInfo.undoText, /悔棋/);
@@ -154,9 +183,28 @@ try {
   assert.equal(dInfo.moreApps, 'https://peterkuo.github.io/webApps/');
   assert.match(dInfo.feedback, /^https:\/\/peterkuo\.github\.io\/webApps\/feedback\/\?app=rummy-500&v=v\d{3,}&lang=zh-TW$/);
 
-  // Puzzle p01: Deep Discard Fan Pickup (click index 0 SK -> scoop 4 cards!)
+  // Puzzle p01: Deep Discard Fan Pickup (hit-test overlapping fan cards, then click index 0 SK -> scoop 4 cards!)
   await desk.client.eval(`window.rummy500App.openPuzzle('p01')`);
   await wait(250);
+  const fanHit = await desk.client.eval(`(() => {
+    const cards = [...document.querySelectorAll('#discardFan .fan-card-btn')];
+    const bottom = cards[0];
+    const top = cards[cards.length - 1];
+    bottom.scrollIntoView({ inline: 'start' });
+    const br = bottom.getBoundingClientRect();
+    const tr = top.getBoundingClientRect();
+    const hitBottom = document.elementFromPoint(br.left + 12, br.top + br.height * 0.5);
+    const hitTop = document.elementFromPoint(tr.left + tr.width * 0.5, tr.top + tr.height * 0.5);
+    const ha = document.getElementById('handActions').getBoundingClientRect();
+    return {
+      count: cards.length,
+      bottomOk: hitBottom === bottom,
+      topOk: hitTop === top,
+      handActionsBottom: Math.round(ha.bottom)
+    };
+  })()`);
+  assert.ok(fanHit.count >= 4 && fanHit.bottomOk && fanHit.topOk, 'Discard fan hit-test failed: ' + JSON.stringify(fanHit));
+  assert.ok(fanHit.handActionsBottom <= 800, 'p01 handActions overflowed 800px: ' + fanHit.handActionsBottom);
   const fanP01 = await desk.client.eval(`document.querySelectorAll('#discardFan .fan-card-btn.pickable').length`);
   assert.ok(fanP01 >= 1, 'p01 discard fan must mark bottom SK as pickable');
   await desk.client.eval(`document.querySelector('#discardFan .fan-card-btn.pickable').click()`);
@@ -204,13 +252,29 @@ try {
   assert.equal(trInfo.cells, 52, 'Tracker matrix must show 52 cells');
   assert.equal(trInfo.oppKnown, 1, 'Tracker must highlight known opponent pickup H7');
 
-  // Eval toggle
+  // Eval toggle via main toolbar AND clickable #evalStatusTag pill button
   await desk.client.eval(`document.getElementById('evalToggleBtn').click()`);
   await wait(250);
-  const evalTxt = await desk.client.eval(`document.getElementById('evalBody').textContent`);
-  assert.ok(evalTxt.length > 20, 'Eval panel must populate');
+  const evalOnCheck = await desk.client.eval(`({
+    txt: document.getElementById('evalBody').textContent,
+    pillTxt: document.getElementById('evalStatusTag').textContent,
+    pressed: document.getElementById('evalStatusTag').getAttribute('aria-pressed')
+  })`);
+  assert.ok(evalOnCheck.txt.length > 20, 'Eval panel must populate');
+  assert.equal(evalOnCheck.pressed, 'true');
+  assert.match(evalOnCheck.pillTxt, /開啟/);
+  await desk.client.eval(`document.getElementById('evalStatusTag').click()`);
+  await wait(150);
+  const evalOffCheck = await desk.client.eval(`({
+    pillTxt: document.getElementById('evalStatusTag').textContent,
+    pressed: document.getElementById('evalStatusTag').getAttribute('aria-pressed'),
+    btnPressed: document.getElementById('evalToggleBtn').getAttribute('aria-pressed')
+  })`);
+  assert.equal(evalOffCheck.pressed, 'false', '#evalStatusTag click must toggle eval OFF');
+  assert.equal(evalOffCheck.btnPressed, 'false', '#evalToggleBtn must sync with #evalStatusTag');
+  assert.match(evalOffCheck.pillTxt, /關閉/);
 
-  // Puzzle p10 finish must NOT overwrite saved personal scores!
+  // Puzzle p10 finish must NOT overwrite saved personal scores, AND result overlay × close button works!
   await desk.client.eval(`window['local' + 'Storage'].setItem('rummy-500:v1:scores', JSON.stringify({ schemaVersion:1, solo:{rounds:3,wins:2,bestRound:40,totalNet:75}, multi:{rounds:0,wins:0,bestRound:0,totalNet:0} }))`);
   await desk.client.eval(`window.rummy500App.openPuzzle('p10')`);
   await wait(200);
@@ -218,10 +282,19 @@ try {
   await wait(250);
   const afterP10 = await desk.client.eval(`({
     phase: window.rummy500App.getState().phase,
-    savedRounds: JSON.parse(window['local' + 'Storage'].getItem('rummy-500:v1:scores')).solo.rounds
+    savedRounds: JSON.parse(window['local' + 'Storage'].getItem('rummy-500:v1:scores')).solo.rounds,
+    resultVisible: !document.getElementById('roundResult').hidden,
+    resultHasSelfSeat: /玩家 1（你）/.test(document.getElementById('resultScores').textContent),
+    closeBtnVisible: Boolean(document.getElementById('resultCloseBtn')) && getComputedStyle(document.getElementById('resultCloseBtn')).display !== 'none'
   })`);
   assert.equal(afterP10.phase, 'over', 'p10 should finish immediately on melding DA-DK-DQ');
   assert.equal(afterP10.savedRounds, 3, 'Puzzle practice MUST NOT overwrite personal stats!');
+  assert.equal(afterP10.resultVisible, true, 'Result overlay should appear on finish');
+  assert.equal(afterP10.resultHasSelfSeat, true, 'Result scores must show explicit seat + (You)');
+  assert.equal(afterP10.closeBtnVisible, true, 'Result overlay must have × close button');
+  await desk.client.eval(`document.getElementById('resultCloseBtn').click()`);
+  await wait(120);
+  assert.equal(await desk.client.eval(`document.getElementById('roundResult').hidden`), true, 'Result × close button must dismiss overlay');
 
   // Share dialog QR <svg> check
   await desk.client.eval(`document.getElementById('shareBtn').click()`);

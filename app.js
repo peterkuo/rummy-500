@@ -220,9 +220,11 @@
   }
 
   function seatName(seat) {
-    if (appMode === 'solo' && seat === 0) return t('youLabel');
-    if (seatTypes[seat] === 'ai') return t('aiShort', { lv: seatLevels[seat] }) + ' ' + (seat + 1);
-    return t('playerShort', { n: seat + 1 });
+    const base = t('playerShort', { n: seat + 1 });
+    if (appMode === 'solo' && seat === 0) return t('seatYouTag', { seat: base });
+    if (appMode === 'p2p' && !p2pSpectatorView && seat === p2pMySeat) return t('seatYouTag', { seat: base });
+    if (seatTypes[seat] === 'ai') return t('aiSeatShort', { seat: base, lv: seatLevels[seat] });
+    return base;
   }
 
   function isHumanTurn() {
@@ -356,6 +358,8 @@
     }
     const verEl = document.getElementById('version');
     if (verEl && typeof RELEASE === 'string') verEl.textContent = RELEASE + ' by TaiOne';
+    const rClose = document.getElementById('resultCloseBtn');
+    if (rClose) rClose.setAttribute('aria-label', t('close'));
 
     updateFeedbackLink();
     renderAll();
@@ -1030,7 +1034,6 @@
     const banner = document.getElementById('turnBanner');
     if (banner) {
       if (gameState.phase === 'over') banner.textContent = t('roundComplete');
-      else if (isHumanTurn() && gameState.currentPlayer === 0 && appMode === 'solo') banner.textContent = t('yourTurn');
       else banner.textContent = t('seatTurn', { p: seatName(gameState.currentPlayer) });
     }
   }
@@ -1495,8 +1498,11 @@
 
     const viewSeat = activeViewSeat();
     const allowed = viewSeat >= 0 && isEvalAllowedForSeat(viewSeat);
-    tag.textContent = evalEnabled && allowed ? t('evalOn') : t('evalOff');
-    tag.className = 'status-pill' + (evalEnabled && allowed ? ' on' : '');
+    const isOn = evalEnabled && allowed;
+    tag.textContent = isOn ? t('evalOn') : t('evalOff');
+    tag.className = 'status-pill' + (isOn ? ' on' : '');
+    tag.setAttribute('aria-pressed', String(isOn));
+    tag.title = t('evalBtn');
 
     if (!evalEnabled || !allowed || gameState.phase === 'over' || passCurtainPending) {
       body.innerHTML = '<p class="eval-empty">' + t('evalPrompt') + '</p>';
@@ -1874,6 +1880,13 @@
     };
 
     // Result overlay
+    const resultCloseEl = document.getElementById('resultCloseBtn');
+    if (resultCloseEl) {
+      resultCloseEl.onclick = () => {
+        roundResultDismissed = true;
+        renderResultOverlay();
+      };
+    }
     document.getElementById('resultNextBtn').onclick = () => {
       const nextPz = nextPuzzleAfter(gameState.puzzleId);
       if (nextPz) {
@@ -1928,6 +1941,8 @@
     }
     const evalToggleEl = document.getElementById('evalToggleBtn');
     if (evalToggleEl) evalToggleEl.onclick = toggleEval;
+    const evalStatusTagEl = document.getElementById('evalStatusTag');
+    if (evalStatusTagEl) evalStatusTagEl.onclick = toggleEval;
     for (const id of ['newRoundBtn', 'mNewBtn']) {
       const el = document.getElementById(id);
       if (!el) continue;

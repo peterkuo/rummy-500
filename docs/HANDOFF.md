@@ -99,3 +99,12 @@ node tools/test-e2e-edge.mjs
   - `node tools/test-e2e-edge.mjs`：`PASS (desk=0px, mob=0px, de/ar-rtl=0px, p2p-dual-tab=RHNC, offline-file=OK, errors=0)`
   - `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs rummy-500`：`0 error(s), 0 warn(s)`
   - `node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs rummy-500`：`5/5 gates PASS`
+
+## 版面與互動規範對齊紀錄（2026-12-27）
+- **對齊依據**：最新修訂 [POKER-GAME-SPEC.md](../../webapp-kit/docs/POKER-GAME-SPEC.md) 與黃金範本 `tripeaks-solitaire/style.css`。
+- **核心變更（`index.html` / `style.css` / `locales.js` / `app.js` / `tools/test-e2e-edge.mjs` / `offline.html`）**：
+  1. **桌機 >= 960px 左側 100% 全滿屏大牌桌**：以 CSS Grid ＋ `.workspace { display: contents }`（零重複 DOM id）將 `.topbar` 收進右側欄（`308px–344px`）最上方；`#handActions` 與 `.side-toolbar`（`.undo-group` 全寬列＋三顆等寬按鈕）零截字、左側牌桌依可用寬高自適應放大牌面（棄牌扇 `68–88px`、手牌 `68–94px`、桌面組合 `46–60px`），並將手機對手列緊湊化為 3 欄並排。
+  2. **18 語系一致座位標示**：新增 `seatYouTag` 與 `aiSeatShort`（18 語系在地化），統一 `seatName(seat)` 與 `#turnBanner`，讓牌桌座位、回合提示、計分板、出牌紀錄與結算明細一致標示玩家座位（如 `玩家 1（你）` / `P1 (You)` 與 `玩家 2 電腦 Lv.4` / `P2 · AI Lv.4`；P2P 非觀戰標示 `p2pMySeat`）。
+  3. **疊牌零遮擋與座標 Hit-Test**：為 `.fan-empty`、`.melds-empty`、`.pcard-svg`、`.fan-cut-badge`、`.owner-pip`、`.card-tag-top`、`.stock-card-wrap`/`.stock-back`/`.stock-count` 補上 `pointer-events: none`，確保 `.fan-card-btn` 與 `.hand-card-btn` 精準吃點擊；將 `.fan-cut-badge`（`×4`、`×3`）移至左下露邊區避免被右側牌遮蔽；`test-e2e-edge.mjs` 新增 `document.elementFromPoint(x, y)` 驗證疊牌底層露邊與頂層牌命中。
+  4. **消滅偽按鈕＋結算彈窗 × 關閉鍵**：`#evalStatusTag` 由 `<span>` 改為真正可點擊切換的 `<button>`（同步 `aria-pressed`、`#evalToggleBtn` 與文字）；`#roundResult .result-card` 新增右上角（支援 RTL `inset-inline-end`）`#resultCloseBtn`（`×`）關閉鍵，方便關閉結算彈窗檢視殘餘牌面。
+- **驗收結果（全過 0 error）**：`node tools/offline.mjs`、`node --test tools/verify.mjs`（16/16 PASS）、`stability-lint`（0 error / 0 warn）、`node tools/test-e2e-edge.mjs`（含桌機頂對齊滿高、右欄 `.topbar` 零溢出、疊牌 hit-test、座位標示、評估膠囊切換、結算 `×` 關閉鍵、雙分頁 P2P、`offline.html` 與 0 console error）。

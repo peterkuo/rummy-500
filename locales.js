@@ -181,6 +181,8 @@
     totalPts: 'Total',
     youLabel: 'You',
     playerShort: 'P{n}',
+    seatYouTag: '{seat} (You)',
+    aiSeatShort: '{seat} · AI Lv.{lv}',
     aiShort: 'AI Lv.{lv}',
     cardsLeft: '{n} cards',
     pickedBadge: 'Picked',
@@ -407,6 +409,8 @@
     totalPts: '累計總分',
     youLabel: '你',
     playerShort: '玩家 {n}',
+    seatYouTag: '{seat}（你）',
+    aiSeatShort: '{seat} 電腦 Lv.{lv}',
     aiShort: '電腦 Lv.{lv}',
     cardsLeft: '剩 {n} 張',
     pickedBadge: '已撿',
@@ -633,6 +637,8 @@
     totalPts: '累计总分',
     youLabel: '你',
     playerShort: '玩家 {n}',
+    seatYouTag: '{seat}（你）',
+    aiSeatShort: '{seat} 电脑 Lv.{lv}',
     aiShort: '电脑 Lv.{lv}',
     cardsLeft: '剩 {n} 张',
     pickedBadge: '已捡',
@@ -722,6 +728,7 @@
     'zh-CN': zhCN,
     ja: makePack({
       appTitle: 'ラミー 500', autoDetect: '自動検出', share: '共有', help: 'ヘルプ',
+      seatYouTag: '{seat}（あなた）', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: '山札', discardPileLabel: '捨て札ファン', tableMeldsLabel: '場のメルド',
       meldBtn: 'メルド', layoffBtn: '付け札', discardBtn: '捨てる', hint: 'ヒント',
       undo: '↶ 待った', forward: '↷ 進む', evalBtn: '◎ 評価', newRound: '↺ 新局', modeMenu: '☰ モード',
@@ -734,6 +741,7 @@
     }),
     ko: makePack({
       appTitle: '러미 500', autoDetect: '자동 감지', share: '공유', help: '도움말',
+      seatYouTag: '{seat} (나)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: '덱', discardPileLabel: '버린 패 부채', tableMeldsLabel: '바닥 멜드',
       meldBtn: '멜드', layoffBtn: '붙이기', discardBtn: '버리기', hint: '힌트',
       undo: '↶ 무르기', forward: '↷ 앞으로', evalBtn: '◎ 평가', newRound: '↺ 새 판', modeMenu: '☰ 모드',
@@ -746,6 +754,7 @@
     }),
     es: makePack({
       appTitle: 'Rummy 500 Clásico', autoDetect: 'Automático', share: 'Compartir', help: 'Ayuda',
+      seatYouTag: '{seat} (Tú)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Mazo', discardPileLabel: 'Abanico de descartes', tableMeldsLabel: 'Juegos en mesa',
       meldBtn: 'Bajar', layoffBtn: 'Colocar', discardBtn: 'Descartar', hint: 'Pista',
       undo: '↶ Deshacer', forward: '↷ Avanzar', evalBtn: '◎ Eval', newRound: '↺ Nueva', modeMenu: '☰ Modo',
@@ -758,6 +767,7 @@
     }),
     pt: makePack({
       appTitle: 'Rummy 500 Clássico', autoDetect: 'Automático', share: 'Compartilhar', help: 'Ajuda',
+      seatYouTag: '{seat} (Você)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Monte', discardPileLabel: 'Leque de descarte', tableMeldsLabel: 'Jogos na mesa',
       meldBtn: 'Baixar', layoffBtn: 'Encaixar', discardBtn: 'Descartar', hint: 'Dica',
       undo: '↶ Desfazer', forward: '↷ Avançar', evalBtn: '◎ Eval', newRound: '↺ Nova', modeMenu: '☰ Modo',
@@ -770,6 +780,7 @@
     }),
     fr: makePack({
       appTitle: 'Rami 500 Classique', autoDetect: 'Détection auto', share: 'Partager', help: 'Aide',
+      seatYouTag: '{seat} (Vous)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Pioche', discardPileLabel: 'Éventail défausse', tableMeldsLabel: 'Combinaisons',
       meldBtn: 'Poser', layoffBtn: 'Compléter', discardBtn: 'Défausser', hint: 'Indice',
       undo: '↶ Annuler', forward: '↷ Avancer', evalBtn: '◎ Éval', newRound: '↺ Nouvelle', modeMenu: '☰ Mode',
@@ -782,6 +793,7 @@
     }),
     de: makePack({
       appTitle: 'Rummy 500 Klassik', autoDetect: 'Automatisch', share: 'Teilen', help: 'Hilfe',
+      seatYouTag: '{seat} (Du)', aiSeatShort: '{seat} · KI Lv.{lv}',
       stockLabel: 'Stapel', discardPileLabel: 'Ablagefächer', tableMeldsLabel: 'Tischmeldungen',
       meldBtn: 'Ablegen', layoffBtn: 'Anlegen', discardBtn: 'Abwerfen', hint: 'Tipp',
       undo: '↶ Rückgängig', forward: '↷ Vorwärts', evalBtn: '◎ Bewert.', newRound: '↺ Neu', modeMenu: '☰ Modus',
@@ -794,6 +806,7 @@
     }),
     it: makePack({
       appTitle: 'Ramino 500 Classico', autoDetect: 'Automatico', share: 'Condividi', help: 'Aiuto',
+      seatYouTag: '{seat} (Tu)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Mazzo', discardPileLabel: 'Ventaglio scarti', tableMeldsLabel: 'Giochi sul tavolo',
       meldBtn: 'Cala', layoffBtn: 'Attacca', discardBtn: 'Scarta', hint: 'Suggerimento',
       undo: '↶ Annulla', forward: '↷ Avanti', evalBtn: '◎ Valuta', newRound: '↺ Nuova', modeMenu: '☰ Modo',
@@ -806,6 +819,7 @@
     }),
     ru: makePack({
       appTitle: 'Рамми 500', autoDetect: 'Автовыбор', share: 'Поделиться', help: 'Справка',
+      seatYouTag: '{seat} (Вы)', aiSeatShort: '{seat} · ИИ Lv.{lv}',
       stockLabel: 'Колода', discardPileLabel: 'Веер сброса', tableMeldsLabel: 'Комбинации на столе',
       meldBtn: 'Выложить', layoffBtn: 'Подложить', discardBtn: 'Сбросить', hint: 'Подсказка',
       undo: '↶ Отмена', forward: '↷ Вперёд', evalBtn: '◎ Оценка', newRound: '↺ Новая', modeMenu: '☰ Режим',
@@ -818,6 +832,7 @@
     }),
     tr: makePack({
       appTitle: 'Klasik Rummy 500', autoDetect: 'Otomatik', share: 'Paylaş', help: 'Yardım',
+      seatYouTag: '{seat} (Sen)', aiSeatShort: '{seat} · YZ Lv.{lv}',
       stockLabel: 'Deste', discardPileLabel: 'Iskarta Yelpazesi', tableMeldsLabel: 'Masadaki Eller',
       meldBtn: 'Aç', layoffBtn: 'İşle', discardBtn: 'At', hint: 'İpucu',
       undo: '↶ Geri Al', forward: '↷ İleri', evalBtn: '◎ Değerl.', newRound: '↺ Yeni', modeMenu: '☰ Mod',
@@ -830,6 +845,7 @@
     }),
     ar: makePack({
       appTitle: 'رامي 500', autoDetect: 'تلقائي', share: 'مشاركة', help: 'مساعدة',
+      seatYouTag: '{seat} (أنت)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'المجموعة', discardPileLabel: 'مروحة المهملات', tableMeldsLabel: 'التشكيلات على الطاولة',
       meldBtn: 'إنزال', layoffBtn: 'إضافة', discardBtn: 'رمي', hint: 'تلميح',
       undo: '↶ تراجع', forward: '↷ تقدم', evalBtn: '◎ تقييم', newRound: '↺ جولة جديدة', modeMenu: '☰ الوضع',
@@ -842,6 +858,7 @@
     }),
     hi: makePack({
       appTitle: 'रमी 500', autoDetect: 'स्वचालित', share: 'साझा करें', help: 'सहायता',
+      seatYouTag: '{seat} (आप)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'स्टॉक', discardPileLabel: 'डिस्कार्ड फैन', tableMeldsLabel: 'टेबल मेल्ड',
       meldBtn: 'मेल्ड', layoffBtn: 'ले-ऑफ़', discardBtn: 'फेंकें', hint: 'संकेत',
       undo: '↶ पूर्ववत', forward: '↷ आगे', evalBtn: '◎ मूल्यांकन', newRound: '↺ नया', modeMenu: '☰ मोड',
@@ -854,6 +871,7 @@
     }),
     bn: makePack({
       appTitle: 'রামি 500', autoDetect: 'স্বয়ংক্রিয়', share: 'শেয়ার', help: 'সাহায্য',
+      seatYouTag: '{seat} (আপনি)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'স্টক', discardPileLabel: 'ডিসকার্ড ফ্যান', tableMeldsLabel: 'টেবিল মেল্ড',
       meldBtn: 'মেল্ড', layoffBtn: 'লে-অফ', discardBtn: 'ফেলুন', hint: 'ইঙ্গিত',
       undo: '↶ পূর্বাবস্থা', forward: '↷ এগিয়ে', evalBtn: '◎ মূল্যায়ন', newRound: '↺ নতুন', modeMenu: '☰ মোড',
@@ -866,6 +884,7 @@
     }),
     id: makePack({
       appTitle: 'Rummy 500 Klasik', autoDetect: 'Otomatis', share: 'Bagikan', help: 'Bantuan',
+      seatYouTag: '{seat} (Anda)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'Tumpukan', discardPileLabel: 'Kipas Buangan', tableMeldsLabel: 'Susunan Meja',
       meldBtn: 'Turun', layoffBtn: 'Tempel', discardBtn: 'Buang', hint: 'Petunjuk',
       undo: '↶ Urung', forward: '↷ Maju', evalBtn: '◎ Eval', newRound: '↺ Baru', modeMenu: '☰ Mode',
@@ -878,6 +897,7 @@
     }),
     vi: makePack({
       appTitle: 'Rummy 500 Cổ Điển', autoDetect: 'Tự động', share: 'Chia sẻ', help: 'Trợ giúp',
+      seatYouTag: '{seat} (Bạn)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'Bộ bài', discardPileLabel: 'Quạt bài bỏ', tableMeldsLabel: 'Bộ trên bàn',
       meldBtn: 'Hạ phỏm', layoffBtn: 'Gửi bài', discardBtn: 'Đánh bỏ', hint: 'Gợi ý',
       undo: '↶ Hoàn tác', forward: '↷ Tiến', evalBtn: '◎ Đánh giá', newRound: '↺ Ván mới', modeMenu: '☰ Chế độ',
@@ -890,6 +910,7 @@
     }),
     th: makePack({
       appTitle: 'รัมมี่ 500', autoDetect: 'อัตโนมัติ', share: 'แชร์', help: 'ช่วยเหลือ',
+      seatYouTag: '{seat} (คุณ)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'กองจั่ว', discardPileLabel: 'พัดกองทิ้ง', tableMeldsLabel: 'ชุดบนโต๊ะ',
       meldBtn: 'ลงชุด', layoffBtn: 'ฝากไพ่', discardBtn: 'ทิ้งไพ่', hint: 'คำใบ้',
       undo: '↶ ย้อนกลับ', forward: '↷ ไปข้างหน้า', evalBtn: '◎ ประเมิน', newRound: '↺ เกมใหม่', modeMenu: '☰ โหมด',
