@@ -671,6 +671,9 @@
       phase: s.phase, // 'draw' | 'play' | 'over'
       roundNumber: s.roundNumber,
       turnNumber: s.turnNumber,
+      seq: s.seq || 0,
+      controllerEpoch: s.controllerEpoch || 0,
+      appliedReqIds: Array.isArray(s.appliedReqIds) ? s.appliedReqIds.slice() : [],
       seed: s.seed,
       shuffleSeq: s.shuffleSeq || 0,
       hands: s.hands.map(h => h.slice()),
@@ -755,6 +758,9 @@
       phase: 'draw',
       roundNumber: o.roundNumber || 1,
       turnNumber: 1,
+      seq: 0,
+      controllerEpoch: 0,
+      appliedReqIds: [],
       seed,
       shuffleSeq: 0,
       hands,
@@ -826,6 +832,9 @@
       phase: deal.phase || 'draw',
       roundNumber: deal.roundNumber || 1,
       turnNumber: deal.turnNumber || 1,
+      seq: 0,
+      controllerEpoch: 0,
+      appliedReqIds: [],
       seed: deal.seed || 1,
       shuffleSeq: 0,
       hands,
@@ -935,13 +944,44 @@
     if (state.recentActions.length > 40) state.recentActions.shift();
   }
 
+  function recordActionMeta(s, origState, action) {
+    s.seq = (origState.seq || 0) + 1;
+    if (action && typeof action.reqId === 'string' && action.reqId.length > 0) {
+      if (!Array.isArray(s.appliedReqIds)) s.appliedReqIds = [];
+      s.appliedReqIds.push(action.reqId);
+      if (s.appliedReqIds.length > 128) s.appliedReqIds.shift();
+    }
+  }
+
+  function bumpControllerEpoch(origState) {
+    const s = cloneState(origState);
+    s.controllerEpoch = (origState.controllerEpoch || 0) + 1;
+    s.seq = (origState.seq || 0) + 1;
+    return s;
+  }
+
   // Apply a game action onto a CLONE of state. Returns { ok, state, error, event }
   function applyAction(origState, action) {
-    if (!origState || origState.phase === 'over') {
+    if (!origState || !action || typeof action !== 'object') {
+      return { ok: false, error: 'invalid_action' };
+    }
+    // Idempotency, stale seq, and controllerEpoch checks MUST run before terminal phase check
+    if (typeof action.reqId === 'string' && action.reqId.length > 0 &&
+        Array.isArray(origState.appliedReqIds) && origState.appliedReqIds.includes(action.reqId)) {
+      return { ok: true, state: origState, duplicate: true, event: null };
+    }
+    if (typeof action.seq === 'number' && Number.isFinite(action.seq) && action.seq < (origState.seq || 0)) {
+      return { ok: true, state: origState, stale: true, event: null };
+    }
+    if (typeof action.controllerEpoch === 'number' && Number.isFinite(action.controllerEpoch) &&
+        action.controllerEpoch < (origState.controllerEpoch || 0)) {
+      return { ok: true, state: origState, stale: true, event: null };
+    }
+    if (origState.phase === 'over') {
       return { ok: false, error: 'game_over' };
     }
-    const seat = action && action.seat != null ? action.seat : origState.currentPlayer;
-    if (seat !== origState.currentPlayer) {
+    const seat = action.seat != null ? action.seat : origState.currentPlayer;
+    if (!Number.isInteger(seat) || seat !== origState.currentPlayer) {
       return { ok: false, error: 'not_your_turn' };
     }
     const s = cloneState(origState);
@@ -954,11 +994,21 @@
           // Reshuffled successfully
         } else {
           finalizeRound(s, 'stock_empty', -1);
+          recordActionMeta(s, origState, action);
           return { ok: true, state: s, event: { type: 'stock_empty', seat } };
         }
       }
-      const card = action.forcedCard != null ? action.forcedCard : s.stock.shift();
-      if (action.forcedCard != null) removeCardFromArr(s.stock, card);
+      let card;
+      if (action.forcedCard != null) {
+        const maxId = deckSizeOf(s.rules) - 1;
+        if (!Number.isInteger(action.forcedCard) || action.forcedCard < 0 || action.forcedCard > maxId || !s.stock.includes(action.forcedCard)) {
+          return { ok: false, error: 'forced_card_not_in_stock' };
+        }
+        card = action.forcedCard;
+        removeCardFromArr(s.stock, card);
+      } else {
+        card = s.stock.shift();
+      }
       hand.push(card);
       s.phase = 'play';
       s.mustUseCard = null;
@@ -966,6 +1016,7 @@
       const move = { type: 'drawStock', seat, card };
       s.moves.push(move);
       pushRecentAction(s, { type: 'drawStock', seat, turn: s.turnNumber });
+      recordActionMeta(s, origState, action);
       return { ok: true, state: s, event: move };
     }
 
@@ -992,6 +1043,7 @@
       const move = { type: 'pickupDiscard', seat, index: idx, targetCard, cards: picked.slice() };
       s.moves.push(move);
       pushRecentAction(s, { type: 'pickupDiscard', seat, targetCard, count: picked.length, turn: s.turnNumber });
+      recordActionMeta(s, origState, action);
       return { ok: true, state: s, event: move };
     }
 
@@ -1046,13 +1098,14 @@
       if (remaining.length === 0) {
         finalizeRound(s, 'go_out', seat);
       }
+      recordActionMeta(s, origState, action);
       return { ok: true, state: s, event: move };
     }
 
     if (action.type === 'layoff') {
       if (s.phase !== 'play') return { ok: false, error: 'wrong_phase' };
       const card = action.card;
-      if (!hand.includes(card)) return { ok: false, error: 'card_not_in_hand' };
+      if (!Number.isInteger(card) || !hand.includes(card)) return { ok: false, error: 'card_not_in_hand' };
       const mIdx = s.tableMelds.findIndex(m => m.id === action.meldId);
       if (mIdx === -1) return { ok: false, error: 'meld_not_found' };
       const meld = s.tableMelds[mIdx];
@@ -1098,6 +1151,7 @@
       if (remaining.length === 0) {
         finalizeRound(s, 'go_out', seat);
       }
+      recordActionMeta(s, origState, action);
       return { ok: true, state: s, event: move };
     }
 
@@ -1105,7 +1159,7 @@
       if (s.phase !== 'play') return { ok: false, error: 'wrong_phase' };
       if (s.mustUseCard !== null) return { ok: false, error: 'must_use_target_first' };
       const card = action.card;
-      if (!hand.includes(card)) return { ok: false, error: 'card_not_in_hand' };
+      if (!Number.isInteger(card) || !hand.includes(card)) return { ok: false, error: 'card_not_in_hand' };
 
       removeCardFromArr(hand, card);
       removeCardFromArr(s.knownCards[seat], card);
@@ -1117,6 +1171,7 @@
 
       if (hand.length === 0) {
         finalizeRound(s, 'go_out', seat);
+        recordActionMeta(s, origState, action);
         return { ok: true, state: s, event: move };
       }
       // Next player's turn
@@ -1131,6 +1186,7 @@
           finalizeRound(s, 'stock_empty', -1);
         }
       }
+      recordActionMeta(s, origState, action);
       return { ok: true, state: s, event: move };
     }
 
@@ -1139,10 +1195,10 @@
 
   // Strictly isolated public view for AI / Eval / Spectator
   function buildVisibleState(state, seat) {
-    const isSpec = seat < 0 || seat >= state.playerCount;
+    const isSpec = !Number.isInteger(seat) || seat < 0 || seat >= state.playerCount;
     const meldedPoints = computeMeldedPoints(state);
     return {
-      seat,
+      seat: isSpec ? -1 : seat,
       playerCount: state.playerCount,
       rules: Object.assign({}, state.rules),
       phase: state.phase,
@@ -1150,8 +1206,8 @@
       dealer: state.dealer,
       turnNumber: state.turnNumber,
       myHand: isSpec ? [] : state.hands[seat].slice(),
-      handCounts: state.hands.map(h => h.length),
-      stockCount: state.stock.length,
+      handCounts: Array.isArray(state.handCounts) ? state.handCounts.slice() : state.hands.map(h => h.length),
+      stockCount: Number.isInteger(state.stockCount) ? state.stockCount : state.stock.length,
       discardPile: state.discardPile.slice(),
       tableMelds: state.tableMelds.map(m => ({
         id: m.id,
@@ -1166,9 +1222,81 @@
       meldedPoints,
       knownOpponentCards: state.knownCards.map((k, idx) => idx === seat ? [] : k.slice()),
       matchScores: state.matchScores.slice(),
-      mustUseCard: state.currentPlayer === seat ? state.mustUseCard : null,
+      mustUseCard: (!isSpec && state.currentPlayer === seat) ? state.mustUseCard : null,
       recentActions: state.recentActions ? state.recentActions.map(a => Object.assign({}, a)) : []
     };
+  }
+
+  // Canonical outbound state sanitizer (zero dependency on external globals; strips all private side channels)
+  function sanitizeStateForPlayer(state, playerId) {
+    if (!state || typeof state !== 'object') return null;
+    const isValidSeat = Number.isInteger(playerId) && playerId >= 0 && playerId < state.playerCount;
+    const safeSeat = isValidSeat ? playerId : -1;
+    const hands = (state.hands || []).map((h, idx) => (isValidSeat && idx === safeSeat && Array.isArray(h)) ? h.slice() : []);
+    const handCounts = Array.isArray(state.handCounts) ? state.handCounts.slice() : (state.hands || []).map(h => Array.isArray(h) ? h.length : 0);
+    const stockCount = Number.isInteger(state.stockCount) ? state.stockCount : (Array.isArray(state.stock) ? state.stock.length : 0);
+    const safeMoves = (state.moves || []).map(mv => {
+      const copy = Object.assign({}, mv);
+      if (Array.isArray(mv.cards)) copy.cards = mv.cards.slice();
+      if (copy.type === 'drawStock' && copy.seat !== safeSeat) copy.card = -1;
+      return copy;
+    });
+    const out = {
+      rules: Object.assign({}, state.rules),
+      playerCount: state.playerCount,
+      dealer: state.dealer,
+      currentPlayer: state.currentPlayer,
+      phase: state.phase,
+      roundNumber: state.roundNumber,
+      turnNumber: state.turnNumber,
+      seq: state.seq || 0,
+      controllerEpoch: state.controllerEpoch || 0,
+      appliedReqIds: [],
+      seed: 0,
+      shuffleSeq: 0,
+      hands,
+      handCounts,
+      stock: [],
+      stockCount,
+      discardPile: (state.discardPile || []).slice(),
+      tableMelds: (state.tableMelds || []).map(m => ({
+        id: m.id,
+        kind: m.kind,
+        setFace: m.setFace,
+        suit: m.suit,
+        minRank: m.minRank,
+        maxRank: m.maxRank,
+        creator: m.creator,
+        entries: (m.entries || []).map(e => ({ card: e.card, owner: e.owner, rankAs: e.rankAs, pts: e.pts, seq: e.seq }))
+      })),
+      nextMeldId: state.nextMeldId,
+      nextEntrySeq: state.nextEntrySeq,
+      mustUseCard: (isValidSeat && state.currentPlayer === safeSeat) ? state.mustUseCard : null,
+      pickedCountThisTurn: state.pickedCountThisTurn || 0,
+      knownCards: (state.knownCards || []).map(k => Array.isArray(k) ? k.slice() : []),
+      matchScores: (state.matchScores || []).slice(),
+      initialMatchScores: (state.initialMatchScores || []).slice(),
+      initialHands: [],
+      initialStock: [],
+      initialDiscard: [],
+      moves: safeMoves,
+      recentActions: Array.isArray(state.recentActions) ? state.recentActions.map(a => Object.assign({}, a)) : [],
+      goOutSeat: state.goOutSeat,
+      endReason: state.endReason,
+      result: state.result ? {
+        endReason: state.result.endReason,
+        goOutSeat: state.result.goOutSeat,
+        meldedPoints: state.result.meldedPoints.slice(),
+        deadwoodPoints: state.result.deadwoodPoints.slice(),
+        roundDelta: state.result.roundDelta.slice(),
+        matchScoresAfter: state.result.matchScoresAfter.slice(),
+        matchWinner: state.result.matchWinner,
+        matchWinners: state.result.matchWinners ? state.result.matchWinners.slice() : []
+      } : null,
+      puzzleId: state.puzzleId || null,
+      cryptoVerified: Boolean(state.cryptoVerified)
+    };
+    return out;
   }
 
   // Export RUMMY500-RECORD v1 text
@@ -1216,7 +1344,7 @@
       const out = [];
       for (const tok of arr) {
         const id = typeof tok === 'number' ? tok : PC.parseCard(tok);
-        if (id < 0 || id >= expectedSize || seen.has(id)) return null;
+        if (!Number.isInteger(id) || id < 0 || id >= expectedSize || seen.has(id)) return null;
         seen.add(id);
         out.push(id);
       }
@@ -1233,10 +1361,11 @@
     const discardPile = parseArr(data.initialDiscard);
     if (!stock || !discardPile || seen.size !== expectedSize) return { ok: false, error: 'deck_conservation_failed' };
 
+    const normDealer = Number.isInteger(data.dealer) ? ((data.dealer % n) + n) % n : 0;
     let cur = createFromDeal({
       rules,
-      dealer: Number.isInteger(data.dealer) ? data.dealer : 0,
-      currentPlayer: ((Number(data.dealer) || 0) + 1) % n,
+      dealer: normDealer,
+      currentPlayer: (normDealer + 1) % n,
       roundNumber: data.roundNumber || 1,
       seed: data.seed || 1,
       matchScores: data.initialMatchScores,
@@ -1509,8 +1638,10 @@
     createInitialState,
     createFromDeal,
     computeMeldedPoints,
+    bumpControllerEpoch,
     applyAction,
     buildVisibleState,
+    sanitizeStateForPlayer,
     exportRecord,
     importRecord
   };

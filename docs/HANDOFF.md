@@ -65,3 +65,21 @@ node tools/test-e2e-edge.mjs
 - **正式網址 / Pages**：[https://peterkuo.github.io/rummy-500/](https://peterkuo.github.io/rummy-500/)（`main` / `/` 已啟用）
 - **交付版本**：`v001`（程式提交 `88e01ede89791c4c18a0df58c28704130c77e7c6`，純交接紀錄不升版）
 - **公開目錄佇列**：已投遞進 `webapp-kit` `directory-queue`，待全批補推完成後合批同步至 `webApps`。
+
+## 七點式靜態 QA 審查與千局無頭壓測紀錄（2026-12-26）
+- **新增壓測工具**：`tools/state-test.mjs`（介接 `webapp-kit/tools/shared-invariants.mjs`，覆蓋 4 組變體配置、10% 重複 `reqId`、10% 舊 `seq` 丟棄、5% 斷線重連 `controllerEpoch` 切換、每 5 步純 JSON 序列化往返與嚴格資訊隔離／觀戰遮罩、牌張守恆、無 `-0`、每 100 局 Heap 穩定）。
+- **修復 Bug（7 大類最小局部 Diff，涵蓋 `rummy500-core.js` / `rummy500-ai.js` / `app.js`）**：
+  1. `rummy500-core.js`：於 `phase === 'over'` 前補上 `appliedReqIds`（上限 128）冪等、`seq`/`controllerEpoch` 舊包丟棄與 `bumpControllerEpoch()`。
+  2. `rummy500-core.js`：新增零全域依賴 `sanitizeStateForPlayer(state, playerId)`（清空他家手牌、`stock`、`seed`、`initialHands`/`initialStock`/`initialDiscard`、`appliedReqIds`，他家 `drawStock` 以 `-1` 遮罩，保留 `stockCount`/`handCounts`）；`buildVisibleState` 改優先讀 `stockCount`/`handCounts`。
+  3. `rummy500-core.js`：`drawStock` 的 `forcedCard` 缺牌改回傳 `forced_card_not_in_stock`；`layoff`/`discard` 補 `Number.isInteger(card)`；`importRecord` 補 `!Number.isInteger(id)` 防 `NaN` 穿透並正規化負數 `dealer`。
+  4. `rummy500-ai.js`（千局壓測第 726 局 `SEED 767` 實抓）：`mustDiscardLast: true` 且持有 `mustUseCard` 時，AI 僅以最小 3 張預檢 `hand.length - 3 >= minRem`，未複檢實際選出 4 張順子 `hitM.cards.length`，導致 0 餘牌違法動作死鎖；已補齊 `hitM.cards.length` 與 `mm.cards.length` 檢查。
+  5. `app.js`：P2P 客端 `applyAndAdvance` 禁止對清空牌庫快照本地執行規則引擎，改僅附帶 `reqId` 轉發房主；`applyRemoteStateSync` 改存 `stock: []` + `stockCount` 並核對 `(roundNumber, seq)` 單調性；`renderDrawArena` 改優先讀 `stockCount`。
+  6. `app.js`：`broadcastP2PState` 移除 `|| 1` 預設回退並改以 `Number.isInteger(seat)` 防未入座外洩 1 號位手牌；房主收包嚴格驗證座位權限且僅客端接收 `state_sync`。
+  7. `app.js`：新增集中式 `cleanup()` 與 `resetRemoteSeatsToAi()` 清除 `p2pReconnectTimers`／`aiTimer` 與重置觀戰及座位狀態；Undo/Redo 還原必遞增 `seq`/`controllerEpoch` 且將 P2P 分支置於本地之前；`maybeScheduleAI` 綁定 `(epoch, seq, roundNumber)`；`startP2PRound` 局中重開遞增 `roundNumber`；`openIODialog` 僅於 `phase === 'over'` 附加 `cryptoProof`；全域 `keydown` 先判 `document.querySelector('dialog[open]')`。
+- **驗收結果（全部 0 error）**：
+  - `node tools/state-test.mjs`：`PASS: [rummy-500] 1000 games, 0 errors`
+  - `node tools/offline.mjs`：已重建 `offline.html`
+  - `node --test tools/verify.mjs`：16/16 PASS
+  - `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs C:\projects\webApp\rummy-500`：`0 error(s), 0 warn(s)`
+  - 回歸測試：`test-differential.mjs`（8000 checks PASS）、`test-properties.mjs`（100 games PASS）、`test-mutation.mjs`（12/12 KILLED）、`test-crypto-p2p.mjs`（PASS）、`test-e2e-edge.mjs`（`p2p-dual-tab=H99B`, `offline-file=OK`, `errors=0`）。
+- `[KNOWN_BUGS_CANDIDATE] [變體規則與 AI 預檢寬度錯位] 啟用「最後必棄牌」類變體（mustDiscardLast）時，AI 僅以最小組合張數（如 3）預檢 hand.length - 3 >= 1，卻未對實際選出的更長組合（如 4 張順子）複檢 hand.length - meld.length >= minRem，導致 AI 送出違法 0 餘牌動作而死鎖 -> AI 候選組合入列前必依實際移除張數檢查餘牌下限，並以千局壓測覆蓋該變體旗標。`

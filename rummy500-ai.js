@@ -551,7 +551,7 @@
       if (hand.length - 3 >= minRem) {
         const sol = Core.solveBestMelds(hand, rules, { mustInclude: target, maxNodes: 260 });
         const hitM = sol.melds.find(m => m.cards.includes(target));
-        if (hitM) {
+        if (hitM && hand.length - hitM.cards.length >= minRem) {
           candOptions.push({
             score: hitM.info.totalPoints + sol.totalPoints * 0.4 + 2,
             action: { type: 'meld', seat: vis.seat, cards: hitM.cards.slice() }
@@ -559,6 +559,7 @@
         }
         const mins = Core.findMinimalMeldsWithCard(hand, target, rules);
         for (const mm of mins) {
+          if (hand.length - mm.cards.length < minRem) continue;
           candOptions.push({
             score: mm.info.totalPoints,
             action: { type: 'meld', seat: vis.seat, cards: mm.cards.slice() }
