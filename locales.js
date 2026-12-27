@@ -28,6 +28,15 @@
   };
 
   const en = {
+    p2pLobbyTitle: "Online Lobby",
+    shellTheme: "Background & panel eye-care tint",
+    shellWarm: "Warm Cream",
+    shellParchment: "Soft Parchment",
+    shellMoss: "Forest Mist",
+    shellStone: "Stone Gray",
+    shellPineDark: "Pine Ink",
+    shellWalnut: "Walnut Dark",
+    shellCustom: "Custom color",
     appTitle: 'Rummy 500 Classic',
     modeSolo: 'Solo vs AI',
     modeLocal: 'Pass & Play',
@@ -256,6 +265,15 @@
   };
 
   const zhTW = {
+    p2pLobbyTitle: "連線大廳",
+    shellTheme: "背景與功能區護眼配色",
+    shellWarm: "暖米白",
+    shellParchment: "柔暖羊皮紙",
+    shellMoss: "森霧淺綠",
+    shellStone: "霧石淺灰",
+    shellPineDark: "松林深墨",
+    shellWalnut: "胡桃暗木",
+    shellCustom: "自訂色票",
     appTitle: '拉米 500',
     modeSolo: '單人對電腦',
     modeLocal: '同機傳玩',
@@ -484,6 +502,15 @@
   };
 
   const zhCN = {
+    p2pLobbyTitle: "联机大厅",
+    shellTheme: "背景与功能区护眼配色",
+    shellWarm: "暖米白",
+    shellParchment: "柔暖羊皮纸",
+    shellMoss: "森雾浅绿",
+    shellStone: "雾石浅灰",
+    shellPineDark: "松林深墨",
+    shellWalnut: "胡桃暗木",
+    shellCustom: "自定义色板",
     appTitle: '拉米 500',
     modeSolo: '单人对电脑',
     modeLocal: '同机传玩',
@@ -727,6 +754,7 @@
     'zh-TW': zhTW,
     'zh-CN': zhCN,
     ja: makePack({
+      p2pLobbyTitle: "オンラインロビー", shellTheme: "背景・パネルの目に優しい配色", shellWarm: "ウォームクリーム", shellParchment: "ソフトパーチメント", shellMoss: "フォレストミスト", shellStone: "ストーングレー", shellPineDark: "パインインク", shellWalnut: "ウォールナット暗木", shellCustom: "カスタム色",
       appTitle: 'ラミー 500', autoDetect: '自動検出', share: '共有', help: 'ヘルプ',
       seatYouTag: '{seat}（あなた）', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: '山札', discardPileLabel: '捨て札ファン', tableMeldsLabel: '場のメルド',
@@ -740,6 +768,7 @@
       fixedVersion: 'このオフライン HTML は固定バージョンで、オンラインでも自動更新されません。'
     }),
     ko: makePack({
+      p2pLobbyTitle: "온라인 로비", shellTheme: "배경 및 패널 눈 보호 색상", shellWarm: "웜 크림", shellParchment: "소프트 양피지", shellMoss: "포레스트 미스트", shellStone: "스톤 그레이", shellPineDark: "파인 잉크", shellWalnut: "월넛 다크", shellCustom: "사용자 지정 색상",
       appTitle: '러미 500', autoDetect: '자동 감지', share: '공유', help: '도움말',
       seatYouTag: '{seat} (나)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: '덱', discardPileLabel: '버린 패 부채', tableMeldsLabel: '바닥 멜드',
@@ -753,6 +782,7 @@
       fixedVersion: '이 오프라인 HTML은 고정 버전이며 온라인에서도 자동 업데이트되지 않습니다.'
     }),
     es: makePack({
+      p2pLobbyTitle: "Sala en línea", shellTheme: "Tono suave para fondo y paneles", shellWarm: "Crema cálido", shellParchment: "Pergamino suave", shellMoss: "Niebla bosque", shellStone: "Gris piedra", shellPineDark: "Tinta pino", shellWalnut: "Nogal oscuro", shellCustom: "Color personalizado",
       appTitle: 'Rummy 500 Clásico', autoDetect: 'Automático', share: 'Compartir', help: 'Ayuda',
       seatYouTag: '{seat} (Tú)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Mazo', discardPileLabel: 'Abanico de descartes', tableMeldsLabel: 'Juegos en mesa',
@@ -766,6 +796,7 @@
       fixedVersion: 'Este archivo HTML sin conexión es fijo y no se actualiza automáticamente.'
     }),
     pt: makePack({
+      p2pLobbyTitle: "Lobby Online", shellTheme: "Tom confortável de fundo e painéis", shellWarm: "Creme quente", shellParchment: "Pergaminho suave", shellMoss: "Névoa floresta", shellStone: "Cinza pedra", shellPineDark: "Tinta pinho", shellWalnut: "Nogueira escura", shellCustom: "Cor personalizada",
       appTitle: 'Rummy 500 Clássico', autoDetect: 'Automático', share: 'Compartilhar', help: 'Ajuda',
       seatYouTag: '{seat} (Você)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Monte', discardPileLabel: 'Leque de descarte', tableMeldsLabel: 'Jogos na mesa',
@@ -779,6 +810,7 @@
       fixedVersion: 'Este HTML offline tem versão fixa e não atualiza automaticamente.'
     }),
     fr: makePack({
+      p2pLobbyTitle: "Salon en ligne", shellTheme: "Teinte reposante (fond et panneaux)", shellWarm: "Crème chaude", shellParchment: "Parchemin doux", shellMoss: "Brume forêt", shellStone: "Gris pierre", shellPineDark: "Encre pin", shellWalnut: "Noyer sombre", shellCustom: "Couleur personnalisée",
       appTitle: 'Rami 500 Classique', autoDetect: 'Détection auto', share: 'Partager', help: 'Aide',
       seatYouTag: '{seat} (Vous)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Pioche', discardPileLabel: 'Éventail défausse', tableMeldsLabel: 'Combinaisons',
@@ -792,6 +824,7 @@
       fixedVersion: 'Ce fichier HTML hors ligne conserve sa version fixe et ne se met pas à jour.'
     }),
     de: makePack({
+      p2pLobbyTitle: "Online-Lobby", shellTheme: "Augenschonender Hintergrundton", shellWarm: "Warmes Creme", shellParchment: "Sanftes Pergament", shellMoss: "Waldnebel", shellStone: "Steingrau", shellPineDark: "Kieferntinte", shellWalnut: "Walnuss Dunkel", shellCustom: "Eigene Farbe",
       appTitle: 'Rummy 500 Klassik', autoDetect: 'Automatisch', share: 'Teilen', help: 'Hilfe',
       seatYouTag: '{seat} (Du)', aiSeatShort: '{seat} · KI Lv.{lv}',
       stockLabel: 'Stapel', discardPileLabel: 'Ablagefächer', tableMeldsLabel: 'Tischmeldungen',
@@ -805,6 +838,7 @@
       fixedVersion: 'Diese Offline-HTML-Datei bleibt auf einer festen Version ohne Auto-Update.'
     }),
     it: makePack({
+      p2pLobbyTitle: "Lobby online", shellTheme: "Tinta riposante sfondo e pannelli", shellWarm: "Crema caldo", shellParchment: "Pergamena morbida", shellMoss: "Nebbia bosco", shellStone: "Grigio pietra", shellPineDark: "Inchiostro pino", shellWalnut: "Noce scuro", shellCustom: "Colore personalizzato",
       appTitle: 'Ramino 500 Classico', autoDetect: 'Automatico', share: 'Condividi', help: 'Aiuto',
       seatYouTag: '{seat} (Tu)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Mazzo', discardPileLabel: 'Ventaglio scarti', tableMeldsLabel: 'Giochi sul tavolo',
@@ -818,6 +852,7 @@
       fixedVersion: 'Questo HTML offline resta fisso e non si aggiorna automaticamente.'
     }),
     ru: makePack({
+      p2pLobbyTitle: "Онлайн-лобби", shellTheme: "Комфортный оттенок фона и панелей", shellWarm: "Тёплый крем", shellParchment: "Мягкий пергамент", shellMoss: "Лесной туман", shellStone: "Каменный серый", shellPineDark: "Хвойная тьма", shellWalnut: "Тёмный орех", shellCustom: "Свой цвет",
       appTitle: 'Рамми 500', autoDetect: 'Автовыбор', share: 'Поделиться', help: 'Справка',
       seatYouTag: '{seat} (Вы)', aiSeatShort: '{seat} · ИИ Lv.{lv}',
       stockLabel: 'Колода', discardPileLabel: 'Веер сброса', tableMeldsLabel: 'Комбинации на столе',
@@ -831,6 +866,7 @@
       fixedVersion: 'Этот офлайн-файл HTML зафиксирован и не обновляется автоматически.'
     }),
     tr: makePack({
+      p2pLobbyTitle: "Çevrimiçi Lobi", shellTheme: "Göz yormayan arka plan ve panel tonu", shellWarm: "Sıcak Krem", shellParchment: "Yumuşak Parşömen", shellMoss: "Orman Sisi", shellStone: "Taş Grisi", shellPineDark: "Çam Mürekkebi", shellWalnut: "Koyu Ceviz", shellCustom: "Özel renk",
       appTitle: 'Klasik Rummy 500', autoDetect: 'Otomatik', share: 'Paylaş', help: 'Yardım',
       seatYouTag: '{seat} (Sen)', aiSeatShort: '{seat} · YZ Lv.{lv}',
       stockLabel: 'Deste', discardPileLabel: 'Iskarta Yelpazesi', tableMeldsLabel: 'Masadaki Eller',
@@ -844,6 +880,7 @@
       fixedVersion: 'Bu çevrimdışı HTML sabit sürümdür ve otomatik güncellenmez.'
     }),
     ar: makePack({
+      p2pLobbyTitle: "غرفة اللعب عبر الإنترنت", shellTheme: "لون مريح للعين للخلفية واللوحات", shellWarm: "كريمي دافئ", shellParchment: "رقّ ناعم", shellMoss: "ضباب الغابة", shellStone: "رمادي حجري", shellPineDark: "حبر الصنوبر", shellWalnut: "جوز داكن", shellCustom: "لون مخصص",
       appTitle: 'رامي 500', autoDetect: 'تلقائي', share: 'مشاركة', help: 'مساعدة',
       seatYouTag: '{seat} (أنت)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'المجموعة', discardPileLabel: 'مروحة المهملات', tableMeldsLabel: 'التشكيلات على الطاولة',
@@ -857,6 +894,7 @@
       fixedVersion: 'يبقى ملف HTML هذا على إصداره الثابت ولن يتحدث تلقائياً.'
     }),
     hi: makePack({
+      p2pLobbyTitle: "ऑनलाइन लॉबी", shellTheme: "आँखों के लिए आरामदेह पृष्ठभूमि रंग", shellWarm: "वॉर्म क्रीम", shellParchment: "सॉफ़्ट पार्चमेंट", shellMoss: "फ़ॉरेस्ट मिस्ट", shellStone: "स्टोन ग्रे", shellPineDark: "पाइन इंक", shellWalnut: "डार्क वॉलनट", shellCustom: "कस्टम रंग",
       appTitle: 'रमी 500', autoDetect: 'स्वचालित', share: 'साझा करें', help: 'सहायता',
       seatYouTag: '{seat} (आप)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'स्टॉक', discardPileLabel: 'डिस्कार्ड फैन', tableMeldsLabel: 'टेबल मेल्ड',
@@ -870,6 +908,7 @@
       fixedVersion: 'यह ऑफ़लाइन HTML स्थिर संस्करण पर रहती है और अपने-आप अपडेट नहीं होती।'
     }),
     bn: makePack({
+      p2pLobbyTitle: "অনলাইন লবি", shellTheme: "চোখ-আরামদায়ক পটভূমি ও প্যানেল রং", shellWarm: "ওয়ার্ম ক্রিম", shellParchment: "সফট পার্চমেন্ট", shellMoss: "ফরেস্ট মিস্ট", shellStone: "স্টোন গ্রে", shellPineDark: "পাইন ইঙ্ক", shellWalnut: "ডার্ক ওয়ালনাট", shellCustom: "কাস্টম রং",
       appTitle: 'রামি 500', autoDetect: 'স্বয়ংক্রিয়', share: 'শেয়ার', help: 'সাহায্য',
       seatYouTag: '{seat} (আপনি)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'স্টক', discardPileLabel: 'ডিসকার্ড ফ্যান', tableMeldsLabel: 'টেবিল মেল্ড',
@@ -883,6 +922,7 @@
       fixedVersion: 'এই অফলাইন HTML স্থির সংস্করণে থাকে এবং স্বয়ংক্রিয়ভাবে আপডেট হয় না।'
     }),
     id: makePack({
+      p2pLobbyTitle: "Lobi Online", shellTheme: "Warna latar & panel ramah mata", shellWarm: "Krem Hangat", shellParchment: "Perkamen Lembut", shellMoss: "Kabut Hutan", shellStone: "Abu Batu", shellPineDark: "Tinta Pinus", shellWalnut: "Kenari Gelap", shellCustom: "Warna kustom",
       appTitle: 'Rummy 500 Klasik', autoDetect: 'Otomatis', share: 'Bagikan', help: 'Bantuan',
       seatYouTag: '{seat} (Anda)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'Tumpukan', discardPileLabel: 'Kipas Buangan', tableMeldsLabel: 'Susunan Meja',
@@ -896,6 +936,7 @@
       fixedVersion: 'HTML offline ini tetap pada versi tetap dan tidak diperbarui otomatis.'
     }),
     vi: makePack({
+      p2pLobbyTitle: "Sảnh trực tuyến", shellTheme: "Tông màu dịu mắt nền & bảng điều khiển", shellWarm: "Kem ấm", shellParchment: "Giấy da dịu", shellMoss: "Sương rừng", shellStone: "Xám đá", shellPineDark: "Mực thông", shellWalnut: "Óc chó tối", shellCustom: "Màu tùy chỉnh",
       appTitle: 'Rummy 500 Cổ Điển', autoDetect: 'Tự động', share: 'Chia sẻ', help: 'Trợ giúp',
       seatYouTag: '{seat} (Bạn)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'Bộ bài', discardPileLabel: 'Quạt bài bỏ', tableMeldsLabel: 'Bộ trên bàn',
@@ -909,6 +950,7 @@
       fixedVersion: 'Tệp HTML ngoại tuyến này giữ phiên bản cố định và không tự cập nhật.'
     }),
     th: makePack({
+      p2pLobbyTitle: "ล็อบบี้ออนไลน์", shellTheme: "โทนสีพื้นหลังและแผงถนอมสายตา", shellWarm: "ครีมอุ่น", shellParchment: "กระดาษไขนุ่ม", shellMoss: "หมอกป่า", shellStone: "เทาหิน", shellPineDark: "หมึกสน", shellWalnut: "วอลนัตเข้ม", shellCustom: "สีกำหนดเอง",
       appTitle: 'รัมมี่ 500', autoDetect: 'อัตโนมัติ', share: 'แชร์', help: 'ช่วยเหลือ',
       seatYouTag: '{seat} (คุณ)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'กองจั่ว', discardPileLabel: 'พัดกองทิ้ง', tableMeldsLabel: 'ชุดบนโต๊ะ',

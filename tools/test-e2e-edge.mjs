@@ -103,6 +103,7 @@ async function openTab(targetUrl) {
   await c.ready;
   await c.send('Runtime.enable');
   await c.send('Page.enable');
+  try { await c.send('Browser.setDownloadBehavior', { behavior: 'deny' }); } catch { /* ignore */ }
   return { client: c, id: info.id };
 }
 
@@ -133,13 +134,28 @@ try {
     const tb = document.querySelector('.topbar').getBoundingClientRect();
     const ps = document.querySelector('.pane-side').getBoundingClientRect();
     const ha = document.getElementById('handActions').getBoundingClientRect();
-    const langSel = document.getElementById('language').getBoundingClientRect();
     const topOverflow = document.querySelector('.topbar').scrollWidth > document.querySelector('.topbar').clientWidth + 1;
+    const langInHeader = Boolean(document.querySelector('header #language'));
+    const langInHelp = Boolean(document.querySelector('#helpDialog #language'));
+    document.getElementById('helpDialog').showModal();
+    const langSel = document.getElementById('language').getBoundingClientRect();
+    const swatchesCount = document.querySelectorAll('#helpShellSwatches .shell-swatch').length;
+    document.querySelector('#helpShellSwatches [data-swatch="pineDark"]').click();
+    const darkTone = document.documentElement.dataset.themeTone;
+    document.querySelector('#helpShellSwatches [data-swatch="warm"]').click();
+    document.getElementById('helpDialog').close();
+    const resizer = document.getElementById('paneResizer');
+    const rzOk = Boolean(resizer) && resizer.getAttribute('role') === 'separator';
     return {
       lang: document.documentElement.lang,
       version: document.getElementById('version')?.textContent,
       overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
       topOverflow,
+      langInHeader,
+      langInHelp,
+      swatchesCount,
+      darkTone,
+      rzOk,
       hasSide: getComputedStyle(document.querySelector('.pane-side')).display !== 'none',
       mobileTabsHidden: getComputedStyle(document.querySelector('.mobile-tabs')).display === 'none',
       tableTop: Math.round(pt.top),
@@ -165,6 +181,11 @@ try {
   assert.match(dInfo.version, /^v\d{3,} by TaiOne$/);
   assert.equal(dInfo.overflow, false, 'Desktop horizontal overflow!');
   assert.equal(dInfo.topOverflow, false, 'Desktop topbar overflow inside sidebar!');
+  assert.equal(dInfo.langInHeader, false, 'R100: language select must not stay in header!');
+  assert.equal(dInfo.langInHelp, true, 'R100: language select must live inside #helpDialog!');
+  assert.equal(dInfo.swatchesCount, 6, 'R163: 6 calibrated swatches required!');
+  assert.equal(dInfo.darkTone, 'dark', 'R163: pineDark must set data-theme-tone=dark!');
+  assert.equal(dInfo.rzOk, true, 'Desktop sidebar resizer must exist with role=separator!');
   assert.equal(dInfo.hasSide, true, 'Desktop dual-pane side column missing!');
   assert.equal(dInfo.mobileTabsHidden, true, 'Mobile tabs must hide on desktop!');
   assert.ok(dInfo.tableTop <= 16, `Desktop left table must align to top (got ${dInfo.tableTop}px)`);

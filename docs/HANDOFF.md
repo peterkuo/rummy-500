@@ -108,3 +108,9 @@ node tools/test-e2e-edge.mjs
   3. **疊牌零遮擋與座標 Hit-Test**：為 `.fan-empty`、`.melds-empty`、`.pcard-svg`、`.fan-cut-badge`、`.owner-pip`、`.card-tag-top`、`.stock-card-wrap`/`.stock-back`/`.stock-count` 補上 `pointer-events: none`，確保 `.fan-card-btn` 與 `.hand-card-btn` 精準吃點擊；將 `.fan-cut-badge`（`×4`、`×3`）移至左下露邊區避免被右側牌遮蔽；`test-e2e-edge.mjs` 新增 `document.elementFromPoint(x, y)` 驗證疊牌底層露邊與頂層牌命中。
   4. **消滅偽按鈕＋結算彈窗 × 關閉鍵**：`#evalStatusTag` 由 `<span>` 改為真正可點擊切換的 `<button>`（同步 `aria-pressed`、`#evalToggleBtn` 與文字）；`#roundResult .result-card` 新增右上角（支援 RTL `inset-inline-end`）`#resultCloseBtn`（`×`）關閉鍵，方便關閉結算彈窗檢視殘餘牌面。
 - **驗收結果（全過 0 error）**：`node tools/offline.mjs`、`node --test tools/verify.mjs`（16/16 PASS）、`stability-lint`（0 error / 0 warn）、`node tools/test-e2e-edge.mjs`（含桌機頂對齊滿高、右欄 `.topbar` 零溢出、疊牌 hit-test、座位標示、評估膠囊切換、結算 `×` 關閉鍵、雙分頁 P2P、`offline.html` 與 0 console error）。
+
+## Wave 2 規範對齊紀錄（2026-12-27，`v004`）
+- **`R163` 綠絨桌校準護眼主題**：於「？」外觀偏好新增 6 組校準色票（暖米白／柔暖羊皮紙／森霧淺綠／霧石淺灰／松林深墨／胡桃暗木）＋自訂 `<input type="color">`（自動依亮度保底 ≥ 7:1），深色模式下右側記牌器／戰績／彈窗全面 token 化，牌桌白卡面維持高對比。
+- **P2P 連線大廳與桌機側欄自適應**：`#p2pLobbyBox` 補「連線大廳」標題維持於 `☰ 模式` 內；桌機 `>= 960px` 新增可拖拉分隔線 `#paneResizer`（`300px`～`50%` 上限 `640px`、雙擊還原、鍵盤微調、記憶 `prefs.sideWidth`）＋右欄 `container-type: inline-size` 元件同步放大。
+- **共通規範修復**：`@media screen { [hidden] { display: none !important; } }`（R105）、`#language` 移入 `#helpDialog`（R100）、`#helpDialog` 移至首個 `<dialog>`（R111/R168）、`t()` 去除原始 key fallback（R095）、`#appToast` 預設隱藏（R154）、`.room-input` `flex-shrink: 0`（R115），升版 `v004` 並重建 `offline.html`。
+- **驗收全過**：`verify.mjs`（16/16）、`stability-lint`（0 error / 0 warn）、`stability-smoke`（8/8）、`state-test`（1000 games）、`differential`、`properties`、`crypto-p2p`、`mutation`（12/12）、`test-e2e-edge`（0 error）。

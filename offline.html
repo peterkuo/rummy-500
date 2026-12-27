@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-felt="pine">
+<html lang="en" dir="ltr" data-felt="pine" data-shell="warm" data-theme-tone="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,18 +14,40 @@
   <style>
 /* Rummy 500 Classic — Minimalist Muji Design System & Dual-Pane Responsive Table */
 :root {
+  color-scheme: light;
   --bg: #f4f1e8;
   --surface: #fbf9f4;
   --surface-alt: #ece7db;
   --ink: #2c2a26;
-  --ink-soft: #5f5a50;
-  --line: #d4cdbd;
+  --ink-soft: #5c554b;
+  --line: #d6cfc0;
   --accent: #38574a;
   --accent-strong: #294237;
+  --accent-ink: #fbf9f4;
   --accent-soft: #e2ebe6;
   --warn: #a65c14;
   --warn-soft: #fcf1df;
-  --danger: #a83227;
+  --danger: #b83227;
+  --suit-red: #b83227;
+  --suit-black: var(--ink);
+  --suit-diamond: #1e62a8;
+  --suit-club: #1f7a4c;
+  --mine-bg: #cfe6d8;
+  --mine-line: #38574a;
+  --mine-ink: #1d3c2e;
+  --melded-bg: #d6e4f2;
+  --melded-line: #2d5a88;
+  --melded-ink: #1e4268;
+  --played-bg: #e6dfd0;
+  --played-ink: #5f5a50;
+  --opp-pick-bg: #fde6b4;
+  --opp-pick-line: #b96d1a;
+  --opp-pick-ink: #6c3906;
+  --crypto-ok-bg: #e6f4ea;
+  --crypto-ok-ink: #1e6036;
+  --toast-bg: rgba(44, 42, 38, 0.94);
+  --toast-ink: #fbf9f4;
+  --side-w: 344px;
   --felt: #2e4d3f;
   --felt-edge: #21382e;
   --felt-ink: #f5f2ea;
@@ -33,6 +55,97 @@
   --radius: 12px;
   --tap-min: 44px;
   --top-gap: 8px;
+}
+
+/* R163 Poker green-felt calibrated eye-care shell themes */
+html[data-shell="parchment"] {
+  --bg: #ded8ca;
+  --surface: #e7e1d4;
+  --surface-alt: #cfc7b6;
+  --line: #b0a591;
+  --ink: #1a1814;
+  --ink-soft: #464036;
+  --accent: #284a3b;
+  --accent-strong: #1e382c;
+  --accent-ink: #f7f4ec;
+  --accent-soft: #d1ddd6;
+  --danger: #a8261c;
+  --suit-red: #a8261c;
+}
+html[data-shell="moss"] {
+  --bg: #d1ddd5;
+  --surface: #dce6df;
+  --surface-alt: #bfcfc4;
+  --line: #96ad9e;
+  --ink: #141f18;
+  --ink-soft: #364a3e;
+  --accent: #214836;
+  --accent-strong: #183628;
+  --accent-ink: #f4faf6;
+  --accent-soft: #c2d6c9;
+  --danger: #a8261c;
+  --suit-red: #a8261c;
+}
+html[data-shell="stone"] {
+  --bg: #d7dcd9;
+  --surface: #e2e6e4;
+  --surface-alt: #c5ccc8;
+  --line: #9ca6a0;
+  --ink: #161c19;
+  --ink-soft: #3f4944;
+  --accent: #254a3c;
+  --accent-strong: #1b382d;
+  --accent-ink: #f5f9f7;
+  --accent-soft: #cdd8d3;
+  --danger: #a8261c;
+  --suit-red: #a8261c;
+}
+html[data-theme-tone="dark"] {
+  color-scheme: dark;
+  --suit-red: #ff8c82;
+  --suit-black: var(--ink);
+  --suit-diamond: #79b8ff;
+  --suit-club: #74d69c;
+  --accent-ink: #102019;
+  --accent-soft: #244538;
+  --warn-soft: #3f3018;
+  --mine-bg: #264839;
+  --mine-line: #64ad87;
+  --mine-ink: #d7f2e3;
+  --melded-bg: #1e354d;
+  --melded-line: #679fd1;
+  --melded-ink: #d5e9fc;
+  --played-bg: #2b3430;
+  --played-ink: #b3c5bc;
+  --opp-pick-bg: #4b3818;
+  --opp-pick-line: #dba24a;
+  --opp-pick-ink: #ffe3b0;
+  --crypto-ok-bg: #214033;
+  --crypto-ok-ink: #b9efd0;
+  --toast-bg: #edf4f0;
+  --toast-ink: #17211d;
+}
+html[data-shell="pineDark"] {
+  --bg: #17211d;
+  --surface: #202d28;
+  --surface-alt: #2b3c35;
+  --line: #425950;
+  --ink: #edf4f0;
+  --ink-soft: #b3c5bc;
+  --accent: #83d4ad;
+  --accent-strong: #9be0bf;
+  --danger: #ff8a80;
+}
+html[data-shell="walnut"] {
+  --bg: #1e1b18;
+  --surface: #282420;
+  --surface-alt: #37322c;
+  --line: #524b42;
+  --ink: #f3ede3;
+  --ink-soft: #c3b9a9;
+  --accent: #85d1a9;
+  --accent-strong: #9de0bd;
+  --danger: #ff8a80;
 }
 
 html[data-felt="linen"] {
@@ -57,6 +170,7 @@ html[data-felt="dark"] {
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+@media screen { [hidden] { display: none !important; } }
 
 html, body {
   margin: 0;
@@ -190,13 +304,15 @@ button, select, input, textarea {
   max-width: 100%;
 }
 
-/* Desktop >= 960px: Left 100% full-height felt table, topbar tucked cleanly at top of right sidebar */
+.pane-resizer { display: none; }
+
+/* Desktop >= 960px: Left 100% full-height felt table, resizable sidebar with container-responsive scaling */
 @media (min-width: 960px) {
   .app-shell {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(308px, 344px);
+    grid-template-columns: minmax(0, 1fr) 8px var(--side-w, 344px);
     grid-template-rows: auto minmax(0, 1fr);
-    column-gap: 10px;
+    column-gap: 2px;
     height: 100dvh;
     max-height: 100dvh;
     overflow: hidden;
@@ -209,8 +325,35 @@ button, select, input, textarea {
     min-height: 0;
     height: 100%;
   }
-  .topbar {
+  .pane-resizer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     grid-column: 2;
+    grid-row: 1 / 3;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+    border-radius: 6px;
+  }
+  .pane-resizer::before {
+    content: "";
+    width: 2px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--line);
+    opacity: 0.65;
+    transition: background 0.15s, opacity 0.15s, height 0.15s;
+  }
+  .pane-resizer:hover::before,
+  .pane-resizer:focus-visible::before,
+  .pane-resizer.dragging::before {
+    background: var(--accent);
+    opacity: 1;
+    height: 76px;
+  }
+  .topbar {
+    grid-column: 3;
     grid-row: 1;
     flex-direction: column;
     align-items: stretch;
@@ -227,14 +370,14 @@ button, select, input, textarea {
   .app-title { font-size: 1.06rem; }
   .top-controls {
     width: 100%;
-    justify-content: flex-start;
+    justify-content: flex-end;
     flex-wrap: nowrap;
     gap: 5px;
   }
   .level-select {
-    flex: 0 0 auto;
+    flex: 1 1 auto;
     min-width: 68px;
-    padding: 4px 6px;
+    padding: 4px 8px;
   }
   .lang-select {
     flex: 1 1 auto;
@@ -242,11 +385,30 @@ button, select, input, textarea {
     max-width: 100%;
   }
   .pane-side {
-    grid-column: 2;
+    grid-column: 3;
     grid-row: 2;
     padding-top: 8px;
     min-height: 0;
     overflow: hidden;
+    container-type: inline-size;
+    container-name: sidepane;
+  }
+  @container sidepane (min-width: 390px) {
+    .mx-cell { font-size: 0.74rem; padding: 6px 0; }
+    .mx-suit { font-size: 0.94rem; }
+    .score-cell { font-size: 0.82rem; padding: 6px 10px; }
+    .score-cell strong { font-size: 1rem; }
+    .move-log, .player-played-list, .eval-body { font-size: 0.84rem; }
+    .tool-btn { font-size: 0.86rem; min-height: 46px; }
+  }
+  @container sidepane (min-width: 470px) {
+    .mx-cell { font-size: 0.82rem; padding: 8px 0; }
+    .mx-suit { font-size: 1.04rem; }
+    .score-cell { font-size: 0.9rem; padding: 8px 12px; }
+    .score-cell strong { font-size: 1.12rem; }
+    .move-log, .player-played-list, .eval-body { font-size: 0.92rem; }
+    .tool-btn { font-size: 0.92rem; min-height: 48px; }
+    .card-head h2 { font-size: 0.98rem; }
   }
   .side-toolbar {
     display: flex;
@@ -886,17 +1048,18 @@ html[data-felt="linen"] .player-hand {
 .act-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .act-btn.primary {
   background: var(--accent);
-  color: #fff;
-  border-color: var(--accent-strong);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 .act-btn.primary:hover:not(:disabled) { background: var(--accent-strong); }
 .act-btn.warn-btn {
-  background: #fcf1df;
-  color: #8c4a0d;
+  background: var(--warn-soft);
+  color: var(--warn);
   border-color: #d89b3c;
 }
 .act-btn.subtle {
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--surface-alt);
+  color: var(--ink);
 }
 .act-btn.large {
   min-height: 50px;
@@ -953,8 +1116,8 @@ html[data-felt="linen"] .player-hand {
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 8px;
-  background: #e6f4ea;
-  color: #1e6036;
+  background: var(--crypto-ok-bg);
+  color: var(--crypto-ok-ink);
   margin-bottom: 10px;
 }
 
@@ -984,7 +1147,7 @@ html[data-felt="linen"] .player-hand {
   padding-bottom: 2px;
 }
 .res-row.winner {
-  background: #e2ebe6;
+  background: var(--accent-soft);
   font-weight: 700;
 }
 
@@ -1040,8 +1203,8 @@ html[data-felt="linen"] .player-hand {
 .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .tool-btn.eval-btn[aria-pressed="true"] {
   background: var(--accent);
-  color: #fff;
-  border-color: var(--accent-strong);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 
 .side-card {
@@ -1182,11 +1345,11 @@ html[data-felt="linen"] .player-hand {
   display: inline-block;
   border: 1px solid rgba(0, 0, 0, 0.16);
 }
-.lg-dot.unseen { background: #ffffff; }
-.lg-dot.mine { background: #cfe6d8; border-color: #38574a; }
-.lg-dot.melded { background: #d6e4f2; border-color: #2d5a88; }
-.lg-dot.played { background: #e6dfd0; }
-.lg-dot.opp-picked { background: #fde6b4; border-color: #b96d1a; }
+.lg-dot.unseen { background: var(--surface); border-color: var(--ink); }
+.lg-dot.mine { background: var(--mine-bg); border-color: var(--mine-line); }
+.lg-dot.melded { background: var(--melded-bg); border-color: var(--melded-line); }
+.lg-dot.played { background: var(--played-bg); }
+.lg-dot.opp-picked { background: var(--opp-pick-bg); border-color: var(--opp-pick-line); }
 
 .deck-matrix {
   display: flex;
@@ -1204,10 +1367,11 @@ html[data-felt="linen"] .player-hand {
   font-size: 0.82rem;
   font-weight: 800;
   text-align: center;
+  color: var(--suit-black);
 }
-.mx-suit.red { color: #b83227; }
-.mx-suit.club { color: #1f7a4c; }
-.mx-suit.diam { color: #1e62a8; }
+.mx-suit.red { color: var(--suit-red); }
+.mx-suit.club { color: var(--suit-club); }
+.mx-suit.diam { color: var(--suit-diamond); }
 
 .mx-cell {
   position: relative;
@@ -1216,14 +1380,14 @@ html[data-felt="linen"] .player-hand {
   text-align: center;
   padding: 4px 0;
   border-radius: 4px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: #fff;
+  border: 1px solid var(--line);
+  background: var(--surface);
   color: var(--ink);
 }
-.mx-cell.mine { background: #cfe6d8; border-color: #38574a; color: #1d3c2e; }
-.mx-cell.melded { background: #d6e4f2; border-color: #2d5a88; color: #1e4268; }
-.mx-cell.discard { background: #e6dfd0; color: #5f5a50; }
-.mx-cell.opp-picked { background: #fde6b4; border-color: #b96d1a; color: #6c3906; }
+.mx-cell.mine { background: var(--mine-bg); border-color: var(--mine-line); color: var(--mine-ink); }
+.mx-cell.melded { background: var(--melded-bg); border-color: var(--melded-line); color: var(--melded-ink); }
+.mx-cell.discard { background: var(--played-bg); color: var(--played-ink); }
+.mx-cell.opp-picked { background: var(--opp-pick-bg); border-color: var(--opp-pick-line); color: var(--opp-pick-ink); }
 
 .mx-joker-row {
   display: flex;
@@ -1335,7 +1499,7 @@ html[data-felt="linen"] .player-hand {
   border: 1px solid rgba(56, 87, 74, 0.35);
   font-weight: 700;
 }
-.eval-warn { color: #a83227; font-weight: 700; }
+.eval-warn { color: var(--danger); font-weight: 700; }
 
 /* Mobile Bottom Tabs (hidden on desktop) */
 .mobile-tabs { display: none; }
@@ -1395,8 +1559,8 @@ html[data-felt="linen"] .player-hand {
 }
 .seg-btn.active {
   background: var(--accent);
-  color: #fff;
-  border-color: var(--accent-strong);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 
 .field-row {
@@ -1448,18 +1612,25 @@ html[data-felt="linen"] .player-hand {
   flex-direction: column;
   gap: 8px;
 }
+.p2p-lobby-title {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--accent);
+}
 .p2p-row {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
 }
-.room-input { width: 88px; text-transform: uppercase; letter-spacing: 0.14em; text-align: center; }
+.room-input { width: 88px; flex-shrink: 0; max-width: 100%; text-transform: uppercase; letter-spacing: 0.14em; text-align: center; }
 .text-input, .io-textarea {
   padding: 8px 10px;
   border-radius: 8px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--surface);
+  color: var(--ink);
   font-size: 0.84rem;
   width: 100%;
 }
@@ -1516,8 +1687,78 @@ html[data-felt="linen"] .player-hand {
 }
 .modal-actions.wrap { flex-wrap: wrap; justify-content: center; }
 
-/* Help Dialog */
+/* Help Dialog & R163 Shell Swatches */
 .help-body { gap: 12px; }
+.help-pref { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.help-lang-row { margin-bottom: 8px; }
+.shell-theme-group {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.shell-theme-label { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+.shell-swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.shell-swatch {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 5px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.shell-swatch::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--sw);
+  border: 2px solid var(--line);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+.shell-swatch.active::before,
+.shell-swatch[aria-checked="true"]::before {
+  border-color: var(--sw-ring, var(--accent));
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--sw-ring, var(--accent));
+}
+.shell-swatch-custom {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 5px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.shell-swatch-custom input[type="color"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.shell-custom-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: conic-gradient(#e67e73, #e6be6c, #74c493, #6ca8d9, #a68ad4, #e67e73);
+}
+.shell-swatch-custom.active .shell-custom-dot {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+}
+.shell-swatch-custom:focus-within .shell-custom-dot {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .help-sections p { margin: 0 0 8px; font-size: 0.84rem; line-height: 1.55; }
 .install-block {
   padding: 10px 12px;
@@ -1540,7 +1781,7 @@ html[data-felt="linen"] .player-hand {
   padding: 6px 12px;
   border-radius: 8px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   text-decoration: none;
   font-weight: 700;
   width: fit-content;
@@ -1597,20 +1838,21 @@ html[data-felt="linen"] .player-hand {
 .curtain-title { margin: 0; font-size: 1.4rem; }
 .curtain-desc { margin: 0; opacity: 0.9; font-size: 0.95rem; }
 
-/* Non-shifting Top-layer Toast */
+/* Non-shifting Top-layer Toast (R154 default hidden unless open) */
 .app-toast {
+  display: none;
   position: fixed;
-  bottom: 72px;
+  top: max(14px, env(safe-area-inset-top, 0px));
+  bottom: auto;
   left: 50%;
   transform: translateX(-50%);
-  top: auto;
   right: auto;
   margin: 0;
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(44, 42, 38, 0.94);
-  color: #fbf9f4;
+  background: var(--toast-bg);
+  color: var(--toast-ink);
   font-size: 0.84rem;
   font-weight: 600;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
@@ -1618,6 +1860,8 @@ html[data-felt="linen"] .player-hand {
   max-width: calc(100vw - 24px);
   text-align: center;
 }
+.app-toast:popover-open,
+.app-toast.show { display: block; }
 .app-toast::backdrop { display: none; }
 
 /* Mobile Responsive Layout (<= 959px): Full-screen Table + Bottom 4 Lightweight Tabs */
@@ -1725,7 +1969,7 @@ html[data-felt="linen"] .player-hand {
     box-shadow: inset 0 2px 0 var(--accent);
     background: var(--accent-soft);
   }
-  .app-toast { bottom: 62px; }
+  .app-toast { top: max(12px, env(safe-area-inset-top, 0px)); bottom: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1740,11 +1984,10 @@ html[data-felt="linen"] .player-hand {
       <div class="brand-row">
         <h1 id="appTitle" class="app-title" data-text="appTitle">Rummy 500 Classic</h1>
         <span id="modeBadge" class="mode-badge" data-text="modeSolo">Solo vs AI</span>
-        <span id="version" class="version-tag" dir="ltr">v003 by TaiOne</span>
+        <span id="version" class="version-tag" dir="ltr">v004 by TaiOne</span>
       </div>
       <div class="top-controls">
         <select id="levelSelect" class="ctrl-select level-select" aria-label="AI Difficulty"></select>
-        <select id="language" class="ctrl-select lang-select" aria-label="Language"></select>
         <button id="shareBtn" type="button" class="icon-btn" aria-label="Share" aria-haspopup="dialog" title="Share">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M15 5l5 5-5 5"/>
@@ -1859,6 +2102,9 @@ html[data-felt="linen"] .player-hand {
         </div>
       </section>
 
+      <!-- Desktop Draggable Sidebar Resizer (>= 960px) -->
+      <div id="paneResizer" class="pane-resizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" aria-valuemin="300" aria-valuemax="640" aria-valuenow="344" tabindex="0"></div>
+
       <!-- Right Column: Controls, Match Scoreboard, Side Tabs (Tracker / Record / Eval) -->
       <aside id="paneSide" class="pane-side" data-side-tab="tracker">
         <!-- Primary Game Toolbar (Desktop) -->
@@ -1959,6 +2205,87 @@ html[data-felt="linen"] .player-hand {
     </div>
   </div>
 
+  <!-- Help Dialog (?) — kept as first <dialog> for R111/R168 -->
+  <dialog id="helpDialog" class="modal-dialog wide" aria-labelledby="guide">
+    <div class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" type="button" class="icon-btn dialog-close" data-close="helpDialog" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-scroll help-body">
+      <section class="help-pref">
+        <h3 data-text="appearance">Appearance</h3>
+        <label class="field-row help-lang-row">
+          <span data-text="languageLabel">Language</span>
+          <select id="language" class="ctrl-select lang-select" aria-label="Language"></select>
+        </label>
+        <div class="rules-grid">
+          <label class="field-check"><span data-text="feltTheme">Table felt</span>
+            <select id="helpFeltSelect" class="ctrl-select">
+              <option value="pine" data-text="feltPine">Pine Green</option>
+              <option value="linen" data-text="feltLinen">Warm Linen</option>
+              <option value="navy" data-text="feltNavy">Deep Navy</option>
+              <option value="dark" data-text="feltDark">Low-Glare Dark</option>
+            </select>
+          </label>
+          <label class="switch-row"><input id="helpFourColor" type="checkbox"><span data-text="fourColor">4-Color suits (colorblind-friendly)</span></label>
+        </div>
+        <div class="shell-theme-group">
+          <span class="shell-theme-label" data-text="shellTheme">Background &amp; panel eye-care tint</span>
+          <div class="shell-swatches" id="helpShellSwatches" role="radiogroup" aria-label="Background & panel eye-care tint">
+            <button type="button" class="shell-swatch active" data-swatch="warm" role="radio" aria-checked="true" aria-label="Warm Cream" title="Warm Cream" style="--sw:#f4f1e8;--sw-ring:#38574a"></button>
+            <button type="button" class="shell-swatch" data-swatch="parchment" role="radio" aria-checked="false" aria-label="Soft Parchment" title="Soft Parchment" style="--sw:#ded8ca;--sw-ring:#284a3b"></button>
+            <button type="button" class="shell-swatch" data-swatch="moss" role="radio" aria-checked="false" aria-label="Forest Mist" title="Forest Mist" style="--sw:#d1ddd5;--sw-ring:#214836"></button>
+            <button type="button" class="shell-swatch" data-swatch="stone" role="radio" aria-checked="false" aria-label="Stone Gray" title="Stone Gray" style="--sw:#d7dcd9;--sw-ring:#254a3c"></button>
+            <button type="button" class="shell-swatch" data-swatch="pineDark" role="radio" aria-checked="false" aria-label="Pine Ink" title="Pine Ink" style="--sw:#17211d;--sw-ring:#83d4ad"></button>
+            <button type="button" class="shell-swatch" data-swatch="walnut" role="radio" aria-checked="false" aria-label="Walnut Dark" title="Walnut Dark" style="--sw:#1e1b18;--sw-ring:#85d1a9"></button>
+            <label class="shell-swatch-custom" for="helpShellColor" title="Custom color">
+              <input id="helpShellColor" type="color" value="#e6dfd3" aria-label="Custom background color">
+              <span class="shell-custom-dot" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <div class="help-sections">
+        <p data-text="helpPlay"></p>
+        <p data-text="helpScoring"></p>
+        <p data-text="helpUndo"></p>
+        <p data-text="helpEval"></p>
+        <p data-text="helpCrypto"></p>
+        <p data-text="helpLeisure"></p>
+      </div>
+
+    <p data-text="fixedVersion"></p>
+
+      <footer class="help-footer">
+        <p data-text="author"></p>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+        <a id="moreAppsLink" class="more-apps-link" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Explore other apps by TaiOne ↗</a>
+        <a id="feedbackLink" class="feedback-link" href="https://peterkuo.github.io/webApps/feedback/?app=rummy-500&amp;v=v004&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedbackLink">Report a bug, suggest a feature, or wish for a tool ↗</a>
+      </footer>
+    </div>
+  </dialog>
+
   <!-- Undo Request Modal (Human-to-Human consent rule) -->
   <dialog id="undoReqDialog" class="modal-dialog" aria-labelledby="undoReqTitle">
     <h2 id="undoReqTitle" data-text="undoRequestTitle">Undo request</h2>
@@ -2011,6 +2338,7 @@ html[data-felt="linen"] .player-hand {
           </select>
         </div>
         <div id="p2pLobbyBox" class="p2p-box" hidden>
+          <h4 class="p2p-lobby-title" data-text="p2pLobbyTitle">Online Lobby</h4>
           <p class="hint-note" data-text="p2pCryptoNote">Host-dealt SRA shuffle with post-round proof verification. AI seats run transparently on the host device.</p>
           <div class="p2p-row">
             <button id="createRoomBtn" type="button" class="act-btn primary" data-text="createRoom">Create Room</button>
@@ -2121,68 +2449,6 @@ html[data-felt="linen"] .player-hand {
     </div>
   </dialog>
 
-  <!-- Help Dialog (?) -->
-  <dialog id="helpDialog" class="modal-dialog wide" aria-labelledby="guide">
-    <div class="dialog-head">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" type="button" class="icon-btn dialog-close" data-close="helpDialog" aria-label="Close">×</button>
-    </div>
-    <div class="dialog-scroll help-body">
-      <section class="help-pref">
-        <h3 data-text="appearance">Appearance</h3>
-        <div class="rules-grid">
-          <label class="field-check"><span data-text="feltTheme">Table felt</span>
-            <select id="helpFeltSelect" class="ctrl-select">
-              <option value="pine" data-text="feltPine">Pine Green</option>
-              <option value="linen" data-text="feltLinen">Warm Linen</option>
-              <option value="navy" data-text="feltNavy">Deep Navy</option>
-              <option value="dark" data-text="feltDark">Low-Glare Dark</option>
-            </select>
-          </label>
-          <label class="switch-row"><input id="helpFourColor" type="checkbox"><span data-text="fourColor">4-Color suits (colorblind-friendly)</span></label>
-        </div>
-      </section>
-
-      <div class="help-sections">
-        <p data-text="helpPlay"></p>
-        <p data-text="helpScoring"></p>
-        <p data-text="helpUndo"></p>
-        <p data-text="helpEval"></p>
-        <p data-text="helpCrypto"></p>
-        <p data-text="helpLeisure"></p>
-      </div>
-
-    <p data-text="fixedVersion"></p>
-
-      <footer class="help-footer">
-        <p data-text="author"></p>
-        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
-
-Copyright (c) 2026 TaiOne
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.</pre></details>
-        <a id="moreAppsLink" class="more-apps-link" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Explore other apps by TaiOne ↗</a>
-        <a id="feedbackLink" class="feedback-link" href="https://peterkuo.github.io/webApps/feedback/?app=rummy-500&amp;v=v003&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedbackLink">Report a bug, suggest a feature, or wish for a tool ↗</a>
-      </footer>
-    </div>
-  </dialog>
-
   <!-- Fatal Error Escape Hatch -->
   <div id="fatalOverlay" class="fatal-overlay" hidden role="alert">
     <div class="curtain-box">
@@ -2198,7 +2464,7 @@ SOFTWARE.</pre></details>
   <!-- Non-shifting Top-Layer Manual Popover Toast -->
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 /*
@@ -2231,6 +2497,15 @@ const RELEASE = 'v003';
   };
 
   const en = {
+    p2pLobbyTitle: "Online Lobby",
+    shellTheme: "Background & panel eye-care tint",
+    shellWarm: "Warm Cream",
+    shellParchment: "Soft Parchment",
+    shellMoss: "Forest Mist",
+    shellStone: "Stone Gray",
+    shellPineDark: "Pine Ink",
+    shellWalnut: "Walnut Dark",
+    shellCustom: "Custom color",
     appTitle: 'Rummy 500 Classic',
     modeSolo: 'Solo vs AI',
     modeLocal: 'Pass & Play',
@@ -2459,6 +2734,15 @@ const RELEASE = 'v003';
   };
 
   const zhTW = {
+    p2pLobbyTitle: "連線大廳",
+    shellTheme: "背景與功能區護眼配色",
+    shellWarm: "暖米白",
+    shellParchment: "柔暖羊皮紙",
+    shellMoss: "森霧淺綠",
+    shellStone: "霧石淺灰",
+    shellPineDark: "松林深墨",
+    shellWalnut: "胡桃暗木",
+    shellCustom: "自訂色票",
     appTitle: '拉米 500',
     modeSolo: '單人對電腦',
     modeLocal: '同機傳玩',
@@ -2687,6 +2971,15 @@ const RELEASE = 'v003';
   };
 
   const zhCN = {
+    p2pLobbyTitle: "联机大厅",
+    shellTheme: "背景与功能区护眼配色",
+    shellWarm: "暖米白",
+    shellParchment: "柔暖羊皮纸",
+    shellMoss: "森雾浅绿",
+    shellStone: "雾石浅灰",
+    shellPineDark: "松林深墨",
+    shellWalnut: "胡桃暗木",
+    shellCustom: "自定义色板",
     appTitle: '拉米 500',
     modeSolo: '单人对电脑',
     modeLocal: '同机传玩',
@@ -2930,6 +3223,7 @@ const RELEASE = 'v003';
     'zh-TW': zhTW,
     'zh-CN': zhCN,
     ja: makePack({
+      p2pLobbyTitle: "オンラインロビー", shellTheme: "背景・パネルの目に優しい配色", shellWarm: "ウォームクリーム", shellParchment: "ソフトパーチメント", shellMoss: "フォレストミスト", shellStone: "ストーングレー", shellPineDark: "パインインク", shellWalnut: "ウォールナット暗木", shellCustom: "カスタム色",
       appTitle: 'ラミー 500', autoDetect: '自動検出', share: '共有', help: 'ヘルプ',
       seatYouTag: '{seat}（あなた）', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: '山札', discardPileLabel: '捨て札ファン', tableMeldsLabel: '場のメルド',
@@ -2943,6 +3237,7 @@ const RELEASE = 'v003';
       fixedVersion: 'このオフライン HTML は固定バージョンで、オンラインでも自動更新されません。'
     }),
     ko: makePack({
+      p2pLobbyTitle: "온라인 로비", shellTheme: "배경 및 패널 눈 보호 색상", shellWarm: "웜 크림", shellParchment: "소프트 양피지", shellMoss: "포레스트 미스트", shellStone: "스톤 그레이", shellPineDark: "파인 잉크", shellWalnut: "월넛 다크", shellCustom: "사용자 지정 색상",
       appTitle: '러미 500', autoDetect: '자동 감지', share: '공유', help: '도움말',
       seatYouTag: '{seat} (나)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: '덱', discardPileLabel: '버린 패 부채', tableMeldsLabel: '바닥 멜드',
@@ -2956,6 +3251,7 @@ const RELEASE = 'v003';
       fixedVersion: '이 오프라인 HTML은 고정 버전이며 온라인에서도 자동 업데이트되지 않습니다.'
     }),
     es: makePack({
+      p2pLobbyTitle: "Sala en línea", shellTheme: "Tono suave para fondo y paneles", shellWarm: "Crema cálido", shellParchment: "Pergamino suave", shellMoss: "Niebla bosque", shellStone: "Gris piedra", shellPineDark: "Tinta pino", shellWalnut: "Nogal oscuro", shellCustom: "Color personalizado",
       appTitle: 'Rummy 500 Clásico', autoDetect: 'Automático', share: 'Compartir', help: 'Ayuda',
       seatYouTag: '{seat} (Tú)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Mazo', discardPileLabel: 'Abanico de descartes', tableMeldsLabel: 'Juegos en mesa',
@@ -2969,6 +3265,7 @@ const RELEASE = 'v003';
       fixedVersion: 'Este archivo HTML sin conexión es fijo y no se actualiza automáticamente.'
     }),
     pt: makePack({
+      p2pLobbyTitle: "Lobby Online", shellTheme: "Tom confortável de fundo e painéis", shellWarm: "Creme quente", shellParchment: "Pergaminho suave", shellMoss: "Névoa floresta", shellStone: "Cinza pedra", shellPineDark: "Tinta pinho", shellWalnut: "Nogueira escura", shellCustom: "Cor personalizada",
       appTitle: 'Rummy 500 Clássico', autoDetect: 'Automático', share: 'Compartilhar', help: 'Ajuda',
       seatYouTag: '{seat} (Você)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Monte', discardPileLabel: 'Leque de descarte', tableMeldsLabel: 'Jogos na mesa',
@@ -2982,6 +3279,7 @@ const RELEASE = 'v003';
       fixedVersion: 'Este HTML offline tem versão fixa e não atualiza automaticamente.'
     }),
     fr: makePack({
+      p2pLobbyTitle: "Salon en ligne", shellTheme: "Teinte reposante (fond et panneaux)", shellWarm: "Crème chaude", shellParchment: "Parchemin doux", shellMoss: "Brume forêt", shellStone: "Gris pierre", shellPineDark: "Encre pin", shellWalnut: "Noyer sombre", shellCustom: "Couleur personnalisée",
       appTitle: 'Rami 500 Classique', autoDetect: 'Détection auto', share: 'Partager', help: 'Aide',
       seatYouTag: '{seat} (Vous)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Pioche', discardPileLabel: 'Éventail défausse', tableMeldsLabel: 'Combinaisons',
@@ -2995,6 +3293,7 @@ const RELEASE = 'v003';
       fixedVersion: 'Ce fichier HTML hors ligne conserve sa version fixe et ne se met pas à jour.'
     }),
     de: makePack({
+      p2pLobbyTitle: "Online-Lobby", shellTheme: "Augenschonender Hintergrundton", shellWarm: "Warmes Creme", shellParchment: "Sanftes Pergament", shellMoss: "Waldnebel", shellStone: "Steingrau", shellPineDark: "Kieferntinte", shellWalnut: "Walnuss Dunkel", shellCustom: "Eigene Farbe",
       appTitle: 'Rummy 500 Klassik', autoDetect: 'Automatisch', share: 'Teilen', help: 'Hilfe',
       seatYouTag: '{seat} (Du)', aiSeatShort: '{seat} · KI Lv.{lv}',
       stockLabel: 'Stapel', discardPileLabel: 'Ablagefächer', tableMeldsLabel: 'Tischmeldungen',
@@ -3008,6 +3307,7 @@ const RELEASE = 'v003';
       fixedVersion: 'Diese Offline-HTML-Datei bleibt auf einer festen Version ohne Auto-Update.'
     }),
     it: makePack({
+      p2pLobbyTitle: "Lobby online", shellTheme: "Tinta riposante sfondo e pannelli", shellWarm: "Crema caldo", shellParchment: "Pergamena morbida", shellMoss: "Nebbia bosco", shellStone: "Grigio pietra", shellPineDark: "Inchiostro pino", shellWalnut: "Noce scuro", shellCustom: "Colore personalizzato",
       appTitle: 'Ramino 500 Classico', autoDetect: 'Automatico', share: 'Condividi', help: 'Aiuto',
       seatYouTag: '{seat} (Tu)', aiSeatShort: '{seat} · IA Lv.{lv}',
       stockLabel: 'Mazzo', discardPileLabel: 'Ventaglio scarti', tableMeldsLabel: 'Giochi sul tavolo',
@@ -3021,6 +3321,7 @@ const RELEASE = 'v003';
       fixedVersion: 'Questo HTML offline resta fisso e non si aggiorna automaticamente.'
     }),
     ru: makePack({
+      p2pLobbyTitle: "Онлайн-лобби", shellTheme: "Комфортный оттенок фона и панелей", shellWarm: "Тёплый крем", shellParchment: "Мягкий пергамент", shellMoss: "Лесной туман", shellStone: "Каменный серый", shellPineDark: "Хвойная тьма", shellWalnut: "Тёмный орех", shellCustom: "Свой цвет",
       appTitle: 'Рамми 500', autoDetect: 'Автовыбор', share: 'Поделиться', help: 'Справка',
       seatYouTag: '{seat} (Вы)', aiSeatShort: '{seat} · ИИ Lv.{lv}',
       stockLabel: 'Колода', discardPileLabel: 'Веер сброса', tableMeldsLabel: 'Комбинации на столе',
@@ -3034,6 +3335,7 @@ const RELEASE = 'v003';
       fixedVersion: 'Этот офлайн-файл HTML зафиксирован и не обновляется автоматически.'
     }),
     tr: makePack({
+      p2pLobbyTitle: "Çevrimiçi Lobi", shellTheme: "Göz yormayan arka plan ve panel tonu", shellWarm: "Sıcak Krem", shellParchment: "Yumuşak Parşömen", shellMoss: "Orman Sisi", shellStone: "Taş Grisi", shellPineDark: "Çam Mürekkebi", shellWalnut: "Koyu Ceviz", shellCustom: "Özel renk",
       appTitle: 'Klasik Rummy 500', autoDetect: 'Otomatik', share: 'Paylaş', help: 'Yardım',
       seatYouTag: '{seat} (Sen)', aiSeatShort: '{seat} · YZ Lv.{lv}',
       stockLabel: 'Deste', discardPileLabel: 'Iskarta Yelpazesi', tableMeldsLabel: 'Masadaki Eller',
@@ -3047,6 +3349,7 @@ const RELEASE = 'v003';
       fixedVersion: 'Bu çevrimdışı HTML sabit sürümdür ve otomatik güncellenmez.'
     }),
     ar: makePack({
+      p2pLobbyTitle: "غرفة اللعب عبر الإنترنت", shellTheme: "لون مريح للعين للخلفية واللوحات", shellWarm: "كريمي دافئ", shellParchment: "رقّ ناعم", shellMoss: "ضباب الغابة", shellStone: "رمادي حجري", shellPineDark: "حبر الصنوبر", shellWalnut: "جوز داكن", shellCustom: "لون مخصص",
       appTitle: 'رامي 500', autoDetect: 'تلقائي', share: 'مشاركة', help: 'مساعدة',
       seatYouTag: '{seat} (أنت)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'المجموعة', discardPileLabel: 'مروحة المهملات', tableMeldsLabel: 'التشكيلات على الطاولة',
@@ -3060,6 +3363,7 @@ const RELEASE = 'v003';
       fixedVersion: 'يبقى ملف HTML هذا على إصداره الثابت ولن يتحدث تلقائياً.'
     }),
     hi: makePack({
+      p2pLobbyTitle: "ऑनलाइन लॉबी", shellTheme: "आँखों के लिए आरामदेह पृष्ठभूमि रंग", shellWarm: "वॉर्म क्रीम", shellParchment: "सॉफ़्ट पार्चमेंट", shellMoss: "फ़ॉरेस्ट मिस्ट", shellStone: "स्टोन ग्रे", shellPineDark: "पाइन इंक", shellWalnut: "डार्क वॉलनट", shellCustom: "कस्टम रंग",
       appTitle: 'रमी 500', autoDetect: 'स्वचालित', share: 'साझा करें', help: 'सहायता',
       seatYouTag: '{seat} (आप)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'स्टॉक', discardPileLabel: 'डिस्कार्ड फैन', tableMeldsLabel: 'टेबल मेल्ड',
@@ -3073,6 +3377,7 @@ const RELEASE = 'v003';
       fixedVersion: 'यह ऑफ़लाइन HTML स्थिर संस्करण पर रहती है और अपने-आप अपडेट नहीं होती।'
     }),
     bn: makePack({
+      p2pLobbyTitle: "অনলাইন লবি", shellTheme: "চোখ-আরামদায়ক পটভূমি ও প্যানেল রং", shellWarm: "ওয়ার্ম ক্রিম", shellParchment: "সফট পার্চমেন্ট", shellMoss: "ফরেস্ট মিস্ট", shellStone: "স্টোন গ্রে", shellPineDark: "পাইন ইঙ্ক", shellWalnut: "ডার্ক ওয়ালনাট", shellCustom: "কাস্টম রং",
       appTitle: 'রামি 500', autoDetect: 'স্বয়ংক্রিয়', share: 'শেয়ার', help: 'সাহায্য',
       seatYouTag: '{seat} (আপনি)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'স্টক', discardPileLabel: 'ডিসকার্ড ফ্যান', tableMeldsLabel: 'টেবিল মেল্ড',
@@ -3086,6 +3391,7 @@ const RELEASE = 'v003';
       fixedVersion: 'এই অফলাইন HTML স্থির সংস্করণে থাকে এবং স্বয়ংক্রিয়ভাবে আপডেট হয় না।'
     }),
     id: makePack({
+      p2pLobbyTitle: "Lobi Online", shellTheme: "Warna latar & panel ramah mata", shellWarm: "Krem Hangat", shellParchment: "Perkamen Lembut", shellMoss: "Kabut Hutan", shellStone: "Abu Batu", shellPineDark: "Tinta Pinus", shellWalnut: "Kenari Gelap", shellCustom: "Warna kustom",
       appTitle: 'Rummy 500 Klasik', autoDetect: 'Otomatis', share: 'Bagikan', help: 'Bantuan',
       seatYouTag: '{seat} (Anda)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'Tumpukan', discardPileLabel: 'Kipas Buangan', tableMeldsLabel: 'Susunan Meja',
@@ -3099,6 +3405,7 @@ const RELEASE = 'v003';
       fixedVersion: 'HTML offline ini tetap pada versi tetap dan tidak diperbarui otomatis.'
     }),
     vi: makePack({
+      p2pLobbyTitle: "Sảnh trực tuyến", shellTheme: "Tông màu dịu mắt nền & bảng điều khiển", shellWarm: "Kem ấm", shellParchment: "Giấy da dịu", shellMoss: "Sương rừng", shellStone: "Xám đá", shellPineDark: "Mực thông", shellWalnut: "Óc chó tối", shellCustom: "Màu tùy chỉnh",
       appTitle: 'Rummy 500 Cổ Điển', autoDetect: 'Tự động', share: 'Chia sẻ', help: 'Trợ giúp',
       seatYouTag: '{seat} (Bạn)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'Bộ bài', discardPileLabel: 'Quạt bài bỏ', tableMeldsLabel: 'Bộ trên bàn',
@@ -3112,6 +3419,7 @@ const RELEASE = 'v003';
       fixedVersion: 'Tệp HTML ngoại tuyến này giữ phiên bản cố định và không tự cập nhật.'
     }),
     th: makePack({
+      p2pLobbyTitle: "ล็อบบี้ออนไลน์", shellTheme: "โทนสีพื้นหลังและแผงถนอมสายตา", shellWarm: "ครีมอุ่น", shellParchment: "กระดาษไขนุ่ม", shellMoss: "หมอกป่า", shellStone: "เทาหิน", shellPineDark: "หมึกสน", shellWalnut: "วอลนัตเข้ม", shellCustom: "สีกำหนดเอง",
       appTitle: 'รัมมี่ 500', autoDetect: 'อัตโนมัติ', share: 'แชร์', help: 'ช่วยเหลือ',
       seatYouTag: '{seat} (คุณ)', aiSeatShort: '{seat} · AI Lv.{lv}',
       stockLabel: 'กองจั่ว', discardPileLabel: 'พัดกองทิ้ง', tableMeldsLabel: 'ชุดบนโต๊ะ',
@@ -6735,6 +7043,9 @@ const RELEASE = 'v003';
     schemaVersion: 1,
     lang: '', // '' = auto detect
     felt: 'pine',
+    shellTheme: 'warm',
+    shellCustomColor: '#e6dfd3',
+    sideWidth: 344,
     fourColor: false,
     level: 4,
     sortMode: 'suit', // 'suit' | 'rank' | 'melds'
@@ -6843,10 +7154,10 @@ const RELEASE = 'v003';
     }
   }
 
-  // Helper: i18n text lookup
+  // Helper: i18n text lookup (R095 no raw key fallback)
   function t(key, vars) {
     const pack = Loc.messages[lang] || Loc.messages.en;
-    let str = pack[key] != null ? pack[key] : (Loc.messages.en[key] || key);
+    let str = pack[key] != null ? pack[key] : (Loc.messages.en[key] || '');
     if (vars) {
       for (const [k, v] of Object.entries(vars)) {
         str = str.replaceAll('{' + k + '}', String(v));
@@ -6988,7 +7299,7 @@ const RELEASE = 'v003';
   function updateFeedbackLink() {
     const fl = document.getElementById('feedbackLink');
     if (!fl) return;
-    const ver = typeof RELEASE === 'string' ? RELEASE : 'v002';
+    const ver = typeof RELEASE === 'string' ? RELEASE : 'v004';
     fl.setAttribute('href', FEEDBACK_BASE + '?app=rummy-500&v=' + encodeURIComponent(ver) + '&lang=' + encodeURIComponent(lang));
   }
 
@@ -7021,8 +7332,171 @@ const RELEASE = 'v003';
     const rClose = document.getElementById('resultCloseBtn');
     if (rClose) rClose.setAttribute('aria-label', t('close'));
 
+    const swatchKeys = {
+      warm: 'shellWarm', parchment: 'shellParchment', moss: 'shellMoss',
+      stone: 'shellStone', pineDark: 'shellPineDark', walnut: 'shellWalnut'
+    };
+    document.querySelectorAll('#helpShellSwatches .shell-swatch').forEach(btn => {
+      const label = t(swatchKeys[btn.dataset.swatch] || 'shellWarm');
+      if (label) { btn.setAttribute('aria-label', label); btn.title = label; }
+    });
+    const shellGrp = document.getElementById('helpShellSwatches');
+    if (shellGrp) shellGrp.setAttribute('aria-label', t('shellTheme'));
+    const customInp = document.getElementById('helpShellColor');
+    if (customInp) customInp.setAttribute('aria-label', t('shellCustom'));
+    const customWrap = customInp?.closest('.shell-swatch-custom');
+    if (customWrap) customWrap.title = t('shellCustom');
+
     updateFeedbackLink();
     renderAll();
+  }
+
+  const SHELL_PRESETS = {
+    warm: { tone: 'light', bg: '#f4f1e8' },
+    parchment: { tone: 'light', bg: '#ded8ca' },
+    moss: { tone: 'light', bg: '#d1ddd5' },
+    stone: { tone: 'light', bg: '#d7dcd9' },
+    pineDark: { tone: 'dark', bg: '#17211d' },
+    walnut: { tone: 'dark', bg: '#1e1b18' }
+  };
+  const SHELL_CUSTOM_VARS = ['--bg', '--surface', '--surface-alt', '--line', '--ink', '--ink-soft', '--accent', '--accent-strong', '--accent-ink', '--danger'];
+  function parseHexColor(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+    if (!m) return null;
+    const v = parseInt(m[1], 16);
+    return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+  }
+  function rgbToHex(rgb) {
+    return '#' + rgb.map(n => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0')).join('');
+  }
+  function mixRgb(a, b, r) {
+    return [a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r, a[2] + (b[2] - a[2]) * r];
+  }
+  function relLum(rgb) {
+    const f = c => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+  }
+  function contrastRatio(a, b) {
+    const l1 = relLum(a), l2 = relLum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function applyShellTheme() {
+    const root = document.documentElement;
+    const theme = prefs.shellTheme || 'warm';
+    const customHex = parseHexColor(prefs.shellCustomColor) ? prefs.shellCustomColor : '#e6dfd3';
+    for (const v of SHELL_CUSTOM_VARS) root.style.removeProperty(v);
+    let metaBg = '#f4f1e8';
+    if (theme === 'custom') {
+      const bg = parseHexColor(customHex);
+      const isDark = relLum(bg) < 0.25;
+      const white = [255, 255, 255], black = [0, 0, 0];
+      const surface = isDark ? mixRgb(bg, white, 0.065) : mixRgb(bg, white, relLum(bg) > 0.78 ? 0.55 : 0.28);
+      const surfaceAlt = isDark ? mixRgb(bg, white, 0.13) : mixRgb(bg, black, 0.075);
+      const line = isDark ? mixRgb(bg, white, 0.26) : mixRgb(bg, black, 0.18);
+      let ink = isDark ? [237, 244, 240] : [22, 24, 21];
+      if (contrastRatio(ink, bg) < 7 || contrastRatio(ink, surface) < 7) {
+        ink = contrastRatio(white, bg) >= contrastRatio(black, bg) ? white : black;
+      }
+      const tone = relLum(ink) > 0.5 ? 'dark' : 'light';
+      let muted = mixRgb(ink, surface, 0.28);
+      if (contrastRatio(muted, surface) < 4.8) muted = mixRgb(ink, surface, 0.16);
+      const accent = tone === 'dark' ? '#83d4ad' : '#284a3b';
+      const accentStrong = tone === 'dark' ? '#9be0bf' : '#1e382c';
+      root.dataset.shell = 'custom';
+      root.dataset.themeTone = tone;
+      root.style.setProperty('--bg', rgbToHex(bg));
+      root.style.setProperty('--surface', rgbToHex(surface));
+      root.style.setProperty('--surface-alt', rgbToHex(surfaceAlt));
+      root.style.setProperty('--line', rgbToHex(line));
+      root.style.setProperty('--ink', rgbToHex(ink));
+      root.style.setProperty('--ink-soft', rgbToHex(muted));
+      root.style.setProperty('--accent', accent);
+      root.style.setProperty('--accent-strong', accentStrong);
+      root.style.setProperty('--accent-ink', tone === 'dark' ? '#102019' : '#f7f4ec');
+      root.style.setProperty('--danger', tone === 'dark' ? '#ff8a80' : '#a8261c');
+      metaBg = rgbToHex(bg);
+    } else {
+      const preset = SHELL_PRESETS[theme] || SHELL_PRESETS.warm;
+      const key = SHELL_PRESETS[theme] ? theme : 'warm';
+      root.dataset.shell = key;
+      root.dataset.themeTone = preset.tone;
+      metaBg = preset.bg;
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', metaBg);
+    document.querySelectorAll('#helpShellSwatches .shell-swatch').forEach(btn => {
+      const on = btn.dataset.swatch === (SHELL_PRESETS[theme] ? theme : (theme === 'custom' ? '' : 'warm'));
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-checked', String(on));
+    });
+    const customInp = document.getElementById('helpShellColor');
+    if (customInp) customInp.value = customHex;
+    const customWrap = customInp?.closest('.shell-swatch-custom');
+    if (customWrap) customWrap.classList.toggle('active', theme === 'custom');
+  }
+
+  function clampSideWidth(w) {
+    const maxW = Math.min(640, Math.max(300, Math.round(window.innerWidth * 0.5)));
+    return Math.max(300, Math.min(maxW, Math.round(Number(w) || 344)));
+  }
+  function applySideWidth(w) {
+    const clamped = clampSideWidth(w);
+    document.documentElement.style.setProperty('--side-w', clamped + 'px');
+    const rz = document.getElementById('paneResizer');
+    if (rz) {
+      rz.setAttribute('aria-valuenow', String(clamped));
+      rz.setAttribute('aria-valuemax', String(Math.min(640, Math.max(300, Math.round(window.innerWidth * 0.5)))));
+    }
+    return clamped;
+  }
+  function initPaneResizer() {
+    applySideWidth(prefs.sideWidth || 344);
+    const rz = document.getElementById('paneResizer');
+    if (!rz) return;
+    let dragging = false, startX = 0, startW = 344;
+    rz.addEventListener('pointerdown', ev => {
+      if (window.innerWidth < 960) return;
+      dragging = true;
+      startX = ev.clientX;
+      startW = clampSideWidth(prefs.sideWidth || 344);
+      rz.classList.add('dragging');
+      rz.setPointerCapture?.(ev.pointerId);
+      ev.preventDefault();
+    });
+    rz.addEventListener('pointermove', ev => {
+      if (!dragging) return;
+      const isRtl = document.documentElement.dir === 'rtl';
+      const delta = isRtl ? (ev.clientX - startX) : (startX - ev.clientX);
+      prefs.sideWidth = applySideWidth(startW + delta);
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      rz.classList.remove('dragging');
+      savePrefs();
+    };
+    rz.addEventListener('pointerup', endDrag);
+    rz.addEventListener('pointercancel', endDrag);
+    rz.addEventListener('dblclick', () => {
+      prefs.sideWidth = applySideWidth(344);
+      savePrefs();
+    });
+    rz.addEventListener('keydown', ev => {
+      const step = ev.shiftKey ? 32 : 16;
+      const isRtl = document.documentElement.dir === 'rtl';
+      let next = null;
+      if (ev.key === 'ArrowLeft') next = (prefs.sideWidth || 344) + (isRtl ? -step : step);
+      else if (ev.key === 'ArrowRight') next = (prefs.sideWidth || 344) + (isRtl ? step : -step);
+      else if (ev.key === 'Home') next = 344;
+      if (next != null) {
+        ev.preventDefault();
+        prefs.sideWidth = applySideWidth(next);
+        savePrefs();
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 960) applySideWidth(prefs.sideWidth || 344);
+    });
   }
 
   function applyAppearance() {
@@ -7031,6 +7505,7 @@ const RELEASE = 'v003';
     if (feltEl) feltEl.value = prefs.felt || 'pine';
     const fcEl = document.getElementById('helpFourColor');
     if (fcEl) fcEl.checked = Boolean(prefs.fourColor);
+    applyShellTheme();
   }
 
   // --- Populate static controls ---
@@ -8850,6 +9325,22 @@ const RELEASE = 'v003';
         renderAll();
       };
     }
+    document.querySelectorAll('#helpShellSwatches .shell-swatch').forEach(btn => {
+      btn.onclick = () => {
+        prefs.shellTheme = btn.dataset.swatch || 'warm';
+        savePrefs();
+        applyShellTheme();
+      };
+    });
+    const helpShellColor = document.getElementById('helpShellColor');
+    if (helpShellColor) {
+      helpShellColor.oninput = ev => {
+        prefs.shellCustomColor = ev.target.value;
+        prefs.shellTheme = 'custom';
+        savePrefs();
+        applyShellTheme();
+      };
+    }
 
     // Fatal escape hatch buttons (no reload API used)
     document.getElementById('fatalResetBtn').onclick = () => {
@@ -8918,6 +9409,7 @@ const RELEASE = 'v003';
     initSelectors();
     bindEvents();
     applyAppearance();
+    initPaneResizer();
     const initialLang = resolveInitialLang();
     applyLanguage(initialLang);
     const bootParams = applyUrlParamsOnBoot();
