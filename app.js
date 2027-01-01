@@ -537,6 +537,8 @@
     if (feltEl) feltEl.value = prefs.felt || 'pine';
     const fcEl = document.getElementById('helpFourColor');
     if (fcEl) fcEl.checked = Boolean(prefs.fourColor);
+    const spEl = document.getElementById('helpAiSpeedSelect');
+    if (spEl) spEl.value = prefs.aiSpeed || 'normal';
     applyShellTheme();
   }
 
@@ -777,8 +779,33 @@
     }
   }
 
+  let aiPendingRun = null;
+  const AI_SPEED_MS = { slow: 1400, normal: 900, fast: 450 };
+  function currentAiDelay() { return AI_SPEED_MS[prefs.aiSpeed] || AI_SPEED_MS.normal; }
+  function setAiWaitingFlag(waiting) {
+    const felt = document.querySelector('.table-felt');
+    if (!felt) return;
+    if (waiting) felt.dataset.aiWaiting = '1';
+    else delete felt.dataset.aiWaiting;
+  }
+  function flushPendingPacing() {
+    if (aiTimer && aiPendingRun) {
+      const fn = aiPendingRun;
+      clearTimeout(aiTimer);
+      aiTimer = null;
+      aiPendingRun = null;
+      setAiWaitingFlag(false);
+      fn();
+      return true;
+    }
+    return false;
+  }
+
   function maybeScheduleAI() {
     clearTimeout(aiTimer);
+    aiTimer = null;
+    aiPendingRun = null;
+    setAiWaitingFlag(false);
     if (!gameState || gameState.phase === 'over') return;
     if (passCurtainPending) return;
     if (appMode === 'p2p' && !p2pIsHost) return;
@@ -788,14 +815,20 @@
     const expectedSeq = gameState.seq || 0;
     const expectedRound = gameState.roundNumber;
 
-    aiTimer = setTimeout(() => {
+    const runMove = () => {
+      aiTimer = null;
+      aiPendingRun = null;
+      setAiWaitingFlag(false);
       if (!gameState || gameState.phase === 'over') return;
       if (gameState.currentPlayer !== seat || seatTypes[seat] !== 'ai') return;
       if ((gameState.controllerEpoch || 0) !== expectedEpoch || (gameState.seq || 0) !== expectedSeq || gameState.roundNumber !== expectedRound) return;
       const vis = Core.buildVisibleState(gameState, seat);
       const act = AI.chooseAction(vis, seatLevels[seat], Core.makeRng((Date.now() ^ (gameState.moves.length * 97)) >>> 0));
       if (act) applyAndAdvance(act, false);
-    }, 340);
+    };
+    aiPendingRun = runMove;
+    setAiWaitingFlag(true);
+    aiTimer = setTimeout(runMove, currentAiDelay());
   }
 
   // --- Undo / Forward ---
@@ -2166,8 +2199,8 @@
     document.getElementById('puzzleBtn').onclick = openPuzzleDialog;
     document.getElementById('ioCopyBtn').onclick = async () => {
       const txt = document.getElementById('ioTextarea').value;
-      try { await navigator.clipboard.writeText(txt); toast(t('copied')); }
-      catch { document.getElementById('ioTextarea').select(); toast(t('copy')); }
+      try { await copyWithFallback(txt); toast(t('copied')); }
+      catch { document.getElementById('ioTextarea').select(); toast(t('copyFailed')); }
     };
     document.getElementById('ioDownloadBtn').onclick = () => {
       const txt = document.getElementById('ioTextarea').value;
@@ -2324,14 +2357,14 @@
     // Share dialog actions
     document.getElementById('shareCopyLinkBtn').onclick = async () => {
       const url = document.getElementById('shareUrlInput').value;
-      try { await navigator.clipboard.writeText(url); toast(t('copied')); }
-      catch { document.getElementById('shareUrlInput').select(); toast(t('copy')); }
+      try { await copyWithFallback(url); toast(t('copied')); }
+      catch { document.getElementById('shareUrlInput').select(); toast(t('copyFailed')); }
     };
     document.getElementById('shareCopyRecordBtn').onclick = async () => {
       if (!gameState) return;
       const rec = Core.exportRecord(gameState);
-      try { await navigator.clipboard.writeText(rec); toast(t('copied')); }
-      catch { toast(t('copy')); }
+      try { await copyWithFallback(rec); toast(t('copied')); }
+      catch { toast(t('copyFailed')); }
     };
     document.getElementById('shareNativeBtn').onclick = async () => {
       try {
@@ -2347,6 +2380,20 @@
         savePrefs();
         applyAppearance();
       };
+    }
+    const helpSp = document.getElementById('helpAiSpeedSelect');
+    if (helpSp) {
+      helpSp.onchange = ev => {
+        prefs.aiSpeed = ev.target.value;
+        savePrefs();
+      };
+    }
+    const feltArea = document.querySelector('.table-felt');
+    if (feltArea) {
+      feltArea.addEventListener('click', ev => {
+        if (ev.target.closest('button, a, select, input, .player-hand, .round-result')) return;
+        flushPendingPacing();
+      });
     }
     const helpFC = document.getElementById('helpFourColor');
     if (helpFC) {
@@ -2471,3 +2518,26 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
 })();
+
+async function copyWithFallback(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return;
+  } catch {
+    // Clipboard access can be unavailable even on a secure origin.
+  }
+  const active = document.activeElement;
+  const field = document.createElement('textarea');
+  field.readOnly = true;
+  field.value = text;
+  field.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0;font-size:16px';
+  (active?.closest('dialog[open]') || document.body).append(field);
+  try {
+    field.focus({ preventScroll: true });
+    field.select();
+    if (!document.execCommand('copy')) throw new Error('Copy unavailable');
+  } finally {
+    field.remove();
+    active?.focus({ preventScroll: true });
+  }
+}

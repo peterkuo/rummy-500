@@ -172,7 +172,7 @@ try {
       selfSeatText: document.getElementById('seatSelf')?.textContent || '',
       scoreFirstText: document.querySelector('#scoreboardGrid .score-cell')?.textContent || '',
       evalTagName: document.getElementById('evalStatusTag')?.tagName,
-      moreApps: document.getElementById('moreAppsLink')?.getAttribute('href'),
+      moreApps: document.getElementById('moreApps')?.getAttribute('href'),
       feedback: document.getElementById('feedbackLink')?.getAttribute('href')
     };
   })()`);

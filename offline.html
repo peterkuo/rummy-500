@@ -1975,7 +1975,10 @@ html[data-felt="linen"] .player-hand {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
-</style>
+
+@media(max-width:959px){.workspace{padding-bottom:calc(78px + env(safe-area-inset-bottom))}.table-felt{gap:3px}.self-zone{gap:3px}.player-hand{padding-block:2px;min-height:74px}.mobile-quick-bar{margin-top:0}}
+
+.table-felt[data-ai-waiting="1"] { cursor: pointer; }</style>
 </head>
 <body>
   <div class="app-shell">
@@ -1984,7 +1987,7 @@ html[data-felt="linen"] .player-hand {
       <div class="brand-row">
         <h1 id="appTitle" class="app-title" data-text="appTitle">Rummy 500 Classic</h1>
         <span id="modeBadge" class="mode-badge" data-text="modeSolo">Solo vs AI</span>
-        <span id="version" class="version-tag" dir="ltr">v004 by TaiOne</span>
+        <span id="version" class="version-tag" dir="ltr">v005 by TaiOne</span>
       </div>
       <div class="top-controls">
         <select id="levelSelect" class="ctrl-select level-select" aria-label="AI Difficulty"></select>
@@ -2228,6 +2231,13 @@ html[data-felt="linen"] .player-hand {
             </select>
           </label>
           <label class="switch-row"><input id="helpFourColor" type="checkbox"><span data-text="fourColor">4-Color suits (colorblind-friendly)</span></label>
+          <label class="field-check"><span data-text="aiSpeed">AI speed</span>
+            <select id="helpAiSpeedSelect" class="ctrl-select">
+              <option value="slow" data-text="speedSlow">Slow (1.4s)</option>
+              <option value="normal" data-text="speedNormal">Normal (0.9s)</option>
+              <option value="fast" data-text="speedFast">Fast (0.45s)</option>
+            </select>
+          </label>
         </div>
         <div class="shell-theme-group">
           <span class="shell-theme-label" data-text="shellTheme">Background &amp; panel eye-care tint</span>
@@ -2280,7 +2290,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
-        <a id="moreAppsLink" class="more-apps-link" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Explore other apps by TaiOne ↗</a>
+        <a id="moreApps" class="more-apps-link" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Explore other apps by TaiOne ↗</a>
         <a id="feedbackLink" class="feedback-link" href="https://peterkuo.github.io/webApps/feedback/?app=rummy-500&amp;v=v004&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedbackLink">Report a bug, suggest a feature, or wish for a tool ↗</a>
       </footer>
     </div>
@@ -2464,7 +2474,7 @@ SOFTWARE.</pre></details>
   <!-- Non-shifting Top-Layer Manual Popover Toast -->
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v004';
+const RELEASE = 'v005';
 </script>
 <script>
 /*
@@ -2631,6 +2641,10 @@ const RELEASE = 'v004';
     feltLinen: 'Warm Linen',
     feltNavy: 'Deep Navy',
     feltDark: 'Low-Glare Dark',
+    aiSpeed: 'AI speed',
+    speedSlow: 'Slow (1.4s)',
+    speedNormal: 'Normal (0.9s)',
+    speedFast: 'Fast (0.45s)',
     fourColor: '4-Color suits (colorblind-friendly)',
     applyStart: 'Apply & Start',
     ioHint: 'Copy or download the record, or paste a saved RUMMY500-RECORD text below to restore directly.',
@@ -2868,6 +2882,10 @@ const RELEASE = 'v004';
     feltLinen: '暖麻米色',
     feltNavy: '深海軍藍',
     feltDark: '低對比暗色',
+    aiSpeed: '電腦出牌速度',
+    speedSlow: '慢（1.4秒）',
+    speedNormal: '適中（0.9秒）',
+    speedFast: '快（0.45秒）',
     fourColor: '四色花色（色盲友善）',
     applyStart: '套用並開局',
     ioHint: '可複製或下載牌譜文字，也可在下方貼上 RUMMY500-RECORD 牌譜直接還原。',
@@ -3105,6 +3123,10 @@ const RELEASE = 'v004';
     feltLinen: '暖麻米色',
     feltNavy: '深海军蓝',
     feltDark: '低对比暗色',
+    aiSpeed: '电脑出牌速度',
+    speedSlow: '慢（1.4秒）',
+    speedNormal: '适中（0.9秒）',
+    speedFast: '快（0.45秒）',
     fourColor: '四色花色（色盲友善）',
     applyStart: '应用并开局',
     ioHint: '可复制或下载牌谱文字，也可在下方粘贴 RUMMY500-RECORD 牌谱直接还原。',
@@ -3468,6 +3490,29 @@ const RELEASE = 'v004';
   root.detectLanguage = detectLanguage;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
+
+for (const [code, labels] of Object.entries({
+  "en": {"copyFailed":"Copy failed"},
+  "zh-TW": {"copyFailed":"複製失敗"},
+  "zh-CN": {"copyFailed":"复制失败"},
+  "ja": {"copyFailed":"コピーできませんでした"},
+  "ko": {"copyFailed":"복사 실패"},
+  "es": {"copyFailed":"No se pudo copiar"},
+  "pt": {"copyFailed":"Falha ao copiar"},
+  "fr": {"copyFailed":"Échec de la copie"},
+  "de": {"copyFailed":"Kopieren fehlgeschlagen"},
+  "it": {"copyFailed":"Copia non riuscita"},
+  "ru": {"copyFailed":"Не удалось скопировать"},
+  "tr": {"copyFailed":"Kopyalama başarısız"},
+  "ar": {"copyFailed":"تعذّر النسخ"},
+  "hi": {"copyFailed":"कॉपी नहीं हुआ"},
+  "bn": {"copyFailed":"কপি করা যায়নি"},
+  "id": {"copyFailed":"Gagal menyalin"},
+  "vi": {"copyFailed":"Không thể sao chép"},
+  "th": {"copyFailed":"คัดลอกไม่สำเร็จ"}
+})) {
+  if (messages[code]) Object.assign(messages[code], labels);
+}
 </script>
 <script>
 /*
@@ -7505,6 +7550,8 @@ const RELEASE = 'v004';
     if (feltEl) feltEl.value = prefs.felt || 'pine';
     const fcEl = document.getElementById('helpFourColor');
     if (fcEl) fcEl.checked = Boolean(prefs.fourColor);
+    const spEl = document.getElementById('helpAiSpeedSelect');
+    if (spEl) spEl.value = prefs.aiSpeed || 'normal';
     applyShellTheme();
   }
 
@@ -7745,8 +7792,33 @@ const RELEASE = 'v004';
     }
   }
 
+  let aiPendingRun = null;
+  const AI_SPEED_MS = { slow: 1400, normal: 900, fast: 450 };
+  function currentAiDelay() { return AI_SPEED_MS[prefs.aiSpeed] || AI_SPEED_MS.normal; }
+  function setAiWaitingFlag(waiting) {
+    const felt = document.querySelector('.table-felt');
+    if (!felt) return;
+    if (waiting) felt.dataset.aiWaiting = '1';
+    else delete felt.dataset.aiWaiting;
+  }
+  function flushPendingPacing() {
+    if (aiTimer && aiPendingRun) {
+      const fn = aiPendingRun;
+      clearTimeout(aiTimer);
+      aiTimer = null;
+      aiPendingRun = null;
+      setAiWaitingFlag(false);
+      fn();
+      return true;
+    }
+    return false;
+  }
+
   function maybeScheduleAI() {
     clearTimeout(aiTimer);
+    aiTimer = null;
+    aiPendingRun = null;
+    setAiWaitingFlag(false);
     if (!gameState || gameState.phase === 'over') return;
     if (passCurtainPending) return;
     if (appMode === 'p2p' && !p2pIsHost) return;
@@ -7756,14 +7828,20 @@ const RELEASE = 'v004';
     const expectedSeq = gameState.seq || 0;
     const expectedRound = gameState.roundNumber;
 
-    aiTimer = setTimeout(() => {
+    const runMove = () => {
+      aiTimer = null;
+      aiPendingRun = null;
+      setAiWaitingFlag(false);
       if (!gameState || gameState.phase === 'over') return;
       if (gameState.currentPlayer !== seat || seatTypes[seat] !== 'ai') return;
       if ((gameState.controllerEpoch || 0) !== expectedEpoch || (gameState.seq || 0) !== expectedSeq || gameState.roundNumber !== expectedRound) return;
       const vis = Core.buildVisibleState(gameState, seat);
       const act = AI.chooseAction(vis, seatLevels[seat], Core.makeRng((Date.now() ^ (gameState.moves.length * 97)) >>> 0));
       if (act) applyAndAdvance(act, false);
-    }, 340);
+    };
+    aiPendingRun = runMove;
+    setAiWaitingFlag(true);
+    aiTimer = setTimeout(runMove, currentAiDelay());
   }
 
   // --- Undo / Forward ---
@@ -9134,8 +9212,8 @@ const RELEASE = 'v004';
     document.getElementById('puzzleBtn').onclick = openPuzzleDialog;
     document.getElementById('ioCopyBtn').onclick = async () => {
       const txt = document.getElementById('ioTextarea').value;
-      try { await navigator.clipboard.writeText(txt); toast(t('copied')); }
-      catch { document.getElementById('ioTextarea').select(); toast(t('copy')); }
+      try { await copyWithFallback(txt); toast(t('copied')); }
+      catch { document.getElementById('ioTextarea').select(); toast(t('copyFailed')); }
     };
     document.getElementById('ioDownloadBtn').onclick = () => {
       const txt = document.getElementById('ioTextarea').value;
@@ -9292,14 +9370,14 @@ const RELEASE = 'v004';
     // Share dialog actions
     document.getElementById('shareCopyLinkBtn').onclick = async () => {
       const url = document.getElementById('shareUrlInput').value;
-      try { await navigator.clipboard.writeText(url); toast(t('copied')); }
-      catch { document.getElementById('shareUrlInput').select(); toast(t('copy')); }
+      try { await copyWithFallback(url); toast(t('copied')); }
+      catch { document.getElementById('shareUrlInput').select(); toast(t('copyFailed')); }
     };
     document.getElementById('shareCopyRecordBtn').onclick = async () => {
       if (!gameState) return;
       const rec = Core.exportRecord(gameState);
-      try { await navigator.clipboard.writeText(rec); toast(t('copied')); }
-      catch { toast(t('copy')); }
+      try { await copyWithFallback(rec); toast(t('copied')); }
+      catch { toast(t('copyFailed')); }
     };
     document.getElementById('shareNativeBtn').onclick = async () => {
       try {
@@ -9315,6 +9393,20 @@ const RELEASE = 'v004';
         savePrefs();
         applyAppearance();
       };
+    }
+    const helpSp = document.getElementById('helpAiSpeedSelect');
+    if (helpSp) {
+      helpSp.onchange = ev => {
+        prefs.aiSpeed = ev.target.value;
+        savePrefs();
+      };
+    }
+    const feltArea = document.querySelector('.table-felt');
+    if (feltArea) {
+      feltArea.addEventListener('click', ev => {
+        if (ev.target.closest('button, a, select, input, .player-hand, .round-result')) return;
+        flushPendingPacing();
+      });
     }
     const helpFC = document.getElementById('helpFourColor');
     if (helpFC) {
@@ -9439,6 +9531,29 @@ const RELEASE = 'v004';
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
 })();
+
+async function copyWithFallback(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return;
+  } catch {
+    // Clipboard access can be unavailable even on a secure origin.
+  }
+  const active = document.activeElement;
+  const field = document.createElement('textarea');
+  field.readOnly = true;
+  field.value = text;
+  field.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0;font-size:16px';
+  (active?.closest('dialog[open]') || document.body).append(field);
+  try {
+    field.focus({ preventScroll: true });
+    field.select();
+    if (!document.execCommand('copy')) throw new Error('Copy unavailable');
+  } finally {
+    field.remove();
+    active?.focus({ preventScroll: true });
+  }
+}
 </script>
 </body>
 </html>

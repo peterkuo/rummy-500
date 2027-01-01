@@ -1961,3 +1961,7 @@ html[data-felt="linen"] .player-hand {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+@media(max-width:959px){.workspace{padding-bottom:calc(78px + env(safe-area-inset-bottom))}.table-felt{gap:3px}.self-zone{gap:3px}.player-hand{padding-block:2px;min-height:74px}.mobile-quick-bar{margin-top:0}}
+
+.table-felt[data-ai-waiting="1"] { cursor: pointer; }
